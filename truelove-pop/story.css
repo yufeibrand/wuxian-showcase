@@ -1,0 +1,86 @@
+:root{--song:"Songti SC",STSong,"Noto Serif CJK SC",SimSun,serif;--curve:cubic-bezier(.19,.72,.15,1);background:#eeefee}
+body{margin:auto;width:100%;max-width:1560px}
+article#start{--pad:clamp(20px,6.15vw,90px);--gutter:var(--pad);--space:clamp(33px,9.2vw,78px);container-type:inline-size;overflow:clip}
+article *,article *:before,article *:after{box-sizing:border-box}
+#start header{padding-inline:var(--pad);height:clamp(56px,5.45vw,85px);position:relative;z-index:3}
+#start header .sig{font-size:clamp(14px,1.23vw,21px);line-height:1.35}
+#start header .sig svg{width:2.08em}
+#start .motion{font:inherit;font-weight:500;display:flex;align-items:center;justify-content:flex-end;font-size:clamp(12px,1vw,16px);gap:7px;min-height:44px;min-width:64px}
+.motion i{display:grid;place-items:center;width:15px;height:15px}
+.motion i:before{content:"";display:block;width:8px;height:11px;border-inline:2px solid}
+.motion[aria-pressed=false] i:before{border:6px solid transparent;border-left:9px solid;border-right:0;width:0;height:0}
+article button,article a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+article img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+article [hidden]{display:none!important}
+article :where(h1,h2,p){text-wrap:pretty}
+.insight{margin-top:1.1em;text-align:left;max-width:35em}
+.insight summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;min-height:47px;border-top:1px solid;font-size:clamp(13px,1.09vw,18px);font-weight:620;list-style:none}
+.insight summary::-webkit-details-marker{display:none}
+.insight summary:after{content:'+';font:400 21px/1 Arial}
+.insight[open] summary:after{content:'−'}
+.insight>div{font-size:clamp(14px,1.17vw,19px);line-height:1.85;padding:5px 0 1em;letter-spacing:.015em}
+.insight[open]>div{animation:none}
+.play .insight[open]>div{animation:read-note .53s var(--curve)}
+@keyframes read-note{from{opacity:.1;translate:0 .42em}}
+#start .folio-note{font-size:clamp(14px,3.95cqw,18px);line-height:1.83;margin:0;font-weight:400;letter-spacing:.012em}
+#start:not(.mengxiaoqin-showroom) nav.bottom{border-top:1px solid #17151322;margin:0;padding:26px var(--pad) max(32px,env(safe-area-inset-bottom));display:flex;align-items:end;background:#fff;color:#121413;gap:12px}
+#start:not(.mengxiaoqin-showroom) nav.bottom a{padding:0;font-weight:650;line-height:1.45;font-size:clamp(14px,4.1cqw,23px)}
+#start:not(.mengxiaoqin-showroom) nav.bottom a:last-child{text-align:right}
+#start:not(.mengxiaoqin-showroom) nav.bottom span{display:block;margin:0 0 .5em;font-weight:400;font-size:clamp(12px,1vw,16px);color:#676765}
+#start footer,#start .credit{background:white;color:#161413;padding:clamp(31px,6cqw,58px) var(--pad);margin:0;border:0}
+#start footer p,#start .credit p,#start footer small{font-size:clamp(12px,1.04vw,16px);line-height:1.7;color:#55575a;margin:.52em 0 0;max-width:60em}
+#start footer p:first-child,#start .credit p:first-child{margin:0;color:#18191b;font-size:clamp(13px,1.12vw,18px);font-weight:600}
+#start footer a{margin-left:10px;white-space:nowrap}
+@media(min-width:760px){
+ #start .folio-note{font-size:clamp(15px,1.42cqw,22px)}
+ #start:not(.mengxiaoqin-showroom) nav.bottom{padding-block:3.75cqw}
+ #start footer{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){html:not(.play) *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+html:not(.play) #start *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+
+#start{--deep:#182549;--berry:#843558;--base:#fdf1f4;--type:var(--berry);--wash:#fff6f8}
+#start[data-sister="1"]{--base:#e9f5ff;--type:#215684;--wash:#f3f9ff}
+#start header{background:var(--base);color:var(--type)}
+.sisters,.fruit-tales{background-color:var(--wash)}
+#hero{overflow:hidden;isolation:isolate}
+.glass-sky{position:absolute;top:0;left:0;width:100%;pointer-events:none;opacity:0;z-index:1}
+.play .glass-sky{animation:crystal 2.3s var(--curve) backwards}
+@keyframes crystal{0%,21%{opacity:1}84%{opacity:0}}
+.play .sisters,.play #start header,.play .fruit-tales{transition:background-color .55s,color .4s}
+#hero .selector button,#taste .selector button{border:0;min-height:54px;font-size:clamp(13px,3.65cqw,18px)}
+#hero .selector button[aria-pressed=false],#taste .selector button[aria-pressed=false]{background:white}
+#series .intro{padding:11cqw var(--pad) 9cqw}
+#series .label{font:500 clamp(11px,2.9cqw,16px)/1.5 Georgia,"Times New Roman",serif;letter-spacing:.14em;color:var(--type)}
+#series h1,#poster h2,#family h2{font-family:var(--song);font-weight:500;line-height:1.32}
+#series h1{font-size:10.1cqw;letter-spacing:-.06em;margin:4cqw 0 5cqw;padding-left:.5em;color:var(--type)}
+.description{font-size:clamp(14px,3.65cqw,17px);color:#3d4056}
+#pair{padding-bottom:24cqw;background:linear-gradient(90deg,#fff2f4 50%,#edf7ff 50%)}
+#pair button{padding-bottom:5cqw}
+#poster{background:var(--deep);padding:11cqw var(--pad) 14cqw;gap:8cqw}
+.print-heading{text-align:center;color:white}
+#poster h2{font-size:7.75cqw;line-height:1.4;letter-spacing:-.035em}
+#poster p{color:#b9c6e6;margin-top:3cqw;font-size:clamp(12px,3cqw,16px);letter-spacing:.055em}
+.poster{box-shadow:0 13px 26px #06092366}
+.sister-taste{display:flex;justify-content:space-between;padding:8cqw var(--pad);align-items:center;color:var(--type)}
+.sister-taste span{font-size:clamp(14px,3.6cqw,17px)}
+.sister-taste strong{font-family:var(--song);font-size:7.4cqw;font-weight:500;letter-spacing:-.04em}
+.play .sister-taste strong.switching{animation:read-note .6s var(--curve)}
+#family{background:#fff}
+#family h2{font-size:7.45cqw;letter-spacing:.01em}
+@media(min-width:760px){
+ .sisters,.tales{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+ #series .intro{padding:4cqw 1cqw}
+ #series h1{font-size:4.8cqw;margin:1.5cqw 0 1.8cqw}
+ #series .description{font-size:clamp(14px,1.37cqw,21px)}
+ #pair{padding-bottom:5.95cqw}
+ #pair button{padding-bottom:1.05cqw}
+ #poster{padding:4.5cqw 1cqw;gap:2.5cqw;align-content:center;align-self:stretch}
+ #poster h2{font-size:3.9cqw}
+ #poster p{margin-top:1.2cqw}
+ .sister-taste{padding:2.7cqw 3cqw}
+ .sister-taste strong{font-size:3.15cqw}
+ #family{max-width:900px;margin:auto}
+ #family h2{font-size:clamp(28px,3.7cqw,54px)}
+ #family figcaption{padding-top:5cqw}
+}
