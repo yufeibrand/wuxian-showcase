@@ -35,7 +35,7 @@ function face(i){
 const hero=one('#trio');
 for(const i of [2,4,7])hero.append(button('放大'+title(i),'',()=>inspect(i)));
 const roles=one('.roles'),tastes=one('.tastes');
-function tile(kind,i){return '<span class="'+kind+'"><img alt="" src="thumb/'+kind+i+'.jpg"></span>'}
+function tile(kind,i){return '<span class="'+kind+'"><img alt="" loading="lazy" decoding="async" src="thumb/'+kind+i+'.jpg" srcset="../light/cosia-frozen/thumb/'+kind+i+'-232.webp"></span>'}
 let role=1;
 function choose(k){
  role=k;
@@ -53,7 +53,7 @@ function choose(k){
  roles.append(button('选择'+cast[k]+'，'+count+'款',c+'<span class="name">'+cast[k]+'<i>'+pad(count)+'</i></span>',()=>choose(k)));
 });
 choose(1);
-packets.forEach((v,i)=>one('.lineup').append(button('查看'+title(i),'<span class="pack"><img src="thumb/sleeve'+i+'.jpg" alt="" fetchpriority="low"></span><b>'+v.flavor+'</b>',()=>inspect(i))));
+packets.forEach((v,i)=>one('.lineup').append(button('查看'+title(i),'<span class="pack"><img loading="lazy" decoding="async" src="thumb/sleeve'+i+'.jpg" srcset="../light/cosia-frozen/thumb/sleeve'+i+'-152.webp" alt="" fetchpriority="low"></span><b>'+v.flavor+'</b>',()=>inspect(i))));
 const dialog=one('dialog'),stage=one('.stage'),flip=one('.flip');
 let current=0,mode='face';
 function inspect(i,format='face'){

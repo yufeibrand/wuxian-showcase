@@ -2,35 +2,213 @@
 <html lang="zh-CN"><head><link rel="icon" href="./mark.svg" type="image/svg+xml">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#ffffff">
-<title>蜡笔小新 · 鲜Q果冻爽 | 无限品牌策划视觉案例</title><link rel="stylesheet" href="./edition.css"><link rel="stylesheet" href="./story.css"></head><body class="fresh-q"><svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><filter id="blur14" x="-60%" y="-70%" width="250%" height="250%"><feGaussianBlur stdDeviation="9"></feGaussianBlur></filter>
+<title>蜡笔小新 · 鲜Q果冻爽 | 无限品牌策划视觉案例</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{font:16px/1.5 "PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;color:#131512;background:#efefed;-webkit-text-size-adjust:100%}
+body{margin:0 auto;background:white;width:min(100%,454px);overflow-wrap:break-word}
+article{--pad:clamp(20px,5.9vw,31px);padding-top:env(safe-area-inset-top)}
+header,footer,.sig{display:flex;align-items:center}
+header,footer{padding:0 var(--pad);justify-content:space-between}
+header{height:61px}
+.sig{font-size:15px;font-weight:700;letter-spacing:-.03em;gap:7px}
+.sig svg{width:37px}
+header>span{font-size:12px;letter-spacing:.04em}
+figure{width:100%;position:relative;overflow:hidden}
+figure svg{width:100%;display:block}
+.intro{padding:clamp(29px,8.2vw,40px) var(--pad) clamp(36px,10.8vw,52px)}
+h1{font-size:clamp(26px,7.6vw,36px);font-weight:750;line-height:1.28;letter-spacing:-.045em}
+h1 span{margin-left:.44em}
+p{font-size:clamp(14.5px,4.15vw,18px);line-height:1.8;color:#4d514f;margin-top:15px;letter-spacing:.005em}
+footer{padding:22px var(--pad) calc(22px + env(safe-area-inset-bottom));border-top:1px solid #e8e8e8;font-size:13px;font-weight:600}
+footer i{font:400 14px/1 Arial;color:#83847f;margin:0 3px}
+a{color:inherit;text-decoration:none;padding:14px 0;font-weight:400}
+@media(min-width:455px){body{min-height:100vh}}
+button{appearance:none;cursor:pointer;background:transparent;outline-offset:-3px;border:0;color:inherit;touch-action:manipulation;display:grid;place-items:center;min-height:44px;min-width:44px}
+:focus-visible{outline:2px solid #222}
+.present{overflow:hidden}
+dialog{background:white;color:inherit;border:0;margin:auto;max-height:none;max-width:none;overflow:hidden}
+dialog::backdrop{background:rgb(24 27 25 / .56)}
+.modal{position:relative;width:min(100vw,520px);height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;max-height:980px;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+.close{justify-self:end;margin:10px 12px 0}
+.roll{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;min-width:0}
+.roll::-webkit-scrollbar{display:none}
+.full{scroll-snap-align:start;scroll-snap-stop:always;flex:none;display:grid;place-items:center;height:100%;min-width:0}
+.full svg{position:absolute;inset:0;height:100%;width:100%}
+.arrows{display:flex;align-items:center;justify-content:center;gap:8vw;gap:min(8vw,42px);padding-bottom:min(5.5vh,48px)}
+.arrows strong{font-size:17px}
+@media (max-height:465px){.modal{padding-top:0}.arrows{padding-bottom:2px}.close{position:absolute;right:2px;top:2px;z-index:3}}
+@media print{.focus-item,.close,dialog,footer a{display:none}}
+
+footer small{display:block;font-size:11px;font-weight:400;color:#686965;margin-top:8px;line-height:1.55}
+footer a{white-space:nowrap;margin-left:12px}
+
+.frame img{width:100%;height:auto;display:block}
+
+nav.bottom{display:flex;justify-content:space-between;margin:0 var(--pad);border-top:1px solid #e8e8e8}
+nav.bottom a{font-size:13px;font-weight:550;padding:18px 0}
+nav.bottom a:last-child{text-align:right}
+nav.bottom a span{color:#71716c;font-size:12px;margin-right:8px;font-weight:400}
+
+header .sig{font-weight:700}
+
+figure > img{width:100%;height:auto;display:block}
+.hit{position:absolute;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+.hit:focus-visible{outline:2px solid #151515;box-shadow:inset 0 0 0 4px white}
+.slices figcaption{font-size:12px;color:#61645f;text-align:center;padding:15px 0 23px}
+.fruit-grid{position:relative}
+.fruit-grid img{display:block;width:100%;height:auto}
+#start figure[data-step="5"]{margin-top:clamp(18px,5vw,25px)}
+
+.switchboard{background:#edf4e8;padding-bottom:4%;transition:background .28s}
+.switchboard .types{display:flex;justify-content:center;gap:3%;padding-inline:5%}
+.flavor{display:flex;align-items:center;justify-content:center;gap:.45em;font-family:inherit;font-weight:500;font-size:clamp(13px,3.8vw,16px);min-height:44px;min-width:21%;position:relative}
+.flavor::before{content:"";width:.82em;aspect-ratio:1;border-radius:50%;background:var(--swatch);box-shadow:inset 0 0 0 1px #0001}
+.flavor[aria-pressed=true]{font-weight:750}
+.flavor[aria-pressed=true]::after{content:"";position:absolute;height:2px;bottom:2px;left:8%;right:8%;background:currentColor}
+.swatch-view{display:block;width:100%;cursor:zoom-in}
+.swatch-view svg{height:auto}
+.swatch-view[hidden]{display:none}
+.madajie-suxin [data-step="3"]{margin-top:clamp(20px,6.6vw,30px)}
+.madajie-suxin [data-step="4"]{margin-top:3px}
+@media(max-width:360px){h1{font-size:24px}p{font-size:14px}footer{font-size:12px}.intro{padding-bottom:29px}}
+@media(prefers-reduced-motion:reduce){.switchboard{transition:none}}
+
+#taste{margin-top:clamp(18px,5.4vw,25px)}
+.tastes{display:flex;width:100%;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.tastes::-webkit-scrollbar{display:none}
+.taste{position:relative;flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+.taste img{display:block;width:100%;height:auto;aspect-ratio:1122/1402}
+.picks{display:grid;grid-template-columns:repeat(4,1fr);padding:10px clamp(8px,2.8vw,15px) 2px}
+.pick{display:flex;align-items:center;justify-content:center;position:relative;gap:.45em;font:inherit;font-size:clamp(12.5px,3.55vw,15px);line-height:1.55;color:#515151;-webkit-tap-highlight-color:transparent;white-space:nowrap;min-height:44px}
+.pick::before{content:'';border-radius:100%;display:block;width:1.38em;height:1.38em;background:url(../light/fresh-q/fruit-800.webp) var(--crop)/300% 200% no-repeat;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.065)}
+.pick[aria-pressed=true]{color:#111;font-weight:700}
+.pick[aria-pressed=true]::after{content:'';height:2px;position:absolute;bottom:0;background:#111;width:4.7em}
+.pick:active{opacity:.62}
+@media print{.tastes{display:block}.taste{break-inside:avoid}.picks,#taste .hit{display:none}}
+
+</style><style>
+:root{--song:"Songti SC",STSong,"Noto Serif CJK SC",SimSun,serif;--curve:cubic-bezier(.19,.72,.15,1);background:#eeefee}
+body{margin:auto;width:100%;max-width:1560px}
+article#start{--pad:clamp(20px,6.15vw,90px);--gutter:var(--pad);--space:clamp(33px,9.2vw,78px);container-type:inline-size;overflow:clip}
+article *,article *:before,article *:after{box-sizing:border-box}
+#start header{padding-inline:var(--pad);height:clamp(56px,5.45vw,85px);position:relative;z-index:3}
+#start header .sig{font-size:clamp(14px,1.23vw,21px);line-height:1.35}
+#start header .sig svg{width:2.08em}
+#start .motion{font:inherit;font-weight:500;display:flex;align-items:center;justify-content:flex-end;font-size:clamp(12px,1vw,16px);gap:7px;min-height:44px;min-width:64px}
+.motion i{display:grid;place-items:center;width:15px;height:15px}
+.motion i:before{content:"";display:block;width:8px;height:11px;border-inline:2px solid}
+.motion[aria-pressed=false] i:before{border:6px solid transparent;border-left:9px solid;border-right:0;width:0;height:0}
+article button,article a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+article img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+article [hidden]{display:none!important}
+article :where(h1,h2,p){text-wrap:pretty}
+.insight{margin-top:1.1em;text-align:left;max-width:35em}
+.insight summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;min-height:47px;border-top:1px solid;font-size:clamp(13px,1.09vw,18px);font-weight:620;list-style:none}
+.insight summary::-webkit-details-marker{display:none}
+.insight summary:after{content:'+';font:400 21px/1 Arial}
+.insight[open] summary:after{content:'−'}
+.insight>div{font-size:clamp(14px,1.17vw,19px);line-height:1.85;padding:5px 0 1em;letter-spacing:.015em}
+.insight[open]>div{animation:none}
+.play .insight[open]>div{animation:read-note .53s var(--curve)}
+@keyframes read-note{from{opacity:.1;translate:0 .42em}}
+#start .folio-note{font-size:clamp(14px,3.95cqw,18px);line-height:1.83;margin:0;font-weight:400;letter-spacing:.012em}
+#start:not(.mengxiaoqin-showroom) nav.bottom{border-top:1px solid #17151322;margin:0;padding:26px var(--pad) max(32px,env(safe-area-inset-bottom));display:flex;align-items:end;background:#fff;color:#121413;gap:12px}
+#start:not(.mengxiaoqin-showroom) nav.bottom a{padding:0;font-weight:650;line-height:1.45;font-size:clamp(14px,4.1cqw,23px)}
+#start:not(.mengxiaoqin-showroom) nav.bottom a:last-child{text-align:right}
+#start:not(.mengxiaoqin-showroom) nav.bottom span{display:block;margin:0 0 .5em;font-weight:400;font-size:clamp(12px,1vw,16px);color:#676765}
+#start footer,#start .credit{background:white;color:#161413;padding:clamp(31px,6cqw,58px) var(--pad);margin:0;border:0}
+#start footer p,#start .credit p,#start footer small{font-size:clamp(12px,1.04vw,16px);line-height:1.7;color:#55575a;margin:.52em 0 0;max-width:60em}
+#start footer p:first-child,#start .credit p:first-child{margin:0;color:#18191b;font-size:clamp(13px,1.12vw,18px);font-weight:600}
+#start footer a{margin-left:10px;white-space:nowrap}
+@media(min-width:760px){
+ #start .folio-note{font-size:clamp(15px,1.42cqw,22px)}
+ #start:not(.mengxiaoqin-showroom) nav.bottom{padding-block:3.75cqw}
+ #start footer{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){html:not(.play) *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+html:not(.play) #start *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+
+.fresh-q{--coal:#15130f;color:var(--coal)}
+.splash{isolation:isolate}
+.splash:after{content:"";pointer-events:none;position:absolute;inset:0;background:url(../light/fresh-q/fruit-800.webp) 100% 0 / auto 200%;opacity:0}
+.play .splash:after{animation:peel 1.75s var(--curve) backwards}
+@keyframes peel{0%,16%{opacity:1;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}95%{opacity:1;clip-path:polygon(-37% 0,0 0,-41% 100%,-43% 100%)}100%{opacity:0;clip-path:polygon(-37% 0,0 0,-41% 100%,-43% 100%)}}
+.leadtext{padding:9cqw var(--pad) 6cqw}
+.intro{padding:0}
+.intro b{font-size:clamp(12px,3.2cqw,17px);letter-spacing:.015em;font-weight:600}
+.intro h1{font-size:12.3cqw;font-weight:900;letter-spacing:-.062em;margin:.12em 0 .42em;line-height:1.16}
+#start .intro .folio-note{color:#37332e}
+.orchard{position:relative;background:#fff;overflow:hidden}
+.flavor-photo{width:100%;aspect-ratio:1.05;position:relative;background:var(--paper);cursor:zoom-in;display:block;overflow:hidden}
+.cut{display:block;background:url(../light/fresh-q/fruit-800.webp) no-repeat;background-size:cover}
+.piece0{background-position:0 0}.piece1{background-position:100% 0}.piece2{background-position:0 100%}.piece3{background-position:100% 100%}
+.orchard .cut{position:absolute;inset:0 47% 0 0;background-size:auto 200%}
+.flavor-photo svg{position:absolute;width:64%;height:auto;top:50%;left:50%;transform:translate(-50%,-50%);filter:drop-shadow(1.4cqw 2cqw 2cqw rgba(60,20,0,.21))}
+.fruit-name{position:absolute;display:block;right:4.6%;top:9%;font:900 13cqw/1 "Noto Sans CJK SC","PingFang SC",sans-serif;writing-mode:vertical-rl;letter-spacing:.02em}
+.fruit-name small{font-size:.46em;margin-top:.18em;align-self:start}
+.filmstrip{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.slices figcaption{padding:6px 0 3cqw}
+.sample{display:block;font:inherit;color:#504c49}
+.sample .cut{width:100%;aspect-ratio:1.42;background-size:auto 200%}
+.sample b{font-size:clamp(13px,3.65cqw,18px);line-height:3;font-weight:500;padding-bottom:.4em}
+.sample[aria-pressed=true] b{color:#111;border-bottom:2px solid;font-weight:750}
+.play .orchard.switching svg,.play .arrived .orchard svg{animation:juice .66s var(--curve)}
+@keyframes juice{from{translate:-8% 12%;opacity:0}to{translate:none;opacity:1}}
+.play .orchard.switching .cut{animation:squeeze .58s var(--curve)}
+@keyframes squeeze{from{clip-path:inset(0 100% 0 0)}}
+.open-cap{margin-top:2cqw}
+.taste-heading{background:#ffe245;color:#141414;display:flex;align-items:start;justify-content:space-between;padding:9cqw var(--pad);gap:4cqw}
+.taste-heading span{font-size:4cqw;font-weight:600;line-height:1.5}
+.taste-heading strong{font-size:10cqw;line-height:1.1;letter-spacing:-.065em}
+#start #taste{margin-top:0}
+.last-title{font-size:7.2cqw;letter-spacing:-.05em;font-weight:800;display:flex;align-items:baseline;justify-content:space-between;margin:9cqw var(--pad) 0}
+.last-title span{font-size:clamp(12px,3.34cqw,18px);font-weight:500;letter-spacing:0}
+@media(min-width:760px){
+ .lead,.bite{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+ .leadtext{padding:5cqw}
+ .intro h1{font-size:6.4cqw}
+ .slices{display:grid;grid-template-columns:57% 1fr;align-items:center;margin-block:6cqw;padding-inline:var(--pad);gap:2cqw}
+ .fruit-name{font-size:6cqw}
+ .filmstrip{grid-template-columns:repeat(2,1fr);gap:1cqw}
+ .taste-heading{grid-column:span 2;align-items:center;padding:4cqw var(--pad)}
+ .taste-heading strong{font-size:5cqw}.taste-heading br{display:none}
+ .taste-heading span{font-size:2cqw}
+ .open-cap{grid-area:2/1;margin:0}
+ #taste{grid-area:2/2}
+ .bite{align-items:start}
+ .last-title{font-size:4.4cqw;margin-top:5cqw}
+ #start figure[data-step="5"]{width:82%;margin:2.5cqw auto 4cqw}
+}
+
+</style></head><body class="fresh-q"><svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><filter id="blur14" x="-60%" y="-70%" width="250%" height="250%"><feGaussianBlur stdDeviation="9"></feGaussianBlur></filter>
 <filter id="blur5" x="-60%" y="-70%" width="250%" height="250%"><feGaussianBlur stdDeviation="3.7"></feGaussianBlur></filter>
 <radialGradient id="fog"><stop stop-color="#181c1d"></stop><stop offset=".6" stop-color="#1c2a2b" stop-opacity=".5"></stop><stop offset="1" stop-color="#1e2929" stop-opacity="0"></stop></radialGradient></defs></svg>
 <article id="start" class="fresh-q"><header><a class="sig" aria-label="返回全部案例" href="../"><svg aria-hidden="true" viewBox="0 0 74 36"><path d="M37 18C30 10 25.3 4.5 17.8 4.5a13.5 13.5 0 1 0 0 27c7.5 0 12.2-5.5 19.2-13.5S48.7 4.5 56.2 4.5a13.5 13.5 0 1 1 0 27C48.7 31.5 44 26 37 18Z" stroke="currentColor" stroke-width="8.5" fill="none"></path><path d="M24.2 27.1 40.1 14.5 30.2 26Z" fill="currentColor"></path></svg>无限品牌策划</a><button class="motion" type="button" aria-pressed="true" aria-label="页面动效"><i aria-hidden="true"></i><span>动效开</span></button></header>
-<div class="lead"><figure data-step="1" class="splash"><img src="./cover.jpg" alt="浅水里的鲜Q香桔味果冻爽，果肉和包装一起映在水面上" width="1122" height="1402"><button type="button" class="hit" style="left:0%;top:0%;width:100%;height:100%" data-product="1" aria-label="查看香桔味包装正面"></button></figure><div class="leadtext"><section class="intro"><b>蜡笔小新　/　系列包装设计</b><h1>鲜Q果冻爽</h1><p class="folio-note">杯沿一斜，果肉满出来。<br>把一杯水果，装进一只小袋。</p></section><details class="insight decision"><summary>四种水果，怎么让人一眼认出？</summary><div>黑色圆标留在右上角，给水果腾出袋面中央最大的一块。菠萝配蓝底，葡萄配紫底，香桔和黄桃用不同的暖色。离远看是颜色，拿到手才看得见果肉的纹理。</div></details></div></div>
+<div class="lead"><figure data-step="1" class="splash"><img loading="eager" fetchpriority="high" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="../light/fresh-q/cover-800.webp 800w, ../light/fresh-q/cover-1122.webp 1122w" src="./cover.jpg" alt="浅水里的鲜Q香桔味果冻爽，果肉和包装一起映在水面上" width="1122" height="1402"><button type="button" class="hit" style="left:0%;top:0%;width:100%;height:100%" data-product="1" aria-label="查看香桔味包装正面"></button></figure><div class="leadtext"><section class="intro"><b>蜡笔小新　/　系列包装设计</b><h1>鲜Q果冻爽</h1><p class="folio-note">杯沿一斜，果肉满出来。<br>把一杯水果，装进一只小袋。</p></section><details class="insight decision"><summary>四种水果，怎么让人一眼认出？</summary><div>黑色圆标留在右上角，给水果腾出袋面中央最大的一块。菠萝配蓝底，葡萄配紫底，香桔和黄桃用不同的暖色。离远看是颜色，拿到手才看得见果肉的纹理。</div></details></div></div>
 
-<figure class="slices" data-step="2"><div class="orchard"><button type="button" class="flavor-photo" data-product="0" aria-label="放大菠萝味包装" style="--paper:#ffe05c"><span class="cut piece0"></span><span class="fruit-name">菠萝<small>味</small></span><svg role="img" aria-label="菠萝味" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 500" width="390" height="500"><g transform="translate(195 245) rotate(0) scale(0.6112359550561798) translate(-234.25 -505.5)" data-original="fresh.webp"><defs><clipPath id="zest0"><path clip-rule="evenodd" d="M56.4 806 V329 q0 -39 39 -39 H185 v-8 h29 v-14 h-29 v-4.7 h29 v-15 h-29 v-5 h4 v-9 h9 v-55 q0-7 7-7 h63 q7 0 7 7 v55 h9 v9 h4 v5 h-29 v15 h29 v4.7 h-29 v14 h29 v8 H373.5 q38 0 38 39 V810 Q411.5 838 380.5 838.5 H86 Q56.4 838.5 56.4 806Z M362 325 a14 14 0 1 1 28 0 a14 14 0 1 1 -28 0Z"></path></clipPath></defs><image href="./fresh.webp" width="1536" height="1024" x="0" y="0" preserveAspectRatio="xMidYMid meet" clip-path="url(#zest0)"></image></g></svg></button><button type="button" class="flavor-photo" data-product="1" aria-label="放大香桔味包装" style="--paper:#ffb543" hidden=""><span class="cut piece1"></span><span class="fruit-name">香桔<small>味</small></span><svg role="img" aria-label="香桔味" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 500" width="390" height="500"><g transform="translate(195 245) rotate(0) scale(0.6112359550561798) translate(-590.7 -505.5)" data-original="fresh.webp"><defs><clipPath id="zest1"><path clip-rule="evenodd" d="M414.09999999999997 806 V329 q0 -39 39 -39 H540 v-8 h29 v-14 h-29 v-4.7 h29 v-15 h-29 v-5 h4 v-9 h9 v-55 q0-7 7-7 h63 q7 0 7 7 v55 h9 v9 h4 v5 h-29 v15 h29 v4.7 h-29 v14 h29 v8 H728.7 q38 0 38 39 V810 Q766.7 838 735.7 838.5 H443.7 Q414.09999999999997 838.5 414.09999999999997 806Z M715 325 a14 14 0 1 1 28 0 a14 14 0 1 1 -28 0Z"></path></clipPath></defs><image href="./fresh.webp" width="1536" height="1024" x="0" y="0" preserveAspectRatio="xMidYMid meet" clip-path="url(#zest1)"></image></g></svg></button><button type="button" class="flavor-photo" data-product="2" aria-label="放大葡萄味包装" style="--paper:#cfb5ec" hidden=""><span class="cut piece2"></span><span class="fruit-name">葡萄<small>味</small></span><svg role="img" aria-label="葡萄味" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 500" width="390" height="500"><g transform="translate(195 245) rotate(0) scale(0.6112359550561798) translate(-945 -505.5)" data-original="fresh.webp"><defs><clipPath id="zest2"><path clip-rule="evenodd" d="M768.9 806 V329 q0 -39 39 -39 H894 v-8 h29 v-14 h-29 v-4.7 h29 v-15 h-29 v-5 h4 v-9 h9 v-55 q0-7 7-7 h63 q7 0 7 7 v55 h9 v9 h4 v5 h-29 v15 h29 v4.7 h-29 v14 h29 v8 H1082.5 q38 0 38 39 V810 Q1120.5 838 1089.5 838.5 H798.5 Q768.9 838.5 768.9 806Z M1072 325 a14 14 0 1 1 28 0 a14 14 0 1 1 -28 0Z"></path></clipPath></defs><image href="./fresh.webp" width="1536" height="1024" x="0" y="0" preserveAspectRatio="xMidYMid meet" clip-path="url(#zest2)"></image></g></svg></button><button type="button" class="flavor-photo" data-product="3" aria-label="放大黄桃味包装" style="--paper:#ffbfa8" hidden=""><span class="cut piece3"></span><span class="fruit-name">黄桃<small>味</small></span><svg role="img" aria-label="黄桃味" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 500" width="390" height="500"><g transform="translate(195 245) rotate(0) scale(0.6112359550561798) translate(-1301.45 -505.5)" data-original="fresh.webp"><defs><clipPath id="zest3"><path clip-rule="evenodd" d="M1123.7 806 V329 q0 -39 39 -39 H1250 v-8 h29 v-14 h-29 v-4.7 h29 v-15 h-29 v-5 h4 v-9 h9 v-55 q0-7 7-7 h63 q7 0 7 7 v55 h9 v9 h4 v5 h-29 v15 h29 v4.7 h-29 v14 h29 v8 H1440.6 q38 0 38 39 V810 Q1478.6 838 1447.6 838.5 H1153.3 Q1123.7 838.5 1123.7 806Z M1430 325 a14 14 0 1 1 28 0 a14 14 0 1 1 -28 0Z"></path></clipPath></defs><image href="./fresh.webp" width="1536" height="1024" x="0" y="0" preserveAspectRatio="xMidYMid meet" clip-path="url(#zest3)"></image></g></svg></button></div><figcaption class="filmstrip"><button type="button" class="sample" aria-pressed="true"><span class="cut piece0"></span><b>菠萝</b></button><button type="button" class="sample" aria-pressed="false"><span class="cut piece1"></span><b>香桔</b></button><button type="button" class="sample" aria-pressed="false"><span class="cut piece2"></span><b>葡萄</b></button><button type="button" class="sample" aria-pressed="false"><span class="cut piece3"></span><b>黄桃</b></button></figcaption></figure>
-<div class="bite"><figure data-step="3" class="open-cap"><img src="./unscrew.jpg" alt="一手握住挂着水珠的葡萄味果冻爽，一手拧开白色小盖" width="1254" height="1254"><button type="button" class="hit" style="left:18%;top:24%;width:65%;height:76%" data-product="2" aria-label="查看葡萄味包装正面"></button></figure><div class="taste-heading"><span>旋开盖子。</span><strong>这一口，<br>选什么味？</strong></div><figure data-step="4" id="taste" aria-label="鲜Q果冻爽四款口味">
+<figure class="slices" data-step="2"><div class="orchard"><button type="button" class="flavor-photo" data-product="0" aria-label="放大菠萝味包装" style="--paper:#ffe05c"><span class="cut piece0"></span><span class="fruit-name">菠萝<small>味</small></span><svg role="img" aria-label="菠萝味" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 500" width="390" height="500"><g transform="translate(195 245) rotate(0) scale(0.6112359550561798) translate(-234.25 -505.5)" data-original="fresh.webp"><defs><clipPath id="zest0"><path clip-rule="evenodd" d="M56.4 806 V329 q0 -39 39 -39 H185 v-8 h29 v-14 h-29 v-4.7 h29 v-15 h-29 v-5 h4 v-9 h9 v-55 q0-7 7-7 h63 q7 0 7 7 v55 h9 v9 h4 v5 h-29 v15 h29 v4.7 h-29 v14 h29 v8 H373.5 q38 0 38 39 V810 Q411.5 838 380.5 838.5 H86 Q56.4 838.5 56.4 806Z M362 325 a14 14 0 1 1 28 0 a14 14 0 1 1 -28 0Z"></path></clipPath></defs><image href="../light/fresh-q/fresh-1056.webp" width="1536" height="1024" x="0" y="0" preserveAspectRatio="xMidYMid meet" clip-path="url(#zest0)"></image></g></svg></button><button type="button" class="flavor-photo" data-product="1" aria-label="放大香桔味包装" style="--paper:#ffb543" hidden=""><span class="cut piece1"></span><span class="fruit-name">香桔<small>味</small></span><svg role="img" aria-label="香桔味" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 500" width="390" height="500"><g transform="translate(195 245) rotate(0) scale(0.6112359550561798) translate(-590.7 -505.5)" data-original="fresh.webp"><defs><clipPath id="zest1"><path clip-rule="evenodd" d="M414.09999999999997 806 V329 q0 -39 39 -39 H540 v-8 h29 v-14 h-29 v-4.7 h29 v-15 h-29 v-5 h4 v-9 h9 v-55 q0-7 7-7 h63 q7 0 7 7 v55 h9 v9 h4 v5 h-29 v15 h29 v4.7 h-29 v14 h29 v8 H728.7 q38 0 38 39 V810 Q766.7 838 735.7 838.5 H443.7 Q414.09999999999997 838.5 414.09999999999997 806Z M715 325 a14 14 0 1 1 28 0 a14 14 0 1 1 -28 0Z"></path></clipPath></defs><image href="../light/fresh-q/fresh-1056.webp" width="1536" height="1024" x="0" y="0" preserveAspectRatio="xMidYMid meet" clip-path="url(#zest1)"></image></g></svg></button><button type="button" class="flavor-photo" data-product="2" aria-label="放大葡萄味包装" style="--paper:#cfb5ec" hidden=""><span class="cut piece2"></span><span class="fruit-name">葡萄<small>味</small></span><svg role="img" aria-label="葡萄味" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 500" width="390" height="500"><g transform="translate(195 245) rotate(0) scale(0.6112359550561798) translate(-945 -505.5)" data-original="fresh.webp"><defs><clipPath id="zest2"><path clip-rule="evenodd" d="M768.9 806 V329 q0 -39 39 -39 H894 v-8 h29 v-14 h-29 v-4.7 h29 v-15 h-29 v-5 h4 v-9 h9 v-55 q0-7 7-7 h63 q7 0 7 7 v55 h9 v9 h4 v5 h-29 v15 h29 v4.7 h-29 v14 h29 v8 H1082.5 q38 0 38 39 V810 Q1120.5 838 1089.5 838.5 H798.5 Q768.9 838.5 768.9 806Z M1072 325 a14 14 0 1 1 28 0 a14 14 0 1 1 -28 0Z"></path></clipPath></defs><image href="../light/fresh-q/fresh-1056.webp" width="1536" height="1024" x="0" y="0" preserveAspectRatio="xMidYMid meet" clip-path="url(#zest2)"></image></g></svg></button><button type="button" class="flavor-photo" data-product="3" aria-label="放大黄桃味包装" style="--paper:#ffbfa8" hidden=""><span class="cut piece3"></span><span class="fruit-name">黄桃<small>味</small></span><svg role="img" aria-label="黄桃味" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 500" width="390" height="500"><g transform="translate(195 245) rotate(0) scale(0.6112359550561798) translate(-1301.45 -505.5)" data-original="fresh.webp"><defs><clipPath id="zest3"><path clip-rule="evenodd" d="M1123.7 806 V329 q0 -39 39 -39 H1250 v-8 h29 v-14 h-29 v-4.7 h29 v-15 h-29 v-5 h4 v-9 h9 v-55 q0-7 7-7 h63 q7 0 7 7 v55 h9 v9 h4 v5 h-29 v15 h29 v4.7 h-29 v14 h29 v8 H1440.6 q38 0 38 39 V810 Q1478.6 838 1447.6 838.5 H1153.3 Q1123.7 838.5 1123.7 806Z M1430 325 a14 14 0 1 1 28 0 a14 14 0 1 1 -28 0Z"></path></clipPath></defs><image href="../light/fresh-q/fresh-1056.webp" width="1536" height="1024" x="0" y="0" preserveAspectRatio="xMidYMid meet" clip-path="url(#zest3)"></image></g></svg></button></div><figcaption class="filmstrip"><button type="button" class="sample" aria-pressed="true"><span class="cut piece0"></span><b>菠萝</b></button><button type="button" class="sample" aria-pressed="false"><span class="cut piece1"></span><b>香桔</b></button><button type="button" class="sample" aria-pressed="false"><span class="cut piece2"></span><b>葡萄</b></button><button type="button" class="sample" aria-pressed="false"><span class="cut piece3"></span><b>黄桃</b></button></figcaption></figure>
+<div class="bite"><figure data-step="3" class="open-cap"><img loading="lazy" decoding="async" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="../light/fresh-q/unscrew-800.webp 800w, ../light/fresh-q/unscrew-1122.webp 1122w" src="./unscrew.jpg" alt="一手握住挂着水珠的葡萄味果冻爽，一手拧开白色小盖" width="1254" height="1254"><button type="button" class="hit" style="left:18%;top:24%;width:65%;height:76%" data-product="2" aria-label="查看葡萄味包装正面"></button></figure><div class="taste-heading"><span>旋开盖子。</span><strong>这一口，<br>选什么味？</strong></div><figure data-step="4" id="taste" aria-label="鲜Q果冻爽四款口味">
 <div class="tastes" role="group" aria-label="左右滑动切换口味">
 <div class="taste" id="taste-pineapple" role="group" aria-label="菠萝味，1 / 4">
- <img src="./taste-pineapple.png" width="1122" height="1402" alt="菠萝切面和果冻沿左侧铺开，右侧是天蓝色的鲜Q菠萝味吸嘴袋。" decoding="async" fetchpriority="auto">
+ <img loading="lazy" decoding="async" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="../light/fresh-q/taste-pineapple-800.webp 800w, ../light/fresh-q/taste-pineapple-1122.webp 1122w" src="./taste-pineapple.png" width="1122" height="1402" alt="菠萝切面和果冻沿左侧铺开，右侧是天蓝色的鲜Q菠萝味吸嘴袋。">
  <button class="hit" type="button" aria-label="放大菠萝味包装" aria-haspopup="dialog" data-product="0" style="left:63.101604278074866%;top:37.51783166904422%;width:41.096256684491976%;height:62.05420827389444%;transform:translate(-50%,-50%) rotate(-16deg)"></button>
 </div>
 <div class="taste" id="taste-mandarin" role="group" aria-label="香桔味，2 / 4">
- <img src="./taste-mandarin.png" width="1122" height="1402" alt="鲜Q香桔味吸嘴袋与香桔切面相对，桔瓣嵌入透亮的金橙色果冻。" decoding="async" fetchpriority="low">
+ <img loading="lazy" decoding="async" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="../light/fresh-q/taste-mandarin-800.webp 800w, ../light/fresh-q/taste-mandarin-1122.webp 1122w" src="./taste-mandarin.png" width="1122" height="1402" alt="鲜Q香桔味吸嘴袋与香桔切面相对，桔瓣嵌入透亮的金橙色果冻。">
  <button class="hit" type="button" aria-label="放大香桔味包装" aria-haspopup="dialog" data-product="1" style="left:33.9572192513369%;top:41.65477888730385%;width:44.02495543672014%;height:66.47646219686163%;transform:translate(-50%,-50%) rotate(0deg)"></button>
 </div>
 <div class="taste" id="taste-grape" role="group" aria-label="葡萄味，3 / 4">
- <img src="./taste-grape.png" width="1122" height="1402" alt="紫色葡萄和果冻分列对角，中间是鲜Q葡萄味吸嘴袋。" decoding="async" fetchpriority="low">
+ <img loading="lazy" decoding="async" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="../light/fresh-q/taste-grape-800.webp 800w, ../light/fresh-q/taste-grape-1122.webp 1122w" src="./taste-grape.png" width="1122" height="1402" alt="紫色葡萄和果冻分列对角，中间是鲜Q葡萄味吸嘴袋。">
  <button class="hit" type="button" aria-label="放大葡萄味包装" aria-haspopup="dialog" data-product="2" style="left:57.93226381461675%;top:50.85592011412268%;width:46.33957219251337%;height:69.97146932952924%;transform:translate(-50%,-50%) rotate(28deg)"></button>
 </div>
 <div class="taste" id="taste-peach" role="group" aria-label="黄桃味，4 / 4">
- <img src="./taste-peach.png" width="1122" height="1402" alt="粉色鲜Q黄桃味吸嘴袋沿着桃片的弧线斜放，切开的黄桃贴着琥珀色果冻。" decoding="async" fetchpriority="low">
+ <img loading="lazy" decoding="async" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="../light/fresh-q/taste-peach-800.webp 800w, ../light/fresh-q/taste-peach-1122.webp 1122w" src="./taste-peach.png" width="1122" height="1402" alt="粉色鲜Q黄桃味吸嘴袋沿着桃片的弧线斜放，切开的黄桃贴着琥珀色果冻。">
  <button class="hit" type="button" aria-label="放大黄桃味包装" aria-haspopup="dialog" data-product="3" style="left:35.20499108734403%;top:39.229671897289585%;width:41.52139037433155%;height:62.69614835948645%;transform:translate(-50%,-50%) rotate(14deg)"></button>
 </div>
 </div>
 <figcaption class="picks" aria-label="选择口味"><button type="button" class="pick" aria-pressed="true" aria-controls="taste-pineapple" style="--crop:0% 0%">菠萝味</button><button type="button" class="pick" aria-pressed="false" aria-controls="taste-mandarin" style="--crop:100% 0%">香桔味</button><button type="button" class="pick" aria-pressed="false" aria-controls="taste-grape" style="--crop:0% 100%">葡萄味</button><button type="button" class="pick" aria-pressed="false" aria-controls="taste-peach" style="--crop:100% 100%">黄桃味</button></figcaption>
 </figure></div>
 
-<div class="last-title">四袋，四种鲜。<span>每袋 150 克</span></div><figure data-step="5"><img src="./fresh.webp" alt="鲜Q果冻爽全系列，菠萝、香桔、葡萄、黄桃四款正面" width="1536" height="1024"><button type="button" class="hit" style="left:3.5%;top:12%;width:23.2%;height:74%" data-product="0" aria-label="查看菠萝味包装正面"></button><button type="button" class="hit" style="left:26.7%;top:12%;width:23.2%;height:74%" data-product="1" aria-label="查看香桔味包装正面"></button><button type="button" class="hit" style="left:49.9%;top:12%;width:23.2%;height:74%" data-product="2" aria-label="查看葡萄味包装正面"></button><button type="button" class="hit" style="left:73.1%;top:12%;width:23.2%;height:74%" data-product="3" aria-label="查看黄桃味包装正面"></button></figure>
+<div class="last-title">四袋，四种鲜。<span>每袋 150 克</span></div><figure data-step="5"><img loading="lazy" decoding="async" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="../light/fresh-q/fresh-1056.webp 1056w, ../light/fresh-q/fresh-1280.webp 1280w" src="./fresh.webp" alt="鲜Q果冻爽全系列，菠萝、香桔、葡萄、黄桃四款正面" width="1536" height="1024"><button type="button" class="hit" style="left:3.5%;top:12%;width:23.2%;height:74%" data-product="0" aria-label="查看菠萝味包装正面"></button><button type="button" class="hit" style="left:26.7%;top:12%;width:23.2%;height:74%" data-product="1" aria-label="查看香桔味包装正面"></button><button type="button" class="hit" style="left:49.9%;top:12%;width:23.2%;height:74%" data-product="2" aria-label="查看葡萄味包装正面"></button><button type="button" class="hit" style="left:73.1%;top:12%;width:23.2%;height:74%" data-product="3" aria-label="查看黄桃味包装正面"></button></figure>
 <footer><div>蜡笔小新 <i>×</i> 无限品牌策划<small>包装依据项目效果稿展示，场景为 AI 渲染。</small></div><a href="#start">回到顶部 ↑</a></footer>
-<nav class="bottom" aria-label="作品导航"><a href="../">← 全部案例</a><a href="../caigongguan/"><span>下一组</span>菜公馆 →</a></nav></article><dialog aria-label="单款包装正面"><div class="modal"><button class="close" aria-label="关闭大图" autofocus=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="24" height="24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"></path></svg></button><div class="roll"><figure class="full"><svg role="img" aria-label="菠萝味" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 500" width="390" height="500"><g transform="translate(195 245) rotate(0) scale(0.6112359550561798) translate(-234.25 -505.5)" data-original="fresh.webp"><defs><clipPath id="clip20"><path clip-rule="evenodd" d="M56.4 806 V329 q0 -39 39 -39 H185 v-8 h29 v-14 h-29 v-4.7 h29 v-15 h-29 v-5 h4 v-9 h9 v-55 q0-7 7-7 h63 q7 0 7 7 v55 h9 v9 h4 v5 h-29 v15 h29 v4.7 h-29 v14 h29 v8 H373.5 q38 0 38 39 V810 Q411.5 838 380.5 838.5 H86 Q56.4 838.5 56.4 806Z M362 325 a14 14 0 1 1 28 0 a14 14 0 1 1 -28 0Z"></path></clipPath></defs><image href="./fresh.webp" width="1536" height="1024" x="0" y="0" preserveAspectRatio="xMidYMid meet" clip-path="url(#clip20)"></image></g></svg></figure><figure class="full"><svg role="img" aria-label="香桔味" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 500" width="390" height="500"><g transform="translate(195 245) rotate(0) scale(0.6112359550561798) translate(-590.7 -505.5)" data-original="fresh.webp"><defs><clipPath id="clip21"><path clip-rule="evenodd" d="M414.09999999999997 806 V329 q0 -39 39 -39 H540 v-8 h29 v-14 h-29 v-4.7 h29 v-15 h-29 v-5 h4 v-9 h9 v-55 q0-7 7-7 h63 q7 0 7 7 v55 h9 v9 h4 v5 h-29 v15 h29 v4.7 h-29 v14 h29 v8 H728.7 q38 0 38 39 V810 Q766.7 838 735.7 838.5 H443.7 Q414.09999999999997 838.5 414.09999999999997 806Z M715 325 a14 14 0 1 1 28 0 a14 14 0 1 1 -28 0Z"></path></clipPath></defs><image href="./fresh.webp" width="1536" height="1024" x="0" y="0" preserveAspectRatio="xMidYMid meet" clip-path="url(#clip21)"></image></g></svg></figure><figure class="full"><svg role="img" aria-label="葡萄味" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 500" width="390" height="500"><g transform="translate(195 245) rotate(0) scale(0.6112359550561798) translate(-945 -505.5)" data-original="fresh.webp"><defs><clipPath id="clip22"><path clip-rule="evenodd" d="M768.9 806 V329 q0 -39 39 -39 H894 v-8 h29 v-14 h-29 v-4.7 h29 v-15 h-29 v-5 h4 v-9 h9 v-55 q0-7 7-7 h63 q7 0 7 7 v55 h9 v9 h4 v5 h-29 v15 h29 v4.7 h-29 v14 h29 v8 H1082.5 q38 0 38 39 V810 Q1120.5 838 1089.5 838.5 H798.5 Q768.9 838.5 768.9 806Z M1072 325 a14 14 0 1 1 28 0 a14 14 0 1 1 -28 0Z"></path></clipPath></defs><image href="./fresh.webp" width="1536" height="1024" x="0" y="0" preserveAspectRatio="xMidYMid meet" clip-path="url(#clip22)"></image></g></svg></figure><figure class="full"><svg role="img" aria-label="黄桃味" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 500" width="390" height="500"><g transform="translate(195 245) rotate(0) scale(0.6112359550561798) translate(-1301.45 -505.5)" data-original="fresh.webp"><defs><clipPath id="clip23"><path clip-rule="evenodd" d="M1123.7 806 V329 q0 -39 39 -39 H1250 v-8 h29 v-14 h-29 v-4.7 h29 v-15 h-29 v-5 h4 v-9 h9 v-55 q0-7 7-7 h63 q7 0 7 7 v55 h9 v9 h4 v5 h-29 v15 h29 v4.7 h-29 v14 h29 v8 H1440.6 q38 0 38 39 V810 Q1478.6 838 1447.6 838.5 H1153.3 Q1123.7 838.5 1123.7 806Z M1430 325 a14 14 0 1 1 28 0 a14 14 0 1 1 -28 0Z"></path></clipPath></defs><image href="./fresh.webp" width="1536" height="1024" x="0" y="0" preserveAspectRatio="xMidYMid meet" clip-path="url(#clip23)"></image></g></svg></figure></div><div class="arrows"><button class="prev" aria-label="上一款"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="24" height="24" aria-hidden="true"><path d="M16 4L8 12L16 20"></path></svg></button><strong aria-live="polite"></strong><button class="next" aria-label="下一款"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="24" height="24" aria-hidden="true"><path d="M8 4L16 12L8 20"></path></svg></button></div></div></dialog><script src="./viewer.js" defer=""></script><script defer="" src="./story.js"></script></body></html>
+<nav class="bottom" aria-label="作品导航"><a href="../">← 全部案例</a><a href="../caigongguan/"><span>下一组</span>菜公馆 →</a></nav></article><dialog aria-label="单款包装正面"><div class="modal"><button class="close" aria-label="关闭大图" autofocus=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="24" height="24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"></path></svg></button><div class="roll"><figure class="full"><svg role="img" aria-label="菠萝味" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 500" width="390" height="500"><g transform="translate(195 245) rotate(0) scale(0.6112359550561798) translate(-234.25 -505.5)" data-original="fresh.webp"><defs><clipPath id="clip20"><path clip-rule="evenodd" d="M56.4 806 V329 q0 -39 39 -39 H185 v-8 h29 v-14 h-29 v-4.7 h29 v-15 h-29 v-5 h4 v-9 h9 v-55 q0-7 7-7 h63 q7 0 7 7 v55 h9 v9 h4 v5 h-29 v15 h29 v4.7 h-29 v14 h29 v8 H373.5 q38 0 38 39 V810 Q411.5 838 380.5 838.5 H86 Q56.4 838.5 56.4 806Z M362 325 a14 14 0 1 1 28 0 a14 14 0 1 1 -28 0Z"></path></clipPath></defs><image data-original="./fresh.webp" href="../light/fresh-q/fresh-1056.webp" width="1536" height="1024" x="0" y="0" preserveAspectRatio="xMidYMid meet" clip-path="url(#clip20)"></image></g></svg></figure><figure class="full"><svg role="img" aria-label="香桔味" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 500" width="390" height="500"><g transform="translate(195 245) rotate(0) scale(0.6112359550561798) translate(-590.7 -505.5)" data-original="fresh.webp"><defs><clipPath id="clip21"><path clip-rule="evenodd" d="M414.09999999999997 806 V329 q0 -39 39 -39 H540 v-8 h29 v-14 h-29 v-4.7 h29 v-15 h-29 v-5 h4 v-9 h9 v-55 q0-7 7-7 h63 q7 0 7 7 v55 h9 v9 h4 v5 h-29 v15 h29 v4.7 h-29 v14 h29 v8 H728.7 q38 0 38 39 V810 Q766.7 838 735.7 838.5 H443.7 Q414.09999999999997 838.5 414.09999999999997 806Z M715 325 a14 14 0 1 1 28 0 a14 14 0 1 1 -28 0Z"></path></clipPath></defs><image data-original="./fresh.webp" href="../light/fresh-q/fresh-1056.webp" width="1536" height="1024" x="0" y="0" preserveAspectRatio="xMidYMid meet" clip-path="url(#clip21)"></image></g></svg></figure><figure class="full"><svg role="img" aria-label="葡萄味" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 500" width="390" height="500"><g transform="translate(195 245) rotate(0) scale(0.6112359550561798) translate(-945 -505.5)" data-original="fresh.webp"><defs><clipPath id="clip22"><path clip-rule="evenodd" d="M768.9 806 V329 q0 -39 39 -39 H894 v-8 h29 v-14 h-29 v-4.7 h29 v-15 h-29 v-5 h4 v-9 h9 v-55 q0-7 7-7 h63 q7 0 7 7 v55 h9 v9 h4 v5 h-29 v15 h29 v4.7 h-29 v14 h29 v8 H1082.5 q38 0 38 39 V810 Q1120.5 838 1089.5 838.5 H798.5 Q768.9 838.5 768.9 806Z M1072 325 a14 14 0 1 1 28 0 a14 14 0 1 1 -28 0Z"></path></clipPath></defs><image data-original="./fresh.webp" href="../light/fresh-q/fresh-1056.webp" width="1536" height="1024" x="0" y="0" preserveAspectRatio="xMidYMid meet" clip-path="url(#clip22)"></image></g></svg></figure><figure class="full"><svg role="img" aria-label="黄桃味" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 500" width="390" height="500"><g transform="translate(195 245) rotate(0) scale(0.6112359550561798) translate(-1301.45 -505.5)" data-original="fresh.webp"><defs><clipPath id="clip23"><path clip-rule="evenodd" d="M1123.7 806 V329 q0 -39 39 -39 H1250 v-8 h29 v-14 h-29 v-4.7 h29 v-15 h-29 v-5 h4 v-9 h9 v-55 q0-7 7-7 h63 q7 0 7 7 v55 h9 v9 h4 v5 h-29 v15 h29 v4.7 h-29 v14 h29 v8 H1440.6 q38 0 38 39 V810 Q1478.6 838 1447.6 838.5 H1153.3 Q1123.7 838.5 1123.7 806Z M1430 325 a14 14 0 1 1 28 0 a14 14 0 1 1 -28 0Z"></path></clipPath></defs><image data-original="./fresh.webp" href="../light/fresh-q/fresh-1056.webp" width="1536" height="1024" x="0" y="0" preserveAspectRatio="xMidYMid meet" clip-path="url(#clip23)"></image></g></svg></figure></div><div class="arrows"><button class="prev" aria-label="上一款"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="24" height="24" aria-hidden="true"><path d="M16 4L8 12L16 20"></path></svg></button><strong aria-live="polite"></strong><button class="next" aria-label="下一款"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="24" height="24" aria-hidden="true"><path d="M8 4L16 12L8 20"></path></svg></button></div></div></dialog><script src="./viewer.js?v=fast1" defer=""></script><script defer="" src="./story.js?v=fast1"></script></body></html>

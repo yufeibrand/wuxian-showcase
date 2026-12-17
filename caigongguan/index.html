@@ -7,8 +7,223 @@
 <meta name="theme-color" content="#f0f0f0">
 <title>菜公馆 TSAI MANSION · 品牌定位与视觉识别 · 无限品牌策划视觉案例</title>
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="case.css">
-<script defer src="case.js"></script>
+<style>
+:root {
+  --paper:#f0f0f0;
+  --black:#040000;
+  --metal:#b8755d;
+  --margin:clamp(20px,6.1vw,122px);
+  --song:"Songti SC","STSong","Noto Serif CJK SC",SimSun,serif;
+  --sans:"Helvetica Neue",Arial,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  --ease:cubic-bezier(.2,.72,.16,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper);color:var(--black);-webkit-text-size-adjust:100%;font-family:var(--sans)}
+body{min-width:0}
+a,button{color:inherit;text-decoration:none}
+button{border:0;background:none;font:inherit;cursor:pointer;touch-action:manipulation}
+button,a,input{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid #c27154;outline-offset:3px}
+::selection{background:#e5ae97;color:#080400}
+.sr{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+img,svg{display:block;width:100%;height:auto}
+img{-webkit-user-drag:none;user-select:none;pointer-events:none}
+article{margin:auto;max-width:2100px;overflow:clip;container-type:inline-size}
+header,nav.bottom{display:flex;align-items:center;justify-content:space-between;padding-inline:var(--margin)}
+header{padding-top:env(safe-area-inset-top);height:calc(clamp(56px,5.45vw,95px) + env(safe-area-inset-top));background:#fff}
+.sig,.motion{display:inline-flex;align-items:center;gap:.56em;min-height:44px}
+.sig{font-size:clamp(14px,1.22vw,21px);font-weight:700;letter-spacing:-.02em}
+.sig svg{width:2.08em}
+.motion{font-size:clamp(12px,.97vw,16px);min-width:6em;justify-content:flex-end}
+.motion i{display:flex;align-items:center;justify-content:center;width:16px;height:16px}
+.motion i:before{content:"";display:block;width:4px;height:11px;border-inline:2px solid}
+.motion[aria-pressed=false] i:before{border:6px solid transparent;border-left:9px solid;border-right:0;width:0;height:0}
+/* The two full-bleed title plates retain their source proportions. */
+.hero{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:1.074;background:#a61400}
+.hero>img,.ink>img,.ink{position:absolute;inset:0;width:100%;height:100%}
+.hero img{object-fit:cover;object-position:47.1% center}
+.ink{background:var(--black);clip-path:circle(0% at 50% 46%);overflow:hidden}
+.ink>img{object-position:52.5% center}
+.title{display:flex;align-items:center;justify-content:space-between;margin:0 var(--margin);padding:clamp(24px,3vw,56px) 0 clamp(28px,3.8vw,72px);border-bottom:1px solid}
+.title h1{font-size:clamp(40px,11.8vw,96px);line-height:1.08;letter-spacing:-.05em;margin-left:-.03em}
+.title div{font-weight:500;line-height:1.65;text-align:right;font-size:clamp(13px,3.5vw,19px)}
+.opening{padding:clamp(50px,14vw,100px) var(--margin) clamp(36px,9vw,95px)}
+h2,blockquote,.lines{font-family:var(--song);font-weight:500}
+h2{font-size:11.5cqw;line-height:1.21;letter-spacing:-.05em}
+.verse{position:relative}
+.verse h2 span{margin-left:1em}
+.copy{font-size:clamp(15px,3.9vw,19px);line-height:1.85;letter-spacing:.01em;color:#36322f;text-wrap:pretty}
+.intro .copy{margin:8cqw 0 0}
+.seal{width:20.8cqw;position:absolute;top:17%;right:1.55%;transform:rotate(13deg)}
+.seal .frame{border-radius:100%}
+/* These are windows onto the supplied boards. No image is re-drawn or stretched. */
+.frame{--original:2937;overflow:hidden;position:relative;display:block;aspect-ratio:var(--w) / var(--h)}
+.frame img{position:absolute;max-width:none;left:calc(-100% * var(--x) / var(--w));top:calc(-100% * var(--y) / var(--h));width:calc(100% * var(--original) / var(--w));height:auto}
+.forest{margin:10cqw -6.1cqw 0 .9cqw}
+.book{background:var(--black);color:var(--paper);padding:14cqw var(--margin) 13cqw}
+.bookhead h2{width:58cqw}
+.book .copy{margin:7cqw 0 9cqw;color:#e3ddda}
+.shelf{display:flex;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;gap:var(--margin)}
+.shelf::-webkit-scrollbar{display:none}
+.spread{flex:0 0 100%;scroll-snap-align:center;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.1%;scroll-snap-stop:always}
+.leaf{--w:622;--h:989;--y:286;--x:468}
+.spread:nth-child(2) .leaf{--x:1119}
+.spread:nth-child(3) .leaf{--x:1770}
+.readout,.arrows{display:flex;align-items:flex-end;justify-content:space-between}
+.readout{padding-top:7cqw;gap:6px}
+.pair{font:500 clamp(12px,3.18cqw,17px)/1.5 var(--sans);color:#e5ac96;margin-bottom:1.1em}
+.number{font-variant-numeric:tabular-nums;word-spacing:.2em;letter-spacing:.04em}
+.pairname{margin-left:1.2em}
+.lines{font-size:5.25cqw;line-height:1.55;letter-spacing:.005em}
+.arrows{gap:2px;margin:0 -8px 0 0}
+.arrows button{display:grid;place-items:center;width:clamp(43px,11.6vw,63px);aspect-ratio:1}
+.arrows button svg,.split svg{width:65%;fill:none;stroke:currentColor;stroke-width:1.55}
+.arrows button:active,.arrows button:hover{color:#e5ac96}
+.note{padding:15cqw var(--margin) 11cqw}
+.note .copy{margin-top:7cqw}
+.weave{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--paper);align-items:stretch}
+.pattern{grid-column:span 2;margin-bottom:6cqw}
+.carry{--original:2938}
+.bag{background:var(--black);align-self:stretch;aspect-ratio:auto}
+.bag img{top:50%;transform:translateY(-50%)}
+.produce{background:#fff;--green:#f0f2ef}
+.produce-view{background:var(--green)}
+.box{--at:100%;position:relative;isolation:isolate}
+.box .frame{--original:2938}
+.reveal{position:absolute;inset:0;clip-path:inset(0 0 0 var(--at))}
+.split{position:absolute;inset:0 auto 0 clamp(28px,var(--at),100% - 28px);display:grid;place-items:center;width:0;pointer-events:none}
+.split:before{position:absolute;content:"";top:0;bottom:0;left:-.5px;width:1px;background:rgba(255,255,255,.62)}
+.split i{display:grid;place-items:center;position:absolute;top:calc(89% - 19px);width:38px;height:38px;background:var(--black);color:white;border-radius:50%}
+.box input{position:absolute;inset:0;height:100%;width:100%;cursor:ew-resize;opacity:0;touch-action:pan-y}
+.box:focus-within .split i{box-shadow:0 0 0 4px #b8765e}
+.compare{display:flex;align-items:center;justify-content:space-between;font-size:13px;padding:8px var(--margin) 13px;background:#fff}
+.compare span{color:#777}
+.compare button{min-width:55px;min-height:44px}
+.compare button:first-child{text-align:left}
+.compare button:last-child{text-align:right}
+.compare button[aria-pressed=true]{font-weight:700;text-decoration:underline;text-underline-offset:5px}
+.signoff{padding:14cqw var(--margin) 10cqw}
+blockquote{font-size:7.7cqw;letter-spacing:-.055em;line-height:1.55;white-space:nowrap}
+.endmark{width:44%;margin:7cqw 0 0 -.3cqw}
+.deer{width:100%}
+nav.bottom{padding-top:30px;padding-bottom:max(36px,env(safe-area-inset-bottom));background:#fff;gap:14px;line-height:1.5}
+nav.bottom a{font-size:clamp(15px,4.05vw,24px);font-weight:650}
+nav.bottom span{display:block;font-size:clamp(12px,1.1vw,16px);font-weight:400;color:#696563;margin-bottom:.6em}
+nav.bottom a:last-child{text-align:right}
+@media(min-width:700px){
+  .hero{aspect-ratio:1.55}
+  .title div{display:flex;align-items:center;gap:4vw;font-size:clamp(16px,1.66vw,26px)}
+  .title h1{font-size:7.45cqw}
+  .opening,.book,.note,footer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}
+  .opening{padding-block:7.5cqw;gap:3.3cqw}
+  h2{font-size:5.47cqw;letter-spacing:-.06em}
+  .intro .copy,.book .copy{margin:4.2cqw 0 0;max-width:31.5em}
+  .copy{font-size:clamp(15px,1.47cqw,26px);line-height:1.85}
+  .seal{width:9.2cqw;right:5%;top:12%}
+  .forest{margin:0 -2.7cqw 0 1.4cqw}
+  .book{padding-block:8cqw;grid-template-columns:37fr 63fr;gap:6cqw}
+  .bookhead{align-self:start;padding-top:1.9cqw}
+  .bookhead h2{width:27cqw}
+  .readout{padding-top:2.4cqw}
+  .lines{font-size:clamp(19px,2.1cqw,38px)}
+  .pair{margin-bottom:.55em;font-size:clamp(13px,1.15cqw,18px)}
+  .note{padding-block:7.5cqw;gap:4cqw}
+  .note .copy{margin-top:0;max-width:29em}
+  .weave{grid-template-columns:1fr 1fr}
+  .pattern{margin:0;grid-column:auto;align-self:center}
+  .bag{grid-row:2;grid-column:1/3;aspect-ratio:3.55;background:var(--black);display:none}
+  .produce{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+  .produce .note{display:block;padding:var(--margin)}
+  .produce .copy{margin-top:4cqw}
+  .produce-view{grid-row:1;grid-column:1}
+  .compare{padding-inline:3cqw;background:var(--green);font-size:clamp(14px,1.13cqw,21px)}
+  .signoff{padding:0 0 0 var(--margin)}
+  blockquote{font-size:3.6cqw}
+  .endmark{margin-top:3.2cqw}
+  nav.bottom{padding-block:4.6cqw}
+}
+@media(min-width:1000px){.hero{aspect-ratio:1.838}}
+@media(min-width:700px){
+  .weave{grid-template-columns:1.36fr 1fr 1fr}
+  .bag{display:block;grid-column:auto;grid-row:auto;aspect-ratio:auto}
+  .pattern{margin:0 1.65cqw}
+}
+/* Title and seal echo the same circle. All motion is finite. */
+@keyframes iris{
+  0%,20%{clip-path:circle(0% at 50% 50%)}
+  31%,74%{clip-path:circle(74% at 50% 50%)}
+  88%,100%{clip-path:circle(0% at 50% 50%)}
+}
+@keyframes pull{
+  0%,15%{transform:scale(1.05)}
+  60%,100%{transform:scale(1)}
+}
+@keyframes stamp{
+  from{transform:rotate(-9deg) scale(1.76);opacity:0}
+  64%{transform:rotate(14deg) scale(.96);opacity:1}
+  to{transform:rotate(13deg) scale(1)}
+}
+@keyframes print{
+  from{clip-path:inset(0 100% 0 0)}
+  to{clip-path:inset(0 0 0 0)}
+}
+@keyframes turn{
+  from{transform:translateY(7%);opacity:.2}
+  to{transform:none;opacity:1}
+}
+@keyframes stanza{
+  from{opacity:.35;transform:translateY(.33em)}
+  to{opacity:1;transform:none}
+}
+.imprint{width:min(43%,27rem);border-radius:100%;margin:auto}
+.ink{display:grid;place-items:center}
+@media(min-width:700px){.imprint{width:26%}}
+@keyframes mark {
+  0%,24%{transform:rotate(-25deg) scale(1.7);opacity:0}
+  31%{transform:rotate(5deg) scale(.97);opacity:1}
+  41%{transform:rotate(0) scale(1);opacity:1}
+  47%,100%{transform:rotate(3deg) scale(.67);opacity:0}
+}
+@keyframes signature{
+  0%,45%{opacity:0}
+  53%,70%{opacity:1}
+  74%,100%{opacity:0}
+}
+.run .hero .ink{animation:iris 8.6s var(--ease) both}
+.run .hero .ink>img{animation:signature 8.6s ease both}
+.run .hero .imprint{animation:mark 8.6s var(--ease) both}
+.run .hero .tomato{animation:pull 8.6s var(--ease) both}
+.run .arrive.seal{animation:stamp .78s var(--ease)}
+.run .arrive.forest .frame,.run .arrive.deer img{animation:print 1.35s var(--ease)}
+.run .arrive.shelf .spread:first-child .leaf,.run .arrive.weave .carry{animation:turn .86s var(--ease) backwards}
+.run .arrive.shelf .spread:first-child .leaf:nth-child(2){animation-delay:.17s}
+.run .arrive.weave .pattern{animation:print 1.04s var(--ease)}
+.run .arrive.weave .bag{animation:turn .86s .13s var(--ease) backwards}
+.run .lines.change{animation:stanza .48s var(--ease)}
+@media(max-width:370px){.title h1{font-size:11.2cqw}.copy{font-size:14px}.arrows button{width:42px}}
+@media print{
+  .motion,.arrows,.compare,.split{display:none}
+  .shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  *{animation:none!important;print-color-adjust:exact}
+}
+.spread,.bookhead h2{position:relative}
+
+.strategy{max-width:36em;margin-top:1.05em}
+.strategy summary{width:fit-content;display:flex;align-items:center;gap:1.24em;min-height:44px;font-weight:600;font-size:clamp(14px,1.22vw,22px);list-style:none;cursor:pointer}
+.strategy summary::-webkit-details-marker{display:none}
+.strategy summary:after{content:"";width:.85em;height:.85em;background:linear-gradient(currentColor 0 0) center/100% 1.5px no-repeat,linear-gradient(currentColor 0 0) center/1.5px 100% no-repeat}
+.strategy[open] summary:after{background-size:100% 1.5px,0 0}
+.strategy[open] summary{margin-bottom:1em}
+.strategy>div{border-left:2px solid var(--metal);padding-left:1.2em}
+.strategy p{font-size:clamp(14px,1.16cqw,20px);line-height:1.9;color:#3f3a34}
+.typeplate{position:relative;margin:6.5% 0}
+.typeplate .frame{--w:1820;--h:320;--x:519;--y:640}
+.typeplate .guides{position:absolute;inset:0}
+.run details[open] .guides{animation:print 1.72s var(--ease)}
+@media(min-width:700px){.ink>img{object-position:50% center}}
+
+</style>
+<script defer src="case.js?v=fast1"></script>
 </head>
 <body>
 <article id="start">
@@ -20,9 +235,9 @@
 </header>
 <main>
   <figure class="hero" aria-label="菜公馆主视觉">
-    <img class="tomato" src="media/11.jpg" width="2938" height="1600" fetchpriority="high" alt="鲜红番茄上，白色 TSAI MANSION 字标与菜公馆高端有机蔬菜字样">
-    <div class="ink"><img src="media/12.jpg" width="2937" height="1601" fetchpriority="high" alt="黑底白字，铜色手写标语「山里的蔬菜会写诗！」">
-      <div class="imprint frame" style="--w:1052;--h:1052;--x:888;--y:254"><img src="media/20.jpg" alt=""></div>
+    <img loading="eager" fetchpriority="high" sizes="(max-width: 640px) 425px, 1280px" srcset="../light/caigongguan/media/11-1468.webp 1468w, ../light/caigongguan/media/11-2210.webp 2210w" class="tomato" src="media/11.jpg" width="2938" height="1600" alt="鲜红番茄上，白色 TSAI MANSION 字标与菜公馆高端有机蔬菜字样">
+    <div class="ink"><img loading="eager" fetchpriority="high" sizes="(max-width: 640px) 425px, 1280px" srcset="../light/caigongguan/media/12-1468.webp 1468w, ../light/caigongguan/media/12-2210.webp 2210w" src="media/12.jpg" width="2937" height="1601" alt="黑底白字，铜色手写标语「山里的蔬菜会写诗！」">
+      <div class="imprint frame" style="--w:1052;--h:1052;--x:888;--y:254"><img loading="eager" fetchpriority="high" sizes="(max-width: 640px) 425px, 1280px" srcset="../light/caigongguan/media/20-1290.webp 1290w, ../light/caigongguan/media/20-2210.webp 2210w" width="2937" height="1600" src="media/20.jpg" alt=""></div>
     </div>
   </figure>
   <div class="title">
@@ -33,7 +248,7 @@
     <div class="intro">
       <div class="verse">
         <h2 id="position">山里的蔬菜<br><span>会写诗。</span></h2>
-        <div class="seal" aria-hidden="true"><div class="frame" style="--w:1052;--h:1052;--x:888;--y:254"><img src="media/20.jpg" alt=""></div></div>
+        <div class="seal" aria-hidden="true"><div class="frame" style="--w:1052;--h:1052;--x:888;--y:254"><img loading="lazy" decoding="async" sizes="(max-width: 640px) 425px, 1280px" srcset="../light/caigongguan/media/20-1290.webp 1290w, ../light/caigongguan/media/20-2210.webp 2210w" width="2937" height="1600" src="media/20.jpg" alt=""></div></div>
       </div>
       <p class="copy">「菜」是家常，「公馆」是一份郑重。<br>我们给山里的有机蔬菜取了这个名字。<br>一日三餐，也值得讲究。</p>
       <details class="strategy">
@@ -41,39 +256,39 @@
         <div>
           <p>怎么让城市家庭在一排绿叶中认出菜公馆？我们把山间种植、循环农作的故事，写成一句「山里的蔬菜会写诗」，让高端有机蔬菜有了自己的口吻。</p>
           <div class="typeplate">
-            <div class="frame"><img src="media/15.jpg" alt="菜公馆中英文横式组合标志"></div>
-            <div class="frame guides"><img src="media/16.jpg" alt="标志的字间距和对齐关系"></div>
+            <div class="frame"><img loading="lazy" decoding="async" sizes="(max-width: 640px) 425px, 1280px" srcset="../light/caigongguan/media/15-1290.webp 1290w, ../light/caigongguan/media/15-2210.webp 2210w" width="2937" height="1600" src="media/15.jpg" alt="菜公馆中英文横式组合标志"></div>
+            <div class="frame guides"><img loading="eager" fetchpriority="low" sizes="(max-width: 640px) 425px, 1280px" srcset="../light/caigongguan/media/16-1290.webp 1290w, ../light/caigongguan/media/16-2210.webp 2210w" width="2937" height="1600" src="media/16.jpg" alt="标志的字间距和对齐关系"></div>
           </div>
           <p>英文名 TSAI MANSION 呼应「菜公馆」。紧凑的粗字像书名，黑白插画像内页，铜色印章像落款。三个元素让海报、手提袋和菜盒看起来出自同一本诗集。</p>
         </div>
       </details>
     </div>
     <div class="forest">
-      <div class="frame" style="--w:1485;--h:1597;--x:1439;--y:1"><img src="media/22.jpg" alt="菜叶与枝条围起一片山林，鸟栖鹿角，野兔藏在玉米旁"></div>
+      <div class="frame" style="--w:1485;--h:1597;--x:1439;--y:1"><img loading="lazy" decoding="async" sizes="(max-width: 640px) 425px, 1280px" srcset="../light/caigongguan/media/22-1680.webp 1680w, ../light/caigongguan/media/22-2210.webp 2210w" width="2937" height="1600" src="media/22.jpg" alt="菜叶与枝条围起一片山林，鸟栖鹿角，野兔藏在玉米旁"></div>
     </div>
   </section>
   <section class="book" aria-labelledby="poems">
     <div class="bookhead">
       <h2 id="poems"><span class="sr">山野诗集 · Always a poem.</span>
-        <span class="frame" style="--w:990;--h:500;--x:110;--y:198"><img src="media/22.jpg" alt=""></span>
+        <span class="frame" style="--w:990;--h:500;--x:110;--y:198"><img loading="lazy" decoding="async" sizes="(max-width: 640px) 425px, 1280px" srcset="../light/caigongguan/media/22-1680.webp 1680w, ../light/caigongguan/media/22-2210.webp 2210w" width="2937" height="1600" src="media/22.jpg" alt=""></span>
       </h2>
       <p class="copy">一边是菜园，一边是山林。我们用同样的笔触画叶脉、鹿角和羽毛，在画角盖上一枚铜色印章。</p>
     </div>
     <div class="reader" role="region" aria-label="山野诗集，左右滑动或使用方向键翻页">
       <div class="shelf" tabindex="0" aria-label="三组插画海报">
         <figure class="spread">
-          <div class="frame leaf"><img src="media/23.jpg" alt="小白菜插画海报"></div>
-          <div class="frame leaf"><img src="media/24.jpg" alt="鹿插画海报"></div>
+          <div class="frame leaf"><img loading="lazy" decoding="async" sizes="(max-width: 640px) 425px, 1280px" srcset="../light/caigongguan/media/23-1680.webp 1680w, ../light/caigongguan/media/23-2210.webp 2210w" width="2937" height="1600" src="media/23.jpg" alt="小白菜插画海报"></div>
+          <div class="frame leaf"><img loading="lazy" decoding="async" sizes="(max-width: 640px) 425px, 1280px" srcset="../light/caigongguan/media/24-1680.webp 1680w, ../light/caigongguan/media/24-2210.webp 2210w" width="2937" height="1600" src="media/24.jpg" alt="鹿插画海报"></div>
           <figcaption class="sr">小白菜与鹿。你可以回到大自然，而且不止一次。</figcaption>
         </figure>
         <figure class="spread">
-          <div class="frame leaf"><img src="media/23.jpg" alt="西兰花插画海报"></div>
-          <div class="frame leaf"><img src="media/24.jpg" alt="飞鸟插画海报"></div>
+          <div class="frame leaf"><img loading="lazy" decoding="async" sizes="(max-width: 640px) 425px, 1280px" srcset="../light/caigongguan/media/23-1680.webp 1680w, ../light/caigongguan/media/23-2210.webp 2210w" width="2937" height="1600" src="media/23.jpg" alt="西兰花插画海报"></div>
+          <div class="frame leaf"><img loading="lazy" decoding="async" sizes="(max-width: 640px) 425px, 1280px" srcset="../light/caigongguan/media/24-1680.webp 1680w, ../light/caigongguan/media/24-2210.webp 2210w" width="2937" height="1600" src="media/24.jpg" alt="飞鸟插画海报"></div>
           <figcaption class="sr">西兰花与飞鸟。歌可以单曲循环，美的生活也可以。</figcaption>
         </figure>
         <figure class="spread">
-          <div class="frame leaf"><img src="media/23.jpg" alt="玉米插画海报"></div>
-          <div class="frame leaf"><img src="media/24.jpg" alt="野兔插画海报"></div>
+          <div class="frame leaf"><img loading="lazy" decoding="async" sizes="(max-width: 640px) 425px, 1280px" srcset="../light/caigongguan/media/23-1680.webp 1680w, ../light/caigongguan/media/23-2210.webp 2210w" width="2937" height="1600" src="media/23.jpg" alt="玉米插画海报"></div>
+          <div class="frame leaf"><img loading="lazy" decoding="async" sizes="(max-width: 640px) 425px, 1280px" srcset="../light/caigongguan/media/24-1680.webp 1680w, ../light/caigongguan/media/24-2210.webp 2210w" width="2937" height="1600" src="media/24.jpg" alt="野兔插画海报"></div>
           <figcaption class="sr">玉米与野兔。初心里长出来的甜，绝不敷衍。</figcaption>
         </figure>
       </div>
@@ -95,9 +310,9 @@
       <p class="copy">西兰花放大，玉米横过来，小白菜倒着长。三幅画排在一起，帆布袋就成了一座可以背出门的菜园。</p>
     </div>
     <div class="weave">
-      <div class="frame pattern" style="--w:2226;--h:1210;--x:355;--y:195"><img src="media/25.jpg" alt="西兰花、小白菜和玉米与中英文字交错排布的袋面原图"></div>
-      <div class="frame carry" style="--w:1518;--h:1597;--x:1419;--y:2"><img src="media/28.jpg" width="2938" height="1601" alt="黑衣女子背着印有这幅图案的帆布袋"></div>
-      <div class="frame bag" style="--w:1560;--h:1597;--x:491;--y:1"><img src="media/29.jpg" alt="牛皮纸手提袋，黑色字标与细长封签"></div>
+      <div class="frame pattern" style="--w:2226;--h:1210;--x:355;--y:195"><img loading="lazy" decoding="async" sizes="(max-width: 640px) 425px, 1280px" srcset="../light/caigongguan/media/25-1680.webp 1680w, ../light/caigongguan/media/25-2210.webp 2210w" width="2937" height="1601" src="media/25.jpg" alt="西兰花、小白菜和玉米与中英文字交错排布的袋面原图"></div>
+      <div class="frame carry" style="--w:1518;--h:1597;--x:1419;--y:2"><img loading="lazy" decoding="async" sizes="(max-width: 640px) 425px, 1280px" srcset="../light/caigongguan/media/28-1680.webp 1680w, ../light/caigongguan/media/28-2210.webp 2210w" src="media/28.jpg" width="2938" height="1601" alt="黑衣女子背着印有这幅图案的帆布袋"></div>
+      <div class="frame bag" style="--w:1560;--h:1597;--x:491;--y:1"><img loading="lazy" decoding="async" sizes="(max-width: 640px) 425px, 1280px" srcset="../light/caigongguan/media/29-1680.webp 1680w, ../light/caigongguan/media/29-2210.webp 2210w" width="2937" height="1600" src="media/29.jpg" alt="牛皮纸手提袋，黑色字标与细长封签"></div>
     </div>
   </section>
   <section class="produce" aria-labelledby="greens">
@@ -107,8 +322,8 @@
     </div>
     <div class="produce-view">
       <div class="box" role="group" aria-label="两款透明菜盒设计">
-        <div class="frame" style="--w:1510;--h:1573;--x:659;--y:14"><img src="media/30.jpg" width="2938" height="1600" alt="菜公馆透明方盒，绿色菜叶衬着黑色字标"></div>
-        <div class="frame reveal" style="--w:1320;--h:1375;--x:735;--y:79"><img src="media/31.jpg" width="2938" height="1600" alt="菜公馆透明圆角盒，深浅交错的菜叶与封条"></div>
+        <div class="frame" style="--w:1510;--h:1573;--x:659;--y:14"><img loading="lazy" decoding="async" sizes="(max-width: 640px) 425px, 1280px" srcset="../light/caigongguan/media/30-1680.webp 1680w, ../light/caigongguan/media/30-2210.webp 2210w" src="media/30.jpg" width="2938" height="1600" alt="菜公馆透明方盒，绿色菜叶衬着黑色字标"></div>
+        <div class="frame reveal" style="--w:1320;--h:1375;--x:735;--y:79"><img loading="lazy" decoding="async" sizes="(max-width: 640px) 425px, 1280px" srcset="../light/caigongguan/media/31-1680.webp 1680w, ../light/caigongguan/media/31-2210.webp 2210w" src="media/31.jpg" width="2938" height="1600" alt="菜公馆透明圆角盒，深浅交错的菜叶与封条"></div>
         <div class="split" aria-hidden="true"><i><svg viewBox="0 0 32 18"><path d="m11 3-6 6 6 6m10-12 6 6-6 6"/></svg></i></div>
         <input type="range" min="0" max="100" step="1" value="100" aria-label="左右拖动对比两款菜盒，向左查看封条款">
       </div>
@@ -118,9 +333,9 @@
   <footer>
     <div class="signoff">
       <blockquote>举筷转头的时候，<br>有股清风从山里吹拂来。</blockquote>
-      <div class="frame endmark" style="--w:1830;--h:230;--x:552;--y:696"><img src="media/15.jpg" alt="TSAI MANSION 菜公馆"></div>
+      <div class="frame endmark" style="--w:1830;--h:230;--x:552;--y:696"><img loading="lazy" decoding="async" sizes="(max-width: 640px) 425px, 1280px" srcset="../light/caigongguan/media/15-1290.webp 1290w, ../light/caigongguan/media/15-2210.webp 2210w" width="2937" height="1600" src="media/15.jpg" alt="TSAI MANSION 菜公馆"></div>
     </div>
-    <div class="frame deer" style="--w:1720;--h:1506;--x:1163;--y:47"><img src="media/21.jpg" alt="枝杈般的鹿角，线条勾出的山风"></div>
+    <div class="frame deer" style="--w:1720;--h:1506;--x:1163;--y:47"><img loading="lazy" decoding="async" sizes="(max-width: 640px) 425px, 1280px" srcset="../light/caigongguan/media/21-1680.webp 1680w, ../light/caigongguan/media/21-2210.webp 2210w" width="2937" height="1600" src="media/21.jpg" alt="枝杈般的鹿角，线条勾出的山风"></div>
   </footer>
 </main>
 <nav class="bottom" aria-label="作品导航">

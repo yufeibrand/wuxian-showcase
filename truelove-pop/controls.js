@@ -11,8 +11,11 @@ function carousel(section){
  const tabs=[...section.querySelectorAll('.selector button')];
  const views=[...reel.children];
  const change=i=>reel.scrollTo({left:i*reel.clientWidth,behavior:(!document.documentElement.classList.contains('play'))?'auto':'smooth'});
+ let previous=-1;
  function refresh(){
-  const index=Math.round(reel.scrollLeft/reel.clientWidth);
+  const index=Math.max(0,Math.min(views.length-1,Math.round(reel.scrollLeft/reel.clientWidth)));
+  if(index===previous)return;
+  previous=index;
   select(tabs,index);
   views.forEach((el,k)=>el.inert=k!==index);
  }

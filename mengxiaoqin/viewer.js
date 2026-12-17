@@ -17,6 +17,12 @@ function openPack(i){
   here=true;
   document.documentElement.classList.add('present');
   modal.showModal();
+  modal.querySelectorAll('image[data-original]').forEach(image=>{
+    const file=image.getAttribute('data-original');
+    image.setAttribute('href',file);
+    if(image.hasAttribute('xlink:href'))image.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href',file);
+    image.removeAttribute('data-original');
+  });
   move(i);
   history.pushState({single:true},'',location.href);
 }

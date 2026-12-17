@@ -6,41 +6,211 @@
 <meta name="theme-color" content="#ffffff">
 <title>麦德好黄油脆 · 系列包装设计 | 无限品牌策划视觉案例</title>
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="preload" href="cover.jpg" as="image">
-<link rel="stylesheet" href="case.css">
-<script defer="" src="case.js"></script>
-<link rel="stylesheet" href="./story.css"></head>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{font:16px/1.5 "PingFang SC","Noto Sans CJK SC","Microsoft Yahei",system-ui,sans-serif;color:#231c17;background:#f3f1ef;-webkit-text-size-adjust:100%;--pad:clamp(20px,5.9vw,31px);--brown:#754221;--ink:#574c44}
+body{max-width:454px;margin:auto;background:#fff}
+img,svg{display:block;width:100%;height:auto}
+[hidden]{display:none!important}
+a{color:inherit;text-decoration:none}
+button{color:inherit;appearance:none;background:none;border:0;border-radius:0;font:inherit;min-height:44px;touch-action:manipulation;cursor:pointer}
+a,button{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid #783e19;outline-offset:-3px}
+article{padding-top:env(safe-area-inset-top)}
+header,.sig,.bottom,.guide,.topbar{display:flex;align-items:center;justify-content:space-between}
+header,.bottom,.guide,.intro,.credit{padding-inline:var(--pad)}
+header{height:61px;color:#121411}
+header>span{font-size:12px;letter-spacing:.04em}
+.sig{font-size:15px;letter-spacing:-.03em;font-weight:700;gap:7px;min-height:44px}
+.sig svg{width:37px}
+figure,.row{position:relative}
+.frames,.stage{touch-action:pan-y pinch-zoom}
+.frames img,.stage svg{user-select:none;-webkit-user-drag:none}
+.frames{background:#ffdfcd;aspect-ratio:1122/1402}
+button.shot{display:block;width:100%;cursor:zoom-in;touch-action:pan-y pinch-zoom}
+.options{display:flex;align-items:center;justify-content:space-evenly;gap:7%;padding:5px 11% 1px}
+.options button{display:inline-flex;align-items:center;justify-content:center;flex:1;gap:7px;position:relative;font-size:clamp(13px,3.55vw,16px);color:#685e58;letter-spacing:.04em;min-width:0;white-space:nowrap;line-height:1.55}
+.options button:before{content:"";width:.82em;height:.82em;border-radius:50%;background:var(--taste)}
+.options button[aria-pressed=true]:before{box-shadow:0 0 0 2px #fff,0 0 0 3px var(--ring)}
+.options button[aria-pressed=true]{color:#241914;font-weight:700}
+.options button:nth-child(1){--taste:#eea0a3;--ring:#b66067}
+.options button:nth-child(2){--taste:#8a5125;--ring:#8a5125}
+.options button:nth-child(3){--taste:#f9d741;--ring:#c29b20}
+.intro{padding-block:clamp(25px,6.8vw,33px) clamp(27px,8.4vw,40px)}
+.label{font:700 clamp(10px,2.77vw,12px)/1.45 Arial,sans-serif;letter-spacing:.155em;color:var(--brown)}
+.label span{padding-inline:.4em;font-weight:400;color:#be9570}
+h1,h2{font-weight:750;line-height:1.32;letter-spacing:-.04em}
+h1{font-size:clamp(26px,7.6vw,36px);margin-top:7px}
+h2{font-size:clamp(23px,6.35vw,29px)}
+.intro p:last-child{font-size:clamp(14px,4vw,17px);margin-top:12px;line-height:1.82;color:var(--ink);text-wrap:pretty}
+.row button{position:absolute;top:0;width:33.333%;height:100%;cursor:zoom-in}
+.row button:nth-of-type(1){left:0}
+.row button:nth-of-type(2){left:33.3333%}
+.row button:nth-of-type(3){right:0}
+.guide{height:clamp(61px,16vw,77px);padding-bottom:4px}
+.guide b{font-size:14px;font-weight:600;letter-spacing:.03em}
+.guide span{font-size:12px;color:#6b5b4e}
+.guide i{font:16px/1 Arial;margin-left:4px}
+#moment figcaption{text-align:center;padding:clamp(27px,8vw,37px) 0}
+#moment h2{font-size:clamp(20px,5.88vw,27px);letter-spacing:.015em}
+#family{padding:clamp(32px,9vw,40px) 0 20px}
+#family figcaption{padding:0 var(--pad) 7px}
+#family p{font-size:clamp(12px,3.42vw,15px);line-height:1.75;color:var(--ink);margin-top:7px}
+#family p span{margin-inline:.6em}
+.credit,.bottom{border-top:1px solid #eae5e1}
+.credit{padding-block:21px;color:#6b615b;font-size:12px;line-height:1.75}
+.credit p+p{margin-top:5px}
+.bottom{padding-block:22px calc(29px + env(safe-area-inset-bottom))}
+.bottom a{font-size:14px;font-weight:600}
+.bottom a:last-child{text-align:right}
+.bottom span{display:block;color:#71675f;font-size:11px;margin-bottom:5px;font-weight:400}
+.bottom b{font:17px/1 Arial;margin-left:4px}
+dialog{max-width:none;max-height:none;overflow:hidden;border:0;margin:auto;background:white;color:inherit}
+dialog::backdrop{background:#23130fb0}
+html:has(dialog[open]){overflow:hidden}
+.viewer{width:min(100vw,540px);height:100vh;height:100dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;padding-top:env(safe-area-inset-top)}
+.topbar{padding:7px calc(var(--pad) - 9px) 5px var(--pad)}
+.topbar strong{font-size:clamp(17px,4.7vw,22px)}
+.topbar .source{margin-left:auto;font-size:13px;color:var(--brown);padding:12px 9px}
+.close{width:44px;display:grid;place-items:center}
+.close svg{width:24px}
+.versions{display:flex;border-bottom:1px solid #ede5df;justify-content:center}
+.versions button{flex:1;font-size:14px;max-width:33.333%;position:relative;color:#75685f}
+.versions button[aria-pressed=true]{font-weight:700;color:var(--brown)}
+.versions button[aria-pressed=true]:after{content:"";position:absolute;bottom:-1px;left:25%;width:50%;height:2px;background:var(--brown)}
+.stage svg{width:100%;height:100%}
+.stage{display:grid;min-height:0;place-items:center;overflow:hidden}
+.stage svg{min-height:0}
+.viewer .options{border-top:1px solid #ede5df;padding-block:10px calc(12px + env(safe-area-inset-bottom))}
+
+</style>
+<script defer="" src="case.js?v=fast1"></script>
+<style>
+:root{--song:"Songti SC",STSong,"Noto Serif CJK SC",SimSun,serif;--curve:cubic-bezier(.19,.72,.15,1);background:#eeefee}
+body{margin:auto;width:100%;max-width:1560px}
+article#start{--pad:clamp(20px,6.15vw,90px);--gutter:var(--pad);--space:clamp(33px,9.2vw,78px);container-type:inline-size;overflow:clip}
+article *,article *:before,article *:after{box-sizing:border-box}
+#start header{padding-inline:var(--pad);height:clamp(56px,5.45vw,85px);position:relative;z-index:3}
+#start header .sig{font-size:clamp(14px,1.23vw,21px);line-height:1.35}
+#start header .sig svg{width:2.08em}
+#start .motion{font:inherit;font-weight:500;display:flex;align-items:center;justify-content:flex-end;font-size:clamp(12px,1vw,16px);gap:7px;min-height:44px;min-width:64px}
+.motion i{display:grid;place-items:center;width:15px;height:15px}
+.motion i:before{content:"";display:block;width:8px;height:11px;border-inline:2px solid}
+.motion[aria-pressed=false] i:before{border:6px solid transparent;border-left:9px solid;border-right:0;width:0;height:0}
+article button,article a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+article img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+article [hidden]{display:none!important}
+article :where(h1,h2,p){text-wrap:pretty}
+.insight{margin-top:1.1em;text-align:left;max-width:35em}
+.insight summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;min-height:47px;border-top:1px solid;font-size:clamp(13px,1.09vw,18px);font-weight:620;list-style:none}
+.insight summary::-webkit-details-marker{display:none}
+.insight summary:after{content:'+';font:400 21px/1 Arial}
+.insight[open] summary:after{content:'−'}
+.insight>div{font-size:clamp(14px,1.17vw,19px);line-height:1.85;padding:5px 0 1em;letter-spacing:.015em}
+.insight[open]>div{animation:none}
+.play .insight[open]>div{animation:read-note .53s var(--curve)}
+@keyframes read-note{from{opacity:.1;translate:0 .42em}}
+#start .folio-note{font-size:clamp(14px,3.95cqw,18px);line-height:1.83;margin:0;font-weight:400;letter-spacing:.012em}
+#start:not(.mengxiaoqin-showroom) nav.bottom{border-top:1px solid #17151322;margin:0;padding:26px var(--pad) max(32px,env(safe-area-inset-bottom));display:flex;align-items:end;background:#fff;color:#121413;gap:12px}
+#start:not(.mengxiaoqin-showroom) nav.bottom a{padding:0;font-weight:650;line-height:1.45;font-size:clamp(14px,4.1cqw,23px)}
+#start:not(.mengxiaoqin-showroom) nav.bottom a:last-child{text-align:right}
+#start:not(.mengxiaoqin-showroom) nav.bottom span{display:block;margin:0 0 .5em;font-weight:400;font-size:clamp(12px,1vw,16px);color:#676765}
+#start footer,#start .credit{background:white;color:#161413;padding:clamp(31px,6cqw,58px) var(--pad);margin:0;border:0}
+#start footer p,#start .credit p,#start footer small{font-size:clamp(12px,1.04vw,16px);line-height:1.7;color:#55575a;margin:.52em 0 0;max-width:60em}
+#start footer p:first-child,#start .credit p:first-child{margin:0;color:#18191b;font-size:clamp(13px,1.12vw,18px);font-weight:600}
+#start footer a{margin-left:10px;white-space:nowrap}
+@media(min-width:760px){
+ #start .folio-note{font-size:clamp(15px,1.42cqw,22px)}
+ #start:not(.mengxiaoqin-showroom) nav.bottom{padding-block:3.75cqw}
+ #start footer{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){html:not(.play) *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+html:not(.play) #start *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+
+#start{--cocoa:#542f21;--cream:#fffaef;--flavor:#f7e1db;color:var(--cocoa)}
+#start[data-tone="1"]{--flavor:#efdbc5}#start[data-tone="2"]{--flavor:#fff2b4}
+#start header{background:var(--cream);color:var(--cocoa)}
+#landscape .options{padding:3.6cqw var(--pad) 0;background:var(--cream)}
+#landscape .frames{position:relative}
+.play #landscape .frames:after{content:'';pointer-events:none;position:absolute;inset:0;background:var(--cream);animation:paper 1.5s var(--curve) both}
+@keyframes paper{from{clip-path:polygon(0 0,100% 0,100% 100%,0 125%)}to{clip-path:polygon(0 0,100% 0,100% -32%,0 0)}}
+.tale{position:relative;background:var(--cream)}
+#start .intro{padding:8cqw 7.2cqw 9cqw;display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:0 5%}
+.intro .label{font:normal 6cqw/1.2 Georgia,"Times New Roman",serif;letter-spacing:-.04em;text-transform:none;color:inherit;margin:0}
+.intro h1{font-size:clamp(14px,3.7cqw,21px);line-height:1.5;letter-spacing:.065em;font-weight:570;margin:0}
+.intro h2,.peak h2,#family h2{font-family:var(--song);font-weight:500}
+.intro h2{grid-column:1/-1;font-size:12.8cqw;line-height:1.18;letter-spacing:-.055em;margin:7cqw 0 4cqw}
+#start .intro .folio-note{grid-column:span 2;color:#634232}
+.valley{background:var(--flavor);position:relative;overflow:hidden}
+.field{width:100%;aspect-ratio:1176/238;position:relative;overflow:hidden}
+.field img{position:absolute;top:calc(-100% * 1714 / 238);left:calc(-100% * 528 / 1176);width:calc(4000 / 1176 * 100%);max-width:none}
+.valley span{font-size:clamp(11.5px,3cqw,15px);display:block;text-align:right;padding:1.1em var(--pad);letter-spacing:.08em}
+.valley span b{font-weight:600}
+.play .valley.arrived .field,.play .valley.switching .field{animation:hill 1.04s var(--curve)}
+@keyframes hill{from{clip-path:polygon(0 0,2% 0,-25% 100%,0 100%)}to{clip-path:polygon(0 0,127% 0,100% 100%,0 100%)}}
+#series{padding:11cqw var(--pad) 6cqw;background:var(--cream)}
+#series .guide{padding-inline:0}
+#series .guide b{font-size:clamp(16px,4cqw,23px);font-family:var(--song);font-weight:600}
+#moment figcaption{background:#48291e;color:var(--cream);padding:10cqw var(--pad);display:flex;justify-content:space-between;align-items:end;text-align:left;gap:1em}
+#moment h2{font-size:7.6cqw;line-height:1.37;letter-spacing:0}
+#start #moment p{font-size:clamp(12px,3.18cqw,16px);line-height:1.7}
+#texture{background:#48291e}
+#texture .options{padding-block:3cqw}
+#texture .options button{color:#fce9d8}
+.play #texture .frames.switching .shot:not([hidden]){animation:grain .65s var(--curve)}
+@keyframes grain{from{opacity:.3;clip-path:inset(0 0 55% 0)}}
+#family{padding-top:11cqw}
+#family h2{font-size:7.5cqw;color:var(--cocoa);letter-spacing:-.04em}
+@media(min-width:760px){
+ .mountain,.peak{display:grid;grid-template-columns:1fr 1fr;align-items:center;background:var(--cream)}
+ .peak{align-items:stretch;background:#48291e}
+ .intro .label{font-size:3.45cqw}
+ .intro h2{font-size:6cqw;margin:4cqw 0 2.5cqw}
+ #start .intro{padding:4.5cqw 5cqw}
+ .valley{margin-inline:5cqw}
+ #landscape .options,#texture .options{padding-block:1cqw}
+ #series{padding:7cqw 16cqw 4cqw;background:white}
+ #moment figcaption{padding:3cqw 4cqw}
+ #moment h2{font-size:3.85cqw}
+ #texture{align-self:center}
+ #family{width:76%;margin:auto;padding:6cqw 0 3cqw}
+ #family h2{font-size:4.5cqw}
+ #family figcaption{padding:0}
+}
+
+</style></head>
 <body>
 <article id="start" class="maidehao">
 <header><a class="sig" href="../" aria-label="返回全部案例"><svg aria-hidden="true" viewBox="0 0 74 36"><path d="M37 18C30 10 25.3 4.5 17.8 4.5a13.5 13.5 0 1 0 0 27c7.5 0 12.2-5.5 19.2-13.5S48.7 4.5 56.2 4.5a13.5 13.5 0 1 1 0 27C48.7 31.5 44 26 37 18Z" stroke="currentColor" stroke-width="8.5" fill="none"></path><path d="M24.2 27.1 40.1 14.5 30.2 26Z" fill="currentColor"></path></svg>无限品牌策划</a><button class="motion" type="button" aria-pressed="true" aria-label="页面动效"><i aria-hidden="true"></i><span>动效开</span></button></header>
 <div class="mountain"><figure class="carousel" id="landscape" aria-label="三种口味的包装主视觉">
 <div class="frames">
-<button type="button" class="shot" data-flavor="0" aria-haspopup="dialog" aria-label="放大黄油蜜桃脆包装"><img src="cover.jpg" alt="黄油蜜桃脆自立袋，粉色丘陵和袋底插画相呼应" width="1122" height="1402" fetchpriority="high"></button>
-<button type="button" class="shot" data-flavor="1" aria-haspopup="dialog" aria-label="放大黄油可可脆包装" hidden=""><img src="cocoa.jpg" alt="黄油可可脆自立袋与午后棕色山坡" width="1122" height="1402" fetchpriority="low"></button>
-<button type="button" class="shot" data-flavor="2" aria-haspopup="dialog" aria-label="放大黄油芝士脆包装" hidden=""><img src="cheese.jpg" alt="黄油芝士脆自立袋与明黄色田野" width="1122" height="1402" fetchpriority="low"></button>
+<button type="button" class="shot" data-flavor="0" aria-haspopup="dialog" aria-label="放大黄油蜜桃脆包装"><img loading="eager" fetchpriority="high" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="../light/maidehao/cover-800.webp 800w, ../light/maidehao/cover-1122.webp 1122w" src="cover.jpg" alt="黄油蜜桃脆自立袋，粉色丘陵和袋底插画相呼应" width="1122" height="1402"></button>
+<button type="button" class="shot" data-flavor="1" aria-haspopup="dialog" aria-label="放大黄油可可脆包装" hidden=""><img loading="lazy" decoding="async" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="../light/maidehao/cocoa-800.webp 800w, ../light/maidehao/cocoa-1122.webp 1122w" src="cocoa.jpg" alt="黄油可可脆自立袋与午后棕色山坡" width="1122" height="1402"></button>
+<button type="button" class="shot" data-flavor="2" aria-haspopup="dialog" aria-label="放大黄油芝士脆包装" hidden=""><img loading="lazy" decoding="async" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="../light/maidehao/cheese-800.webp 800w, ../light/maidehao/cheese-1122.webp 1122w" src="cheese.jpg" alt="黄油芝士脆自立袋与明黄色田野" width="1122" height="1402"></button>
 </div>
 <figcaption class="options" role="group" aria-label="选择包装口味"></figcaption>
-</figure><div class="tale"><div class="intro"><p class="label">Maidehao</p><h1>麦德好黄油脆</h1><h2>一颗脆，<br>一座山。</h2><p class="folio-note">第一眼像山尖，仔细看，是裹着脆片的巧克力。顺着它往下，袋底的山坡上还藏着一间红屋顶的小房子。</p></div><div class="valley"><div class="field"><img src="original/0.jpg" alt="蜜桃粉山丘和小屋的包装插画局部"></div><div class="field" hidden=""><img src="original/1.jpg" alt="可可棕山丘和小屋的包装插画局部"></div><div class="field" hidden=""><img src="original/2.jpg" alt="芝士黄山丘和小屋的包装插画局部"></div><span>袋面插画局部　·　<b>蜜桃粉</b></span></div></div></div>
+</figure><div class="tale"><div class="intro"><p class="label">Maidehao</p><h1>麦德好黄油脆</h1><h2>一颗脆，<br>一座山。</h2><p class="folio-note">第一眼像山尖，仔细看，是裹着脆片的巧克力。顺着它往下，袋底的山坡上还藏着一间红屋顶的小房子。</p></div><div class="valley"><div class="field"><img loading="lazy" decoding="async" sizes="(max-width: 640px) 610px, 1480px" srcset="../light/maidehao/original/0-1860.webp 1860w, ../light/maidehao/original/0-2460.webp 2460w" width="4000" height="2670" src="original/0.jpg" alt="蜜桃粉山丘和小屋的包装插画局部"></div><div class="field" hidden=""><img loading="lazy" decoding="async" sizes="(max-width: 640px) 610px, 1480px" srcset="../light/maidehao/original/1-1860.webp 1860w, ../light/maidehao/original/1-2460.webp 2460w" width="4000" height="2670" src="original/1.jpg" alt="可可棕山丘和小屋的包装插画局部"></div><div class="field" hidden=""><img loading="lazy" decoding="async" sizes="(max-width: 640px) 610px, 1480px" srcset="../light/maidehao/original/2-1860.webp 1860w, ../light/maidehao/original/2-2460.webp 2460w" width="4000" height="2670" src="original/2.jpg" alt="芝士黄山丘和小屋的包装插画局部"></div><span>袋面插画局部　·　<b>蜜桃粉</b></span></div></div></div>
 
 <figure id="series" aria-label="三款独立包装">
-<div class="row"><img src="sachets.jpg" alt="蜜桃粉、可可棕、芝士黄三款独立小袋" width="1200" height="542"></div>
+<div class="row"><img loading="lazy" decoding="async" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="../light/maidehao/sachets-800.webp 800w, ../light/maidehao/sachets-1122.webp 1122w" src="sachets.jpg" alt="蜜桃粉、可可棕、芝士黄三款独立小袋" width="1200" height="542"></div>
 <figcaption class="guide"><b>把山谷装进口袋</b><span>轻触小袋看细节 <i>↗</i></span></figcaption>
 </figure>
 <div class="peak"><figure id="moment">
-<img src="cafe.jpg" alt="午后咖啡桌旁，指尖拈起一颗山形可可脆。场景示意" width="1122" height="1402">
+<img loading="lazy" decoding="async" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="../light/maidehao/cafe-800.webp 800w, ../light/maidehao/cafe-1122.webp 1122w" src="cafe.jpg" alt="午后咖啡桌旁，指尖拈起一颗山形可可脆。场景示意" width="1122" height="1402">
 <figcaption><h2>山尖顺滑，<br>山脚酥脆。</h2><p class="folio-note">指尖捏起一颗，<br>看看光滑的山尖下，<br>脆片是怎样叠起来的。</p></figcaption>
 </figure><figure class="carousel" id="texture" aria-label="三种口味的口感特写">
 <div class="frames">
-<img class="shot" src="peach-crisp.jpg" alt="蜜桃脆的粉色尖顶和层叠的脆片，口感示意" width="1122" height="1402" fetchpriority="low" hidden="">
-<img class="shot" src="bite.jpg" alt="掰开的可可脆，断面可见层层薄片，口感示意" width="1122" height="1402">
-<img class="shot" src="cheese-crisp.jpg" alt="芝士脆侧面的金黄薄片，口感示意" width="1122" height="1402" fetchpriority="low" hidden="">
+<img loading="lazy" decoding="async" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="../light/maidehao/peach-crisp-800.webp 800w, ../light/maidehao/peach-crisp-1122.webp 1122w" class="shot" src="peach-crisp.jpg" alt="蜜桃脆的粉色尖顶和层叠的脆片，口感示意" width="1122" height="1402" hidden="">
+<img loading="lazy" decoding="async" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="../light/maidehao/bite-800.webp 800w, ../light/maidehao/bite-1122.webp 1122w" class="shot" src="bite.jpg" alt="掰开的可可脆，断面可见层层薄片，口感示意" width="1122" height="1402">
+<img loading="lazy" decoding="async" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="../light/maidehao/cheese-crisp-800.webp 800w, ../light/maidehao/cheese-crisp-1122.webp 1122w" class="shot" src="cheese-crisp.jpg" alt="芝士脆侧面的金黄薄片，口感示意" width="1122" height="1402" hidden="">
 </div>
 <figcaption class="options" role="group" aria-label="选择口味特写"></figcaption>
 </figure></div>
 
 <figure id="family">
 <figcaption><h2>三座山，三种味道。</h2><p>每袋 76 克<span>·</span>轻触查看正面、背面与独立装</p></figcaption>
-<div class="row"><img src="collection.jpg" alt="黄油蜜桃脆、黄油可可脆、黄油芝士脆三款自立袋" width="1200" height="570"></div>
+<div class="row"><img loading="lazy" decoding="async" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="../light/maidehao/collection-972.webp 972w, ../light/maidehao/collection-1200.webp 1200w" src="collection.jpg" alt="黄油蜜桃脆、黄油可可脆、黄油芝士脆三款自立袋" width="1200" height="570"></div>
 </figure>
 <div class="credit">
 <p>包装设计　无限品牌策划</p>
@@ -61,4 +231,4 @@
 </div>
 </dialog>
 
-<script defer="" src="./story.js"></script></body></html>
+<script defer="" src="./story.js?v=fast1"></script></body></html>

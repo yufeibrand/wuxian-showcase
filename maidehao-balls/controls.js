@@ -12,8 +12,11 @@ function select(buttons,i){
 function change(i,smooth=true){
  reel.scrollTo({left:i*(reel.scrollWidth-reel.clientWidth),behavior:!smooth||(!document.documentElement.classList.contains('play'))?'auto':'smooth'});
 }
+let last=-1;
 function read() {
  const i=Number(reel.scrollLeft>(reel.scrollWidth-reel.clientWidth)*.5);
+ if(last===i)return;
+ last=i;
  select(all('[data-pick]'),i);
  if(find('.caption b').textContent!==names[i]){
   find('.caption b').textContent=names[i];

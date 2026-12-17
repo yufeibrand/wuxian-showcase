@@ -6,18 +6,191 @@
 <meta name="theme-color" content="#ffffff">
 <title>麦德好黄油脆脆球 · 无限品牌策划视觉案例</title>
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="case.css">
-<script defer="" src="controls.js"></script>
-<link rel="stylesheet" href="./story.css"></head>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#131c2c;--blue:#0840bf;--pad:clamp(18px,6vw,29px);font:16px/1.5 "PingFang SC","Noto Sans CJK SC","Microsoft Yahei",system-ui,sans-serif;background:#eff2f5;color:var(--ink);-webkit-text-size-adjust:100%}
+body{max-width:454px;margin:auto;background:#fff}
+img,svg{display:block;width:100%;height:auto}
+[hidden]{display:none!important}
+a,button{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
+button{appearance:none;min-height:44px;background:transparent;border:0;border-radius:0;font:inherit;touch-action:manipulation}
+:focus-visible{outline:2px solid #ee643f;outline-offset:-3px}
+article{padding-top:env(safe-area-inset-top)}
+header,.sig,.bottom,.toolbar,#taste figcaption,.pickers,.caption,.modes{display:flex;align-items:center;justify-content:space-between}
+header,.bottom,.toolbar,.story,footer{padding-inline:var(--pad)}
+header{height:61px;color:#121411}
+header>span{font-size:12px;letter-spacing:.04em}
+.sig{font-size:15px;letter-spacing:-.03em;font-weight:700;gap:7px;min-height:44px}
+.sig svg{width:37px}
+figure,.row{position:relative}
+#hero{isolation:isolate;overflow:hidden;background:var(--blue);color:white;container-type:inline-size}
+.hit{position:absolute;width:50.97%;height:43.86%;transform:translate(-50%,-50%) rotate(-10deg);cursor:zoom-in}
+.hitA{left:33.16%;top:28.67%}
+.hitB{left:66.84%;top:71.33%}
+.story{padding-top:clamp(30px,8.5vw,41px)}
+.label{font:700 clamp(10px,2.77vw,12px)/1.45 Arial,sans-serif;letter-spacing:.13em;color:var(--blue);margin-bottom:7px}
+.label span{padding-inline:5px;font-weight:400}
+h1,h2{font-weight:770;line-height:1.32;letter-spacing:-.045em}
+h1{font-size:clamp(26px,7.6vw,36px)}
+h2{font-size:clamp(22px,6.35vw,29px)}
+.story p:last-child{font-size:clamp(14px,3.98vw,17px);margin-top:12px;line-height:1.78;color:#48505a}
+#pair{margin:23px 0 26px}
+#pair img{width:83%;margin:0 auto}
+#pair figcaption,.row{display:flex;align-items:stretch}
+#pair figcaption{position:absolute;inset:0 8.5% -37px}
+#pair button{width:50%;display:flex;align-items:flex-end;justify-content:center;gap:7px;color:var(--blue);padding-bottom:7px;font-size:14px}
+#pair span{font:17px/1.3 Arial}
+#share{margin-top:61px}
+#share figcaption{text-align:center;padding:clamp(28px,8.5vw,38px) 0}
+#share h2{color:var(--blue);font-size:clamp(23px,6.65vw,31px);letter-spacing:.02em}
+.scroller{display:flex;gap:2%;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+.scroller::-webkit-scrollbar{display:none}
+.scroller div{flex:none;width:87%;scroll-snap-align:start}
+.scroller div:last-child{scroll-snap-align:end}
+#taste figcaption{padding:9px calc(var(--pad) - 9px) 11px var(--pad)}
+.caption{gap:14px}
+.caption b{font-size:clamp(14px,4vw,18px)}
+.caption span{font:12px Arial;color:#707887;font-variant-numeric:tabular-nums}
+.caption em{color:var(--blue);font-weight:bold;font-style:normal}
+.pickers button,.close{width:44px;display:grid;place-items:center}
+.pickers button svg,.close svg{width:24px;stroke:currentColor;fill:none;stroke-width:1.6}
+.pickers button{color:var(--blue)}
+.pickers button[aria-pressed=true]{color:#a6adb9;cursor:default}
+#family figcaption{border-top:1px solid #e3e7ed;padding:clamp(24px,8vw,40px) var(--pad) 16px}
+#family p{font-size:14px;color:#505768;margin-top:8px}
+#family p i{display:inline-block;vertical-align:middle;width:3px;height:3px;background:var(--blue);margin:0 .45em .2em;border-radius:100%}
+.row button{position:absolute;top:0;width:50%;height:100%;cursor:zoom-in}
+.row button+button{left:50%}
+.row{margin-bottom:19px}
+footer,.bottom{border-top:1px solid #e7e9ed}
+footer{padding-block:20px;color:#646b78;font-size:12px;line-height:1.75}
+footer p+p{margin-top:5px}
+.bottom{padding-block:22px calc(29px + env(safe-area-inset-bottom))}
+.bottom a{font-size:14px;font-weight:650}
+.bottom a:last-child{text-align:right}
+.bottom span{display:block;color:#656c75;font-size:11px;margin-bottom:5px;font-weight:400}
+dialog{max-width:none;max-height:none;overflow:hidden;border:0;margin:auto;background:white;color:inherit}
+dialog::backdrop{background:#031630ad}
+html:has(dialog[open]){overflow:hidden}
+.viewer{width:min(100vw,540px);height:100vh;height:100dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;padding-top:env(safe-area-inset-top)}
+.toolbar{padding:8px calc(var(--pad) - 8px) 8px var(--pad);border-bottom:1px solid #edf0f3}
+.toolbar strong{font-size:clamp(16px,4.35vw,20px)}
+.toolbar a{margin-left:auto;font-size:12px;color:var(--blue);padding:11px 6px}
+.sheet{min-height:0;overflow:hidden;touch-action:pan-y pinch-zoom}
+.sheet img{height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.views{display:flex;justify-content:center;gap:12%;border-bottom:1px solid #edf0f3}
+.views button{position:relative;font-size:14px;color:#535d70;padding:0 7px}
+.views button[aria-pressed=true]{color:var(--blue);font-weight:700}
+.views button[aria-pressed=true]:after{content:"";position:absolute;bottom:-1px;left:8px;right:8px;height:2px;background:var(--blue)}
+.modes{border-top:1px solid #edf0f3;padding:11px var(--pad) calc(12px + env(safe-area-inset-bottom))}
+.modes button{width:48%;font-size:15px;color:#5a6270}
+.modes button[aria-pressed=true]{color:var(--blue);font-weight:700;background:#edf5ff}
+@media(max-width:335px){.story p:last-child{font-size:13.6px}.caption{gap:6px}}
+
+</style>
+<script defer="" src="controls.js?v=fast1"></script>
+<style>
+:root{--song:"Songti SC",STSong,"Noto Serif CJK SC",SimSun,serif;--curve:cubic-bezier(.19,.72,.15,1);background:#eeefee}
+body{margin:auto;width:100%;max-width:1560px}
+article#start{--pad:clamp(20px,6.15vw,90px);--gutter:var(--pad);--space:clamp(33px,9.2vw,78px);container-type:inline-size;overflow:clip}
+article *,article *:before,article *:after{box-sizing:border-box}
+#start header{padding-inline:var(--pad);height:clamp(56px,5.45vw,85px);position:relative;z-index:3}
+#start header .sig{font-size:clamp(14px,1.23vw,21px);line-height:1.35}
+#start header .sig svg{width:2.08em}
+#start .motion{font:inherit;font-weight:500;display:flex;align-items:center;justify-content:flex-end;font-size:clamp(12px,1vw,16px);gap:7px;min-height:44px;min-width:64px}
+.motion i{display:grid;place-items:center;width:15px;height:15px}
+.motion i:before{content:"";display:block;width:8px;height:11px;border-inline:2px solid}
+.motion[aria-pressed=false] i:before{border:6px solid transparent;border-left:9px solid;border-right:0;width:0;height:0}
+article button,article a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+article img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+article [hidden]{display:none!important}
+article :where(h1,h2,p){text-wrap:pretty}
+.insight{margin-top:1.1em;text-align:left;max-width:35em}
+.insight summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;min-height:47px;border-top:1px solid;font-size:clamp(13px,1.09vw,18px);font-weight:620;list-style:none}
+.insight summary::-webkit-details-marker{display:none}
+.insight summary:after{content:'+';font:400 21px/1 Arial}
+.insight[open] summary:after{content:'−'}
+.insight>div{font-size:clamp(14px,1.17vw,19px);line-height:1.85;padding:5px 0 1em;letter-spacing:.015em}
+.insight[open]>div{animation:none}
+.play .insight[open]>div{animation:read-note .53s var(--curve)}
+@keyframes read-note{from{opacity:.1;translate:0 .42em}}
+#start .folio-note{font-size:clamp(14px,3.95cqw,18px);line-height:1.83;margin:0;font-weight:400;letter-spacing:.012em}
+#start:not(.mengxiaoqin-showroom) nav.bottom{border-top:1px solid #17151322;margin:0;padding:26px var(--pad) max(32px,env(safe-area-inset-bottom));display:flex;align-items:end;background:#fff;color:#121413;gap:12px}
+#start:not(.mengxiaoqin-showroom) nav.bottom a{padding:0;font-weight:650;line-height:1.45;font-size:clamp(14px,4.1cqw,23px)}
+#start:not(.mengxiaoqin-showroom) nav.bottom a:last-child{text-align:right}
+#start:not(.mengxiaoqin-showroom) nav.bottom span{display:block;margin:0 0 .5em;font-weight:400;font-size:clamp(12px,1vw,16px);color:#676765}
+#start footer,#start .credit{background:white;color:#161413;padding:clamp(31px,6cqw,58px) var(--pad);margin:0;border:0}
+#start footer p,#start .credit p,#start footer small{font-size:clamp(12px,1.04vw,16px);line-height:1.7;color:#55575a;margin:.52em 0 0;max-width:60em}
+#start footer p:first-child,#start .credit p:first-child{margin:0;color:#18191b;font-size:clamp(13px,1.12vw,18px);font-weight:600}
+#start footer a{margin-left:10px;white-space:nowrap}
+@media(min-width:760px){
+ #start .folio-note{font-size:clamp(15px,1.42cqw,22px)}
+ #start:not(.mengxiaoqin-showroom) nav.bottom{padding-block:3.75cqw}
+ #start footer{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){html:not(.play) *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+html:not(.play) #start *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+
+#start{--blue:#003cba}
+.paper{background:var(--blue);color:white}
+#start .story{padding:10cqw var(--pad) 11cqw}
+.story h1{font-size:clamp(14px,3.9cqw,23px);letter-spacing:.035em;font-weight:600}
+.story h2{font-size:10.5cqw;font-weight:900;letter-spacing:-.065em;line-height:1.18;margin:4cqw 0 5cqw}
+#start .story .folio-note{color:white}
+#hero:after{content:'';position:absolute;inset:0;pointer-events:none}
+.play #hero:after{animation:blueprint 1.44s var(--curve) both;background:var(--blue)}
+@keyframes blueprint{0%,12%{clip-path:circle(78% at 51% 51%)}100%{clip-path:circle(0 at 51% 51%)}}
+.ingredients{padding:8cqw 0 4cqw;background:white;color:var(--blue);overflow:hidden}
+.choose-ingredient{padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between}
+.choose-ingredient span{font-size:clamp(12px,3.15cqw,15px)}
+.choose-ingredient b{font-size:clamp(16px,4.6cqw,24px);letter-spacing:-.035em}
+#pair{margin:4.2cqw 0 54px}
+#pair button{font-size:clamp(14px,3.8cqw,18px)}
+#share{margin-top:0}
+#share figcaption{display:flex;align-items:end;text-align:left;justify-content:space-between;padding:9cqw var(--pad);color:var(--blue)}
+#share h2{font-size:11.5cqw;line-height:1.1;font-weight:900;letter-spacing:-.065em}
+#share p{color:var(--blue);font-weight:500;font-size:clamp(14px,3.8cqw,18px);line-height:1.65}
+#taste{position:relative;overflow:hidden}
+#taste .scroller{gap:0}
+#taste .scroller div{width:100%;position:relative;overflow:hidden}
+#taste .closer{position:absolute;top:3.8%;left:5%;background:white;color:var(--blue);padding-inline:1.12em;min-height:43px;font-size:clamp(13px,3.5cqw,17px);font-weight:600;border-radius:2em;box-shadow:0 3px 12px #30230b15}
+#taste.loupe .closer{background:var(--blue);color:white}
+#taste.loupe .scroller{touch-action:none;overflow:hidden;cursor:crosshair}
+.glass{pointer-events:none;position:absolute;width:44%;aspect-ratio:1;left:var(--x,48%);top:var(--y,66%);translate:-50% -50%;background-repeat:no-repeat;background-size:500% auto;background-position:var(--bx,47.5%) var(--by,70%);border:2px solid white;border-radius:50%;box-shadow:0 6px 22px #2b16072b;opacity:0}
+.play .glass{transition:opacity .22s,scale .34s var(--curve)}
+.loupe .glass{opacity:1;background-image:var(--photo)}
+#taste:not(.loupe) .glass{scale:.67}
+#taste figcaption{color:#fff;background:var(--blue);padding-block:4cqw}
+#taste figcaption :is(b,span,button,em){color:inherit}
+#family h2{font-size:7.2cqw;color:var(--blue)}
+@media(min-width:760px){
+ .paper{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr}
+ #hero{grid-row:span 2;align-self:center}
+ #start .story{padding:4cqw 5cqw}
+ .story h2{font-size:5.45cqw;margin:2cqw 0}
+ .ingredients{padding:2.4cqw 0 0}
+ .choose-ingredient{padding:0 5cqw}
+ #pair{margin:1cqw auto 48px;width:78%}
+ .crunch{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+ #share{display:flex;flex-direction:column-reverse}
+ #share figcaption{padding:4cqw 5cqw}
+ #share h2{font-size:5.1cqw}
+ #taste figcaption{padding:2cqw 3cqw}
+ #family{width:74%;margin:auto}
+ #family h2{font-size:4cqw}
+ #family figcaption{padding:6cqw 2cqw 2cqw}
+}
+
+</style></head>
 <body class="ready">
 <article id="start" class="maidehao-balls">
 <header><a class="sig" href="../" aria-label="返回全部案例"><svg aria-hidden="true" viewBox="0 0 74 36"><path d="M37 18C30 10 25.3 4.5 17.8 4.5a13.5 13.5 0 1 0 0 27c7.5 0 12.2-5.5 19.2-13.5S48.7 4.5 56.2 4.5a13.5 13.5 0 1 1 0 27C48.7 31.5 44 26 37 18Z" stroke="currentColor" stroke-width="8.5" fill="none"></path><path d="M24.2 27.1 40.1 14.5 30.2 26Z" fill="currentColor"></path></svg>无限品牌策划</a><button class="motion" type="button" aria-pressed="true" aria-label="页面动效"><i aria-hidden="true"></i><span>动效开</span></button></header>
 <div class="paper"><figure id="hero">
-<img src="cover.jpg" width="1122" height="1402" alt="蓝色台面上，两款白袋脆脆球沿对角线错开，芝士在左上，可可在右下" fetchpriority="high">
+<img loading="eager" fetchpriority="high" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="../light/maidehao-balls/cover-800.webp 800w, ../light/maidehao-balls/cover-1122.webp 1122w" src="cover.jpg" width="1122" height="1402" alt="蓝色台面上，两款白袋脆脆球沿对角线错开，芝士在左上，可可在右下">
 <button class="hit hitA" data-pack="0" aria-label="查看黄油芝士脆脆球正面" aria-haspopup="dialog"></button>
 <button class="hit hitB" data-pack="1" aria-label="查看黄油可可脆脆球正面" aria-haspopup="dialog"></button>
 </figure><section class="story"><h1>麦德好黄油脆脆球</h1><h2>口味写在<br>袋子的四周。</h2><p class="folio-note">蓝色品名和脆脆球留在白袋中央。<br>看四周散落的芝士块和可可果，<br>就能分清两种味道。</p></section><div class="ingredients"><div class="choose-ingredient"><b>认一认袋边的原料</b><span>轻触看特写</span></div><figure id="pair" aria-label="从食材识别口味">
-<img src="ingredients.jpg" width="1122" height="524" alt="金黄的芝士块和剖开的可可果">
+<img loading="lazy" decoding="async" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="../light/maidehao-balls/ingredients-800.webp 800w, ../light/maidehao-balls/ingredients-1122.webp 1122w" src="ingredients.jpg" width="1122" height="524" alt="金黄的芝士块和剖开的可可果">
 <figcaption>
 <button data-choice="0"><b>黄油芝士</b><span>↗</span></button>
 <button data-choice="1"><b>黄油可可</b><span>↗</span></button>
@@ -26,12 +199,12 @@
 
 
 <div class="crunch"><figure id="share">
-<img src="share.jpg?v=2" alt="银勺托起一颗黄油芝士脆脆球，蓝边白盘里留着一颗黄油可可脆脆球" width="1122" height="1402">
+<img loading="lazy" decoding="async" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="../light/maidehao-balls/share-800.webp 800w, ../light/maidehao-balls/share-1122.webp 1122w" src="share.jpg?v=2" alt="银勺托起一颗黄油芝士脆脆球，蓝边白盘里留着一颗黄油可可脆脆球" width="1122" height="1402">
 <figcaption><h2>先咔嚓，<br>再化开。</h2><p>脆片裹住外壳，<br>内馅在中心打了个旋。</p></figcaption>
 </figure><figure id="taste" aria-label="两种口味的食物特写">
 <div class="scroller" tabindex="0" aria-label="横向滑动或按左右键切换口味">
-<div><img src="cheese.jpg" width="1122" height="1402" alt="芝士脆脆球，金黄的薄脆与奶油色旋纹"><span aria-hidden="true" class="glass" style="--photo:url(cheese.jpg)"></span></div>
-<div><img src="cocoa.jpg" width="1122" height="1402" alt="可可脆脆球，深色脆片与细腻的巧克力旋纹"><span aria-hidden="true" class="glass" style="--photo:url(cocoa.jpg)"></span></div>
+<div><img loading="lazy" decoding="async" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="../light/maidehao-balls/cheese-800.webp 800w, ../light/maidehao-balls/cheese-1122.webp 1122w" src="cheese.jpg" width="1122" height="1402" alt="芝士脆脆球，金黄的薄脆与奶油色旋纹"><span aria-hidden="true" class="glass" style="--photo:url(../light/maidehao-balls/cheese-1122.webp)"></span></div>
+<div><img loading="lazy" decoding="async" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="../light/maidehao-balls/cocoa-800.webp 800w, ../light/maidehao-balls/cocoa-1122.webp 1122w" src="cocoa.jpg" width="1122" height="1402" alt="可可脆脆球，深色脆片与细腻的巧克力旋纹"><span aria-hidden="true" class="glass" style="--photo:url(../light/maidehao-balls/cocoa-1122.webp)"></span></div>
 </div><button type="button" class="closer" aria-pressed="false">放大脆片 ＋</button>
 <figcaption>
 <div class="caption"><b aria-live="polite">黄油芝士脆脆球</b><span><em>01</em> / 02</span></div>
@@ -43,7 +216,7 @@
 <figure id="family">
 <figcaption><h2>黄油脆脆球系列</h2><p>芝士与可可 <i></i> 每袋 158 克</p></figcaption>
 <div class="row">
-<img src="collection.jpg" width="1600" height="880" alt="黄油芝士与黄油可可脆脆球，两款 158 克自立袋正面">
+<img loading="lazy" decoding="async" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="../light/maidehao-balls/collection-972.webp 972w, ../light/maidehao-balls/collection-1450.webp 1450w" src="collection.jpg" width="1600" height="880" alt="黄油芝士与黄油可可脆脆球，两款 158 克自立袋正面">
 <button data-pack="0" aria-label="放大芝士款包装" aria-haspopup="dialog"></button>
 <button data-pack="1" aria-label="放大可可款包装" aria-haspopup="dialog"></button>
 </div>
@@ -65,4 +238,4 @@
 </div>
 </dialog>
 
-<script defer="" src="./story.js"></script></body></html>
+<script defer="" src="./story.js?v=fast1"></script></body></html>

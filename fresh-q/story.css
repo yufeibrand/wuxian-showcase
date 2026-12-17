@@ -41,7 +41,7 @@ html:not(.play) #start *{scroll-behavior:auto!important;transition:none!importan
 
 .fresh-q{--coal:#15130f;color:var(--coal)}
 .splash{isolation:isolate}
-.splash:after{content:"";pointer-events:none;position:absolute;inset:0;background:url(fruit.jpg) 100% 0 / auto 200%;opacity:0}
+.splash:after{content:"";pointer-events:none;position:absolute;inset:0;background:url(../light/fresh-q/fruit-800.webp) 100% 0 / auto 200%;opacity:0}
 .play .splash:after{animation:peel 1.75s var(--curve) backwards}
 @keyframes peel{0%,16%{opacity:1;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}95%{opacity:1;clip-path:polygon(-37% 0,0 0,-41% 100%,-43% 100%)}100%{opacity:0;clip-path:polygon(-37% 0,0 0,-41% 100%,-43% 100%)}}
 .leadtext{padding:9cqw var(--pad) 6cqw}
@@ -51,7 +51,7 @@ html:not(.play) #start *{scroll-behavior:auto!important;transition:none!importan
 #start .intro .folio-note{color:#37332e}
 .orchard{position:relative;background:#fff;overflow:hidden}
 .flavor-photo{width:100%;aspect-ratio:1.05;position:relative;background:var(--paper);cursor:zoom-in;display:block;overflow:hidden}
-.cut{display:block;background:url(fruit.jpg) no-repeat;background-size:cover}
+.cut{display:block;background:url(../light/fresh-q/fruit-800.webp) no-repeat;background-size:cover}
 .piece0{background-position:0 0}.piece1{background-position:100% 0}.piece2{background-position:0 100%}.piece3{background-position:100% 100%}
 .orchard .cut{position:absolute;inset:0 47% 0 0;background-size:auto 200%}
 .flavor-photo svg{position:absolute;width:64%;height:auto;top:50%;left:50%;transform:translate(-50%,-50%);filter:drop-shadow(1.4cqw 2cqw 2cqw rgba(60,20,0,.21))}

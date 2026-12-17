@@ -5,7 +5,7 @@
  const reduce=matchMedia('(prefers-reduced-motion:reduce)'),mouse=matchMedia('(hover:hover) and (pointer:fine)')
  const color=document.querySelector('meta[name=theme-color]')
  let grid=false,moving=false,anchor=0
- function hideCursor(){page.classList.remove('focus-project')}
+ function hideCursor(){if(page.classList.contains('focus-project'))page.classList.remove('focus-project')}
  function position(y){
   const top=y<nav.offsetHeight*.27
   if(top||grid||nav.contains(document.activeElement)&&nav.matches(':focus-within')&&nav.querySelector(':focus-visible'))nav.classList.remove('away')
@@ -68,11 +68,17 @@
   display(!grid,true)
   history.replaceState({...history.state,grid},'')
  })
- window.addEventListener('scroll',()=>{position(scrollY);hideCursor()},{passive:true})
+ let queued=false
+ window.addEventListener('scroll',()=>{
+  if(queued)return
+  queued=true
+  requestAnimationFrame(()=>{queued=false;position(scrollY);hideCursor()})
+ },{passive:true})
  nav.addEventListener('focusin',()=>nav.classList.remove('away'))
  window.addEventListener('pageshow',()=>{hideCursor();position(scrollY)})
  window.addEventListener('blur',hideCursor)
  document.addEventListener('pointermove',e=>{
+  if(e.pointerType==='touch')return
   if(!moving||!mouse.matches||grid||e.pointerType!=='mouse'||!e.target.closest('.work .art')){hideCursor();return}
   cursor.style.translate='calc('+e.clientX+'px - 50%) calc('+e.clientY+'px - 50%)'
   page.classList.add('focus-project')

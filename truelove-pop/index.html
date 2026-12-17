@@ -6,17 +6,180 @@
 <meta name="theme-color" content="#ffffff">
 <title>COSIA TrueLove POP · 冰雪奇缘吸吸果冻 · 无限品牌策划视觉案例</title>
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="case.css">
-<script defer="" src="controls.js"></script>
-<link rel="stylesheet" href="./story.css"></head>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#14213f;--blue:#22588b;--pad:clamp(16px,5.6vw,28px);font:16px/1.5 "PingFang SC","Noto Sans CJK SC","Microsoft Yahei",system-ui,sans-serif;background:#eff2f5;color:var(--ink);-webkit-text-size-adjust:100%}
+body{max-width:454px;margin:auto;background:#fff}
+img,svg{display:block;width:100%;height:auto}
+[hidden]{display:none!important}
+a,button,label{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
+button{appearance:none;min-height:44px;background:transparent;border:0;border-radius:0;font:inherit;touch-action:manipulation}
+:focus-visible{outline:2px solid #ee643f;outline-offset:-3px}
+article{padding-top:env(safe-area-inset-top)}
+header,.sig,.bottom,.toolbar,.credits,.modes{display:flex;align-items:center;justify-content:space-between}
+header,.bottom,.toolbar,footer{padding-inline:var(--pad)}
+header{height:61px;color:#121411}
+header>span{font-size:12px;letter-spacing:.04em}
+.sig{font-size:15px;letter-spacing:-.03em;font-weight:700;gap:7px;min-height:44px}
+.sig svg{width:37px}
+figure,.row{position:relative}
+#hero .scroller{background:#e8e4f6}
+#hero .scroller button{cursor:zoom-in}
+.intro,#family figcaption{text-align:center;padding:clamp(32px,9vw,45px) var(--pad)}
+h1,h2{font-weight:730;line-height:1.35;letter-spacing:-.025em}
+h1{font-size:clamp(24px,6.98vw,33px);padding-left:.6em}
+h2{font-size:clamp(22px,6.25vw,30px)}
+.description,.label,#family p{color:#53627b}
+.label{font:700 clamp(11px,3.2vw,15px)/1.4 Arial,sans-serif;letter-spacing:.09em;margin-bottom:8px}
+.description{font-size:clamp(13px,3.78vw,16px);margin-top:11px;line-height:1.83}
+#pair figcaption,.selector{display:flex;width:100%}
+#pair figcaption{position:absolute;inset:0 0 auto;height:100%;padding-bottom:0}
+#pair{padding-bottom:clamp(87px,24.5vw,110px)}
+#pair button{width:50%;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:1px;padding:0 0 clamp(22px,6vw,27px);color:#89365e}
+#pair button+button{color:#205987}
+#pair span{font-size:12px;letter-spacing:.1em}
+#pair strong{font-size:clamp(15px,4.35vw,19px);font-weight:700;line-height:1.7}
+#pair i{margin-left:4px;font:normal .9em/1.1 Arial}
+#poster{display:grid;place-items:center;padding:clamp(28px,9vw,42px) 0;background:linear-gradient(150deg,#fff1f4,#f8f3fa 55%,#ebf3ff);scroll-margin-top:max(12px,calc(50svh - 240px))}
+.poster{display:block;width:min(283px,86%);cursor:zoom-in;box-shadow:0 12px 26px -9px #56134230,0 1px 3px #64315412}
+.poster img{width:100%;height:auto}
+.scroller{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+.scroller::-webkit-scrollbar{display:none}
+.scroller>*{flex:none;width:100%;scroll-snap-align:start}
+.selector button{width:50%;font-weight:500;line-height:1.4;min-height:57px;font-size:clamp(14px,4.1vw,17px);color:#596477;border-bottom:1px solid #e6e9ed}
+.selector button:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle;background:#faadc0;margin:0 8px 3px 0}
+.selector button+button:before{background:#83cfff}
+.selector button[aria-pressed=true]{color:#8e3158;font-weight:700;box-shadow:inset 0 -2px #dd739a;background:#fff6f9}
+.selector button+button[aria-pressed=true]{color:#15598c;box-shadow:inset 0 -2px #4ba9e0;background:#f1faff}
+#family p{font-size:14px;margin-top:8px}
+#family p span{margin:0 9px}
+.row button{position:absolute;top:0;width:50%;height:100%;cursor:zoom-in}
+.row button+button{left:50%}
+#family figcaption{padding-bottom:21px}
+.row button:first-of-type{left:0}
+footer,.bottom{border-top:1px solid #e7e9ed}
+footer{padding-block:23px;color:#58657a;font-size:12px;line-height:1.75;text-align:center}
+.credits{color:var(--ink);font-weight:550;font-size:13px;justify-content:center;margin-bottom:6px}
+.bottom{padding-block:22px calc(29px + env(safe-area-inset-bottom))}
+.bottom a{font-size:14px;font-weight:650}
+.bottom a:last-child{text-align:right}
+.bottom span{display:block;color:#656c75;font-size:11px;margin-bottom:5px;font-weight:400}
+dialog{max-width:none;max-height:none;overflow:hidden;border:0;margin:auto;background:white;color:inherit}
+dialog::backdrop{background:#031630ad}
+html:has(dialog[open]){overflow:hidden}
+.viewer{width:min(100vw,540px);height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding-top:env(safe-area-inset-top)}
+.toolbar{padding:8px calc(var(--pad) - 8px) 8px var(--pad);border-bottom:1px solid #edf0f3}
+.toolbar strong{font-size:clamp(16px,4.35vw,20px)}
+.toolbar a{margin-left:auto;font-size:13px;color:var(--blue);padding:11px 8px}
+.sheet{min-height:0;overflow:hidden;touch-action:pan-y pinch-zoom}
+.sheet{display:grid;place-items:center;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+.sheet img{height:100%;object-fit:contain}
+.show-poster .sheet img{max-width:430px}
+.show-poster .sheet{background:#f4f6fc}
+.show-poster .modes{display:none}
+.close{width:44px;display:grid;place-items:center}
+.close svg{width:24px;stroke:currentColor;fill:none;stroke-width:1.6}
+.modes{padding-bottom:env(safe-area-inset-bottom);border-top:1px solid #eef0f4}
+
+</style>
+<script defer="" src="controls.js?v=fast1"></script>
+<style>
+:root{--song:"Songti SC",STSong,"Noto Serif CJK SC",SimSun,serif;--curve:cubic-bezier(.19,.72,.15,1);background:#eeefee}
+body{margin:auto;width:100%;max-width:1560px}
+article#start{--pad:clamp(20px,6.15vw,90px);--gutter:var(--pad);--space:clamp(33px,9.2vw,78px);container-type:inline-size;overflow:clip}
+article *,article *:before,article *:after{box-sizing:border-box}
+#start header{padding-inline:var(--pad);height:clamp(56px,5.45vw,85px);position:relative;z-index:3}
+#start header .sig{font-size:clamp(14px,1.23vw,21px);line-height:1.35}
+#start header .sig svg{width:2.08em}
+#start .motion{font:inherit;font-weight:500;display:flex;align-items:center;justify-content:flex-end;font-size:clamp(12px,1vw,16px);gap:7px;min-height:44px;min-width:64px}
+.motion i{display:grid;place-items:center;width:15px;height:15px}
+.motion i:before{content:"";display:block;width:8px;height:11px;border-inline:2px solid}
+.motion[aria-pressed=false] i:before{border:6px solid transparent;border-left:9px solid;border-right:0;width:0;height:0}
+article button,article a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+article img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+article [hidden]{display:none!important}
+article :where(h1,h2,p){text-wrap:pretty}
+.insight{margin-top:1.1em;text-align:left;max-width:35em}
+.insight summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;min-height:47px;border-top:1px solid;font-size:clamp(13px,1.09vw,18px);font-weight:620;list-style:none}
+.insight summary::-webkit-details-marker{display:none}
+.insight summary:after{content:'+';font:400 21px/1 Arial}
+.insight[open] summary:after{content:'−'}
+.insight>div{font-size:clamp(14px,1.17vw,19px);line-height:1.85;padding:5px 0 1em;letter-spacing:.015em}
+.insight[open]>div{animation:none}
+.play .insight[open]>div{animation:read-note .53s var(--curve)}
+@keyframes read-note{from{opacity:.1;translate:0 .42em}}
+#start .folio-note{font-size:clamp(14px,3.95cqw,18px);line-height:1.83;margin:0;font-weight:400;letter-spacing:.012em}
+#start:not(.mengxiaoqin-showroom) nav.bottom{border-top:1px solid #17151322;margin:0;padding:26px var(--pad) max(32px,env(safe-area-inset-bottom));display:flex;align-items:end;background:#fff;color:#121413;gap:12px}
+#start:not(.mengxiaoqin-showroom) nav.bottom a{padding:0;font-weight:650;line-height:1.45;font-size:clamp(14px,4.1cqw,23px)}
+#start:not(.mengxiaoqin-showroom) nav.bottom a:last-child{text-align:right}
+#start:not(.mengxiaoqin-showroom) nav.bottom span{display:block;margin:0 0 .5em;font-weight:400;font-size:clamp(12px,1vw,16px);color:#676765}
+#start footer,#start .credit{background:white;color:#161413;padding:clamp(31px,6cqw,58px) var(--pad);margin:0;border:0}
+#start footer p,#start .credit p,#start footer small{font-size:clamp(12px,1.04vw,16px);line-height:1.7;color:#55575a;margin:.52em 0 0;max-width:60em}
+#start footer p:first-child,#start .credit p:first-child{margin:0;color:#18191b;font-size:clamp(13px,1.12vw,18px);font-weight:600}
+#start footer a{margin-left:10px;white-space:nowrap}
+@media(min-width:760px){
+ #start .folio-note{font-size:clamp(15px,1.42cqw,22px)}
+ #start:not(.mengxiaoqin-showroom) nav.bottom{padding-block:3.75cqw}
+ #start footer{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){html:not(.play) *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+html:not(.play) #start *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+
+#start{--deep:#182549;--berry:#843558;--base:#fdf1f4;--type:var(--berry);--wash:#fff6f8}
+#start[data-sister="1"]{--base:#e9f5ff;--type:#215684;--wash:#f3f9ff}
+#start header{background:var(--base);color:var(--type)}
+.sisters,.fruit-tales{background-color:var(--wash)}
+#hero{overflow:hidden;isolation:isolate}
+.glass-sky{position:absolute;top:0;left:0;width:100%;pointer-events:none;opacity:0;z-index:1}
+.play .glass-sky{animation:crystal 2.3s var(--curve) backwards}
+@keyframes crystal{0%,21%{opacity:1}84%{opacity:0}}
+.play .sisters,.play #start header,.play .fruit-tales{transition:background-color .55s,color .4s}
+#hero .selector button,#taste .selector button{border:0;min-height:54px;font-size:clamp(13px,3.65cqw,18px)}
+#hero .selector button[aria-pressed=false],#taste .selector button[aria-pressed=false]{background:white}
+#series .intro{padding:11cqw var(--pad) 9cqw}
+#series .label{font:500 clamp(11px,2.9cqw,16px)/1.5 Georgia,"Times New Roman",serif;letter-spacing:.14em;color:var(--type)}
+#series h1,#poster h2,#family h2{font-family:var(--song);font-weight:500;line-height:1.32}
+#series h1{font-size:10.1cqw;letter-spacing:-.06em;margin:4cqw 0 5cqw;padding-left:.5em;color:var(--type)}
+.description{font-size:clamp(14px,3.65cqw,17px);color:#3d4056}
+#pair{padding-bottom:24cqw;background:linear-gradient(90deg,#fff2f4 50%,#edf7ff 50%)}
+#pair button{padding-bottom:5cqw}
+#poster{background:var(--deep);padding:11cqw var(--pad) 14cqw;gap:8cqw}
+.print-heading{text-align:center;color:white}
+#poster h2{font-size:7.75cqw;line-height:1.4;letter-spacing:-.035em}
+#poster p{color:#b9c6e6;margin-top:3cqw;font-size:clamp(12px,3cqw,16px);letter-spacing:.055em}
+.poster{box-shadow:0 13px 26px #06092366}
+.sister-taste{display:flex;justify-content:space-between;padding:8cqw var(--pad);align-items:center;color:var(--type)}
+.sister-taste span{font-size:clamp(14px,3.6cqw,17px)}
+.sister-taste strong{font-family:var(--song);font-size:7.4cqw;font-weight:500;letter-spacing:-.04em}
+.play .sister-taste strong.switching{animation:read-note .6s var(--curve)}
+#family{background:#fff}
+#family h2{font-size:7.45cqw;letter-spacing:.01em}
+@media(min-width:760px){
+ .sisters,.tales{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+ #series .intro{padding:4cqw 1cqw}
+ #series h1{font-size:4.8cqw;margin:1.5cqw 0 1.8cqw}
+ #series .description{font-size:clamp(14px,1.37cqw,21px)}
+ #pair{padding-bottom:5.95cqw}
+ #pair button{padding-bottom:1.05cqw}
+ #poster{padding:4.5cqw 1cqw;gap:2.5cqw;align-content:center;align-self:stretch}
+ #poster h2{font-size:3.9cqw}
+ #poster p{margin-top:1.2cqw}
+ .sister-taste{padding:2.7cqw 3cqw}
+ .sister-taste strong{font-size:3.15cqw}
+ #family{max-width:900px;margin:auto}
+ #family h2{font-size:clamp(28px,3.7cqw,54px)}
+ #family figcaption{padding-top:5cqw}
+}
+
+</style></head>
 <body>
 <article id="start" class="truelove-pop">
 <header><a class="sig" href="../" aria-label="返回全部案例"><svg aria-hidden="true" viewBox="0 0 74 36"><path d="M37 18C30 10 25.3 4.5 17.8 4.5a13.5 13.5 0 1 0 0 27c7.5 0 12.2-5.5 19.2-13.5S48.7 4.5 56.2 4.5a13.5 13.5 0 1 1 0 27C48.7 31.5 44 26 37 18Z" stroke="currentColor" stroke-width="8.5" fill="none"></path><path d="M24.2 27.1 40.1 14.5 30.2 26Z" fill="currentColor"></path></svg>无限品牌策划</a><button class="motion" type="button" aria-pressed="true" aria-label="页面动效"><i aria-hidden="true"></i><span>动效开</span></button></header>
 <main>
-<div class="sisters"><figure id="hero" aria-label="COSIA TrueLove POP 冰雪奇缘吸吸果冻"><div class="glass-sky" aria-hidden="true"><img src="halo.jpg" alt=""></div>
+<div class="sisters"><figure id="hero" aria-label="COSIA TrueLove POP 冰雪奇缘吸吸果冻"><div class="glass-sky" aria-hidden="true"><img loading="eager" fetchpriority="high" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="../light/truelove-pop/halo-550.webp 550w, ../light/truelove-pop/halo-780.webp 780w" width="1122" height="1402" src="halo.jpg" alt=""></div>
   <div class="scroller" aria-label="横向滑动或按左右键切换包装">
-    <button data-pack="0" aria-haspopup="dialog" aria-label="放大安娜白桃味包装"><img src="hero-peach.jpg" width="1122" height="1402" fetchpriority="high" alt="水晶球前的安娜白桃味吸吸果冻，粉色旋盖"></button>
-    <button data-pack="1" aria-haspopup="dialog" aria-label="放大艾莎综合果味包装"><img src="hero-mix.jpg" width="1122" height="1402" alt="水晶球前的艾莎综合果味吸吸果冻，冰蓝色旋盖"></button>
+    <button data-pack="0" aria-haspopup="dialog" aria-label="放大安娜白桃味包装"><img loading="eager" fetchpriority="high" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="../light/truelove-pop/hero-peach-800.webp 800w, ../light/truelove-pop/hero-peach-1122.webp 1122w" src="hero-peach.jpg" width="1122" height="1402" alt="水晶球前的安娜白桃味吸吸果冻，粉色旋盖"></button>
+    <button data-pack="1" aria-haspopup="dialog" aria-label="放大艾莎综合果味包装"><img loading="lazy" decoding="async" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="../light/truelove-pop/hero-mix-800.webp 800w, ../light/truelove-pop/hero-mix-1122.webp 1122w" src="hero-mix.jpg" width="1122" height="1402" alt="水晶球前的艾莎综合果味吸吸果冻，冰蓝色旋盖"></button>
   </div>
   <figcaption class="selector" aria-label="选择包装">
     <button data-cover="0" aria-pressed="true">安娜 · 白桃味</button>
@@ -25,7 +188,7 @@
 </figure><section id="series">
   <div class="intro"><p class="label">COSIA　/　TRUELOVE POP</p><h1>一对姐妹，<br>两颗水晶球。</h1><p class="description">顺着圆弧形的袋肩，画一颗水晶球。<br>安娜的世界是白桃粉，艾莎的世界是冰蓝。</p></div>
   <figure id="pair">
-    <img src="together.jpg" width="1122" height="748" alt="两颗水晶球中分别装着白桃与综合水果">
+    <img loading="lazy" decoding="async" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="../light/truelove-pop/together-800.webp 800w, ../light/truelove-pop/together-1122.webp 1122w" src="together.jpg" width="1122" height="748" alt="两颗水晶球中分别装着白桃与综合水果">
     <figcaption>
       <button data-pack="0" aria-haspopup="dialog" aria-label="查看安娜白桃味包装"><span>安娜</span><strong>白桃味<i>↗</i></strong></button>
       <button data-pack="1" aria-haspopup="dialog" aria-label="查看艾莎综合果味包装"><span>艾莎</span><strong>综合果味<i>↗</i></strong></button>
@@ -35,12 +198,12 @@
 
 <div class="tales"><figure id="poster" aria-label="COSIA 冰雪奇缘系列海报"><div class="print-heading"><h2>安娜和艾莎<br>等来了雪宝。</h2><p>TrueLove POP　/　品牌海报</p></div>
   <button class="poster" aria-haspopup="dialog" aria-label="放大品牌海报">
-    <img src="poster.png" width="283" height="405" alt="COSIA 冰雪奇缘原版海报，雪宝从一排吸吸果冻后探出头，艾莎款居中，主标题为 15% Jus buah asli">
+    <img loading="lazy" decoding="async" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="../light/truelove-pop/poster-283.webp 283w" src="poster.png" width="283" height="405" alt="COSIA 冰雪奇缘原版海报，雪宝从一排吸吸果冻后探出头，艾莎款居中，主标题为 15% Jus buah asli">
   </button>
 </figure><div class="fruit-tales"><div class="sister-taste"><span>水晶球里的果味</span><strong>白桃味</strong></div><figure id="taste" aria-label="果冻质感特写">
   <div class="scroller" tabindex="0" aria-label="横向滑动或按左右键切换口味">
-    <div><img src="peach.jpg" width="1122" height="1402" alt="透亮的淡粉果冻落在白桃切面上"></div>
-    <div><img src="mix.jpg" width="1122" height="1402" alt="金色果冻沿着橙瓣垂落，后景是草莓和香蕉"></div>
+    <div><img loading="lazy" decoding="async" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="../light/truelove-pop/peach-800.webp 800w, ../light/truelove-pop/peach-1122.webp 1122w" src="peach.jpg" width="1122" height="1402" alt="透亮的淡粉果冻落在白桃切面上"></div>
+    <div><img loading="lazy" decoding="async" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="../light/truelove-pop/mix-800.webp 800w, ../light/truelove-pop/mix-1122.webp 1122w" src="mix.jpg" width="1122" height="1402" alt="金色果冻沿着橙瓣垂落，后景是草莓和香蕉"></div>
   </div>
   <figcaption class="selector" aria-label="选择果冻特写">
     <button data-pick="0" aria-pressed="true">白桃味</button>
@@ -51,7 +214,7 @@
 <figure id="family">
   <figcaption><h2>冰雪奇缘吸吸果冻</h2><p>白桃味与综合果味<span>·</span>每袋 75 mL</p></figcaption>
   <div class="row">
-    <img src="collection.jpg" width="2480" height="2040" alt="左侧白桃味、右侧综合果味，两款 75 mL 吸吸果冻包装正面">
+    <img loading="lazy" decoding="async" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="../light/truelove-pop/collection-972.webp 972w, ../light/truelove-pop/collection-1450.webp 1450w" src="collection.jpg" width="2480" height="2040" alt="左侧白桃味、右侧综合果味，两款 75 mL 吸吸果冻包装正面">
     <button data-pack="0" aria-label="放大白桃味包装" aria-haspopup="dialog"></button>
     <button data-pack="1" aria-label="放大综合果味包装" aria-haspopup="dialog"></button>
   </div>
@@ -73,4 +236,4 @@
 </div>
 </dialog>
 
-<script defer="" src="./story.js"></script></body></html>
+<script defer="" src="./story.js?v=fast1"></script></body></html>

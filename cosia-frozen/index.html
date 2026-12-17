@@ -6,15 +6,234 @@
 <meta name="theme-color" content="#ffffff">
 <title>COSIA · 冰雪奇缘棒棒冰 | 无限品牌策划视觉案例</title>
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="preload" href="cover.jpg" as="image">
-<link rel="stylesheet" href="frozen.css">
-<script defer="" src="frozen.js"></script>
-<link rel="stylesheet" href="./story.css"></head>
+
+<style>
+*{box-sizing:border-box;padding:0;margin:0}
+:root{color:#121925;background:#eaedf0;font:16px/1.5 "PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;-webkit-text-size-adjust:100%;--pad:clamp(20px,5.9vw,31px);--navy:#103965;--blue:#1367a1}
+body{max-width:454px;margin:auto;background:#fff}
+article{padding-top:env(safe-area-inset-top)}
+img,svg{display:block;width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{color:inherit;appearance:none;background:none;border:0;border-radius:0;font:inherit;cursor:pointer;min-height:44px;touch-action:manipulation}
+button,a{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid #2274ae;outline-offset:-2px}
+header,.sig,.bottom,.guide,.viewer-head,.viewer-nav{display:flex;align-items:center;justify-content:space-between}
+header,.bottom,.credit{padding-inline:var(--pad)}
+header{height:61px;color:#121411}
+header>span{font-size:12px;letter-spacing:.04em}
+.sig{font-size:15px;letter-spacing:-.03em;font-weight:700;gap:7px;min-height:44px}
+.sig svg{width:37px}
+figure{position:relative;overflow:hidden}
+.crystal{background:#aeeaff;container-type:inline-size}
+.crystal:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 32% 43% at 82% 32%,#f6fcffe3,transparent 90%)}
+#trio{position:absolute;inset:0}
+#trio:before{content:"";position:absolute;left:25%;width:75%;bottom:4%;height:14%;background:
+ radial-gradient(ellipse 24% 18% at 26% 43%,#2957994d,transparent 77%),
+ radial-gradient(ellipse 21% 19% at 51% 76%,#174b8e63,transparent 76%),
+ radial-gradient(ellipse 22% 17% at 76% 45%,#135da44d,transparent 77%);
+ filter:blur(.85cqw)}
+#trio button{position:absolute;left:var(--x);height:var(--h);bottom:var(--y);aspect-ratio:506/3307;transform:translateX(-50%) rotate(var(--angle));filter:drop-shadow(.6cqw .8cqw 1.2cqw #17427738) drop-shadow(-.1cqw -.15cqw .19cqw #ffffff8a)}
+#trio button:nth-child(1){--x:43.1%;--h:71%;--y:17%;--angle:-2.5deg}
+#trio button:nth-child(2){--x:62.1%;--h:83%;--y:9%;--angle:2deg;z-index:1}
+#trio button:nth-child(3){--x:80.8%;--h:71%;--y:13.9%;--angle:5.7deg}
+.cast{position:absolute;z-index:2;pointer-events:none;left:-4.3%;width:52.3%;bottom:9.3%}
+.cast .person{position:relative;filter:drop-shadow(.5cqw .8cqw 1.1cqw #0f588435)}
+.cast:before{content:"";position:absolute;left:13%;width:74%;height:6%;bottom:-1%;background:radial-gradient(ellipse,#0f47775e,transparent 71%);filter:blur(.6cqw)}
+.word{position:absolute;width:24.8%;left:5.7%;top:12%;filter:drop-shadow(0 0 .58cqw #fff) drop-shadow(0 0 1.65cqw #ffffff8a)}
+
+.lineup .pack:before{content:"";position:absolute;bottom:-1.6%;width:165%;height:4%;left:-24%;background:radial-gradient(ellipse,rgba(6,43,82,.61) 2%,transparent 71%);transform:skew(-27deg)}
+.pack{position:relative;aspect-ratio:506/3307;display:block}
+.pack svg{width:100%;height:100%;position:relative}
+#trio .pack{height:100%}
+.intro,.freezer figcaption,.collection figcaption{padding:clamp(31px,8.6vw,42px) var(--pad) clamp(30px,8.8vw,42px)}
+h1,h2{font-weight:750;line-height:1.32;letter-spacing:-.04em}
+h1{font-size:clamp(26px,7.6vw,36px);margin-top:7px}
+h2{font-size:clamp(24px,6.6vw,31px)}
+p{font-size:clamp(14px,4.02vw,17px);line-height:1.78;color:#465363}
+.intro p:last-child,.freezer p,.collection p{margin-top:12px}
+.kicker{font:700 clamp(10px,2.77vw,12px)/1.45 Arial,sans-serif;letter-spacing:.155em;color:var(--blue)}
+.kicker span{margin:0 .4em;color:#82acc6;font-weight:400}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.roles button{display:block}
+.roles .name{display:flex;align-items:center;justify-content:center;gap:7px;position:relative;font-size:clamp(14px,3.8vw,17px);height:54px;color:#506077}
+.name i{font:500 11px/1 Arial;letter-spacing:.06em}
+.roles [aria-pressed=true] .name{font-weight:750;color:var(--navy)}
+.roles [aria-pressed=true] .name:after{content:"";height:3px;background:var(--blue);position:absolute;left:11%;right:11%;bottom:0}
+.roles [aria-pressed=true] .name:before{content:"";position:absolute;bottom:-5px;border-top:6px solid var(--blue);border-inline:6px solid transparent;z-index:2}
+.portrait,.flavor{display:block;position:relative;overflow:hidden}
+.portrait{aspect-ratio:532/744;background:#e6f5ff}
+.flavor{width:100%;aspect-ratio:1/1}
+.portrait img,.flavor img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:none;pointer-events:none}
+.tastes{display:flex;gap:2px;justify-content:center;padding:clamp(20px,5.6vw,26px) var(--pad) 0}
+.tastes button{flex:1;max-width:25%}
+.tastes b{font-weight:500;display:block;font-size:clamp(13px,3.5vw,16px);letter-spacing:.035em;margin-top:8px}
+.guide{margin:12px var(--pad) 25px;border-top:1px solid #e6ecf1;color:#586b7c;font-size:12px;padding-top:3px}
+.guide button{color:var(--navy);font-weight:600;font-size:13px}
+.guide span span,.guide button span{font:16px/1 Arial}
+.ice-photos{background:#d9f2ff;touch-action:pan-y pinch-zoom}
+.ice-shot{position:relative}
+.ice-shot img{user-select:none;pointer-events:none}
+.ice-shot button{position:absolute;cursor:zoom-in;touch-action:pan-y pinch-zoom;left:var(--x);top:var(--y);height:var(--height);aspect-ratio:530/3307;transform:translate(-50%,-50%) rotate(var(--angle))}
+.ice-shot button:focus-visible{outline:2px solid white;box-shadow:0 0 0 2px var(--navy)}
+.freezer figcaption{display:flex;align-items:center;justify-content:space-between;padding-block:clamp(20px,5.9vw,30px)}
+.freezer h2{font-size:clamp(16px,4.59vw,21px);letter-spacing:-.02em;color:#121925}
+.freezer p{font-size:clamp(11px,3vw,13px);line-height:1.55;margin-top:5px;color:#586b7c}
+.ice-controls{display:flex;align-items:center;margin-right:-11px;color:var(--navy)}
+.ice-controls button{display:grid;place-items:center;width:44px}
+.ice-controls svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.65}
+.ice-back svg{transform:rotate(180deg)}
+.ice-controls span{font:500 12px/1.5 Arial,sans-serif;letter-spacing:.025em;white-space:nowrap;color:#526b83}
+.ice-controls b{color:var(--navy)}
+@media(max-width:350px){.freezer figcaption{padding-inline:16px}.ice-controls span{font-size:11px}}
+.collection{padding-bottom:clamp(35px,10.2vw,48px)}
+.collection p{font-size:clamp(12.5px,3.5vw,16px);margin-top:8px}
+.collection p span{margin:0 .7em}
+.lineup{display:grid;grid-template-columns:repeat(4,1fr);padding-inline:4%;gap:clamp(25px,7vw,34px) 0}
+.lineup button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:13px}
+.lineup .pack{width:58%}
+.lineup .pack:before{width:155%;left:-24%;height:3.3%;bottom:-1.5%;opacity:.48;filter:blur(1px)}
+.lineup b{font-size:clamp(12px,3.2vw,15px);color:#4a5667;font-weight:400}
+.credit{padding-block:24px;border-top:1px solid #e6ebef}
+.credit p{font-size:11.5px;line-height:1.8;color:#606b75}
+.credit p+p{margin-top:10px}
+.bottom{border-top:1px solid #e6ebef;padding-block:22px calc(29px + env(safe-area-inset-bottom))}
+.bottom a{font-size:14px;font-weight:600}
+.bottom a:last-child{text-align:right}
+.bottom span{display:block;color:#63727e;font-weight:400;font-size:11px;margin-bottom:5px}
+.bottom b{font:17px/1 Arial;margin-left:4px}
+dialog{max-width:none;max-height:none;overflow:hidden;border:0;margin:auto;background:white;color:inherit}
+dialog::backdrop{background:#001125a8}
+html:has(dialog[open]){overflow:hidden}
+.viewer{height:100vh;height:100dvh;width:min(100vw,520px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding-top:env(safe-area-inset-top)}
+.viewer-head,.viewer-nav{padding:12px var(--pad)}
+.viewer-head strong{font-size:18px}
+.viewer-head p{font-size:12px;letter-spacing:.04em;margin-top:2px}
+.close,.viewer-nav button{min-width:44px;min-height:44px;display:grid;place-items:center}
+.close{margin-right:-9px}
+.close svg{width:24px}
+.stage{display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;touch-action:pan-y pinch-zoom}
+.stage .pack{height:98%}
+.stage a{width:100%;height:100%;display:flex;justify-content:center}
+.stage a img{width:100%;height:100%;object-fit:contain}
+.stage.dual{gap:15%}
+.stage.dual button{display:flex;height:98%;flex-direction:column;align-items:center;justify-content:center;gap:9px}
+.stage.dual .pack{height:min(78vh,160vw);height:min(78dvh,160vw,calc(100% - 34px))}
+.stage.dual b{font-size:15px;font-weight:500}
+.viewer-nav{padding-bottom:calc(12px + env(safe-area-inset-bottom));font-size:24px}
+.viewer-nav .flip{font-size:14px;border:1px solid #c9d8e6;border-radius:40px;padding-inline:24px}
+.viewer-nav button[hidden]{display:none}
+.viewer-nav:has(.prev[hidden]){justify-content:center}
+@media(min-width:455px){.crystal,.freezer,.berry{cursor:default}}
+
+.crystal:before,#trio:before,#trio button:before{display:none}#trio button{filter:none}.lineup .pack img{position:relative;}
+
+</style>
+<script defer="" src="frozen.js?v=fast1"></script>
+<style>
+:root{--song:"Songti SC",STSong,"Noto Serif CJK SC",SimSun,serif;--curve:cubic-bezier(.19,.72,.15,1);background:#eeefee}
+body{margin:auto;width:100%;max-width:1560px}
+article#start{--pad:clamp(20px,6.15vw,90px);--gutter:var(--pad);--space:clamp(33px,9.2vw,78px);container-type:inline-size;overflow:clip}
+article *,article *:before,article *:after{box-sizing:border-box}
+#start header{padding-inline:var(--pad);height:clamp(56px,5.45vw,85px);position:relative;z-index:3}
+#start header .sig{font-size:clamp(14px,1.23vw,21px);line-height:1.35}
+#start header .sig svg{width:2.08em}
+#start .motion{font:inherit;font-weight:500;display:flex;align-items:center;justify-content:flex-end;font-size:clamp(12px,1vw,16px);gap:7px;min-height:44px;min-width:64px}
+.motion i{display:grid;place-items:center;width:15px;height:15px}
+.motion i:before{content:"";display:block;width:8px;height:11px;border-inline:2px solid}
+.motion[aria-pressed=false] i:before{border:6px solid transparent;border-left:9px solid;border-right:0;width:0;height:0}
+article button,article a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+article img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+article [hidden]{display:none!important}
+article :where(h1,h2,p){text-wrap:pretty}
+.insight{margin-top:1.1em;text-align:left;max-width:35em}
+.insight summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;min-height:47px;border-top:1px solid;font-size:clamp(13px,1.09vw,18px);font-weight:620;list-style:none}
+.insight summary::-webkit-details-marker{display:none}
+.insight summary:after{content:'+';font:400 21px/1 Arial}
+.insight[open] summary:after{content:'−'}
+.insight>div{font-size:clamp(14px,1.17vw,19px);line-height:1.85;padding:5px 0 1em;letter-spacing:.015em}
+.insight[open]>div{animation:none}
+.play .insight[open]>div{animation:read-note .53s var(--curve)}
+@keyframes read-note{from{opacity:.1;translate:0 .42em}}
+#start .folio-note{font-size:clamp(14px,3.95cqw,18px);line-height:1.83;margin:0;font-weight:400;letter-spacing:.012em}
+#start:not(.mengxiaoqin-showroom) nav.bottom{border-top:1px solid #17151322;margin:0;padding:26px var(--pad) max(32px,env(safe-area-inset-bottom));display:flex;align-items:end;background:#fff;color:#121413;gap:12px}
+#start:not(.mengxiaoqin-showroom) nav.bottom a{padding:0;font-weight:650;line-height:1.45;font-size:clamp(14px,4.1cqw,23px)}
+#start:not(.mengxiaoqin-showroom) nav.bottom a:last-child{text-align:right}
+#start:not(.mengxiaoqin-showroom) nav.bottom span{display:block;margin:0 0 .5em;font-weight:400;font-size:clamp(12px,1vw,16px);color:#676765}
+#start footer,#start .credit{background:white;color:#161413;padding:clamp(31px,6cqw,58px) var(--pad);margin:0;border:0}
+#start footer p,#start .credit p,#start footer small{font-size:clamp(12px,1.04vw,16px);line-height:1.7;color:#55575a;margin:.52em 0 0;max-width:60em}
+#start footer p:first-child,#start .credit p:first-child{margin:0;color:#18191b;font-size:clamp(13px,1.12vw,18px);font-weight:600}
+#start footer a{margin-left:10px;white-space:nowrap}
+@media(min-width:760px){
+ #start .folio-note{font-size:clamp(15px,1.42cqw,22px)}
+ #start:not(.mengxiaoqin-showroom) nav.bottom{padding-block:3.75cqw}
+ #start footer{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){html:not(.play) *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+html:not(.play) #start *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+
+#start{--deep:#062748;--frost:#e4f7ff;--gel:#bce9ff}
+#start[data-role="0"]{--gel:#f7d2e8}
+#start[data-role="2"]{--gel:#e3f7ff}
+.ice-bars{position:absolute;inset:0;display:grid;grid-template-columns:repeat(8,1fr);pointer-events:none;z-index:2;visibility:hidden}
+.play .ice-bars i{animation:slat 1.2s var(--curve) backwards;transform-origin:50% 0}
+.play .ice-bars i:nth-child(2n){transform-origin:50% 100%;animation-delay:.12s}
+.play .ice-bars i:nth-child(3n){animation-delay:.23s}
+@keyframes slat{0%{transform:scaleY(1);visibility:visible}100%{transform:scaleY(0);visibility:visible}}
+.role-guide{background:var(--deep);color:white}
+.role-guide .intro{padding:10cqw var(--pad) 7cqw}
+#start .kicker{letter-spacing:.15em;font-size:clamp(11px,3cqw,15px);line-height:1.4;color:#b7ddfa}
+.role-guide h1{font-size:clamp(16px,4.5cqw,26px);margin:2cqw 0 8cqw;letter-spacing:0;color:white}
+.role-guide h2{font-size:9.28cqw;line-height:1.26;letter-spacing:-.055em;color:white;font-weight:720}
+.role-title{display:flex;justify-content:space-between;align-items:baseline;color:var(--deep);background:var(--gel);padding:4.4cqw var(--pad)}
+.role-title strong{font-weight:700;font-size:clamp(19px,5.2cqw,28px)}
+.role-title span{font-size:clamp(12px,3.28cqw,16px)}
+#series{background:#fff;color:var(--deep)}
+.roles button{color:var(--deep)}
+.roles button[aria-pressed=true] .name{background:var(--gel)}
+.play .tastes button{animation:melt .56s var(--curve) backwards}
+.play .tastes button:nth-child(2){animation-delay:.08s}
+.play .tastes button:nth-child(3){animation-delay:.16s}
+.play .tastes button:nth-child(4){animation-delay:.24s}
+@keyframes melt{from{opacity:0;translate:0 -12%}}
+.drawer{padding:9cqw var(--pad) 7cqw;background:var(--frost);color:var(--deep)}
+.drawer h2{font-size:8.9cqw;line-height:1.27;letter-spacing:-.055em}
+.drawer span{display:block;margin-top:.72em;font-size:clamp(14px,3.7cqw,20px)}
+#strawberry figcaption{background:var(--frost);padding-block:5cqw}
+.play .ice-shot:not([hidden]){animation:drawer .75s var(--curve)}
+.play .freezer.arrived .ice-photos{animation:drawer .91s var(--curve)}
+@keyframes drawer{from{clip-path:inset(0 0 100% 0)}}
+.ice-text{display:flex;justify-content:space-between;align-items:end;color:white;background:#bd1726;padding:9cqw var(--pad)}
+.ice-text span{font:700 3cqw/1.8 Arial;letter-spacing:.1em}
+.ice-text strong{font-size:8.2cqw;line-height:1.18;letter-spacing:-.05em}
+.collection h2{font-size:7.8cqw}
+@media(min-width:760px){
+ .opening,.freezer-pair{display:grid;grid-template-columns:1fr 1fr;align-items:center;background:var(--deep)}
+ .role-guide .intro{padding:3cqw 4cqw}
+ .role-guide h1{margin:1.1cqw 0 2cqw}
+ .role-guide h2{font-size:4.2cqw}
+ .role-title{padding:1.25cqw 4cqw}
+ .roles .portrait{aspect-ratio:1.1}
+ .tastes{padding:1.55cqw 3cqw 0}
+ .guide{margin:1.15cqw 3cqw 0;padding-bottom:1.15cqw}
+ .drawer{padding:3.8cqw 4cqw;display:flex;align-items:center;justify-content:space-between}
+ .drawer h2{font-size:4cqw}
+ .ice-text{padding:3cqw}
+ .ice-text strong{font-size:4.4cqw}
+ .ice-text span{font-size:1.52cqw}
+ #strawberry figcaption{padding:2.9cqw 3.45cqw}
+ .freezer-pair{background:#e4f7ff}
+ .collection figcaption{padding-block:6cqw;text-align:center}
+ .collection h2{font-size:4.7cqw}
+ .collection .lineup{grid-template-columns:repeat(8,1fr);padding-bottom:5cqw}
+ .lineup .pack{width:67%}
+}
+
+</style></head>
 <body>
 <article id="start" class="cosia-frozen">
 <header><a class="sig" href="../" aria-label="返回全部案例"><svg aria-hidden="true" viewBox="0 0 74 36"><path d="M37 18C30 10 25.3 4.5 17.8 4.5a13.5 13.5 0 1 0 0 27c7.5 0 12.2-5.5 19.2-13.5S48.7 4.5 56.2 4.5a13.5 13.5 0 1 1 0 27C48.7 31.5 44 26 37 18Z" stroke="currentColor" stroke-width="8.5" fill="none"></path><path d="M24.2 27.1 40.1 14.5 30.2 26Z" fill="currentColor"></path></svg>无限品牌策划</a><button class="motion" type="button" aria-pressed="true" aria-label="页面动效"><i aria-hidden="true"></i><span>动效开</span></button></header>
 <div class="opening"><figure class="crystal" aria-label="冰雪奇缘棒棒冰主视觉">
-<img src="cover.jpg" alt="雪宝张开双臂，迎向蜜桃味、草莓味和酸奶味三支棒棒冰" width="1122" height="1402" fetchpriority="high">
+<img loading="eager" fetchpriority="high" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="../light/cosia-frozen/cover-800.webp 800w, ../light/cosia-frozen/cover-1122.webp 1122w" src="cover.jpg" alt="雪宝张开双臂，迎向蜜桃味、草莓味和酸奶味三支棒棒冰" width="1122" height="1402">
 <div id="trio"></div>
 
 <div class="ice-bars" aria-hidden="true"><i style="background:#f5a7ba"></i><i style="background:#fdc745"></i><i style="background:#afdcf6"></i><i style="background:#d7edf8"></i><i style="background:#f48387"></i><i style="background:#fee292"></i><i style="background:#daf4ff"></i><i style="background:#acdef8"></i></div></figure><div class="role-guide"><div class="intro"><p class="kicker">COSIA　/　LOLLIPOP ICE</p><h1>冰雪奇缘棒棒冰</h1><h2>上半支，选口味。<br>下半支，找朋友。</h2></div><figure id="series" aria-label="点选角色，查看口味">
@@ -27,25 +246,25 @@
 <div class="drawer"><h2>拉开冷冻抽屉。</h2><span>三支一组，换个搭配。</span></div><div class="freezer-pair"><figure class="freezer" id="strawberry" aria-label="冷冻场景" aria-roledescription="轮播图">
 <div class="ice-photos">
 <div class="ice-shot" data-title="蜜桃 · 草莓 · 香橙">
-<img src="ice/01.jpg" alt="冷冻抽屉里的未拆封棒棒冰，蜜桃、草莓、香橙三支错落斜排在冰块与结霜的水果之间" width="1122" height="1402" fetchpriority="low">
+<img loading="lazy" decoding="async" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="../light/cosia-frozen/ice/01-800.webp 800w, ../light/cosia-frozen/ice/01-1122.webp 1122w" src="ice/01.jpg" alt="冷冻抽屉里的未拆封棒棒冰，蜜桃、草莓、香橙三支错落斜排在冰块与结霜的水果之间" width="1122" height="1402">
 <button type="button" aria-haspopup="dialog" data-ice="6" style="--x:26.21%;--y:52.45%;--height:81.65%;--angle:17.92deg"></button>
 <button type="button" aria-haspopup="dialog" data-ice="5" style="--x:51.22%;--y:46.36%;--height:84.09%;--angle:17.90deg"></button>
 <button type="button" aria-haspopup="dialog" data-ice="7" style="--x:70.85%;--y:53.95%;--height:83.09%;--angle:18.32deg"></button>
 </div>
 <div class="ice-shot" data-title="可乐 · 酸奶 · 巧克力" hidden="">
-<img src="ice/02.jpg" alt="冷冻抽屉里的未拆封棒棒冰，雪宝酸奶味放在可乐味和巧克力味中间，旁边是可乐冰块与巧克力碎片" width="1122" height="1402" fetchpriority="low">
+<img loading="lazy" decoding="async" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="../light/cosia-frozen/ice/02-800.webp 800w, ../light/cosia-frozen/ice/02-1122.webp 1122w" src="ice/02.jpg" alt="冷冻抽屉里的未拆封棒棒冰，雪宝酸奶味放在可乐味和巧克力味中间，旁边是可乐冰块与巧克力碎片" width="1122" height="1402">
 <button type="button" aria-haspopup="dialog" data-ice="3" style="--x:26.43%;--y:53.73%;--height:79.76%;--angle:-12.57deg"></button>
 <button type="button" aria-haspopup="dialog" data-ice="0" style="--x:47.88%;--y:44.59%;--height:79.98%;--angle:-11.16deg"></button>
 <button type="button" aria-haspopup="dialog" data-ice="4" style="--x:72.08%;--y:50.00%;--height:79.76%;--angle:-11.77deg"></button>
 </div>
 <div class="ice-shot" data-title="玉米 · 酸奶 · 蜜桃" hidden="">
-<img src="ice/03.jpg" alt="冷冻抽屉里的未拆封棒棒冰，玉米味、艾莎酸奶味和蜜桃味在冰面上呈扇形展开" width="1122" height="1402" fetchpriority="low">
+<img loading="lazy" decoding="async" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="../light/cosia-frozen/ice/03-800.webp 800w, ../light/cosia-frozen/ice/03-1122.webp 1122w" src="ice/03.jpg" alt="冷冻抽屉里的未拆封棒棒冰，玉米味、艾莎酸奶味和蜜桃味在冰面上呈扇形展开" width="1122" height="1402">
 <button type="button" aria-haspopup="dialog" data-ice="1" style="--x:24.51%;--y:50.83%;--height:76.19%;--angle:-9.64deg"></button>
 <button type="button" aria-haspopup="dialog" data-ice="2" style="--x:49.10%;--y:47.47%;--height:79.25%;--angle:0.64deg"></button>
 <button type="button" aria-haspopup="dialog" data-ice="6" style="--x:73.07%;--y:50.69%;--height:77.27%;--angle:11.50deg"></button>
 </div>
 <div class="ice-shot" data-title="草莓味 · 艾莎" hidden="">
-<img src="freezer.jpg" alt="冷冻抽屉里的未拆封棒棒冰，艾莎草莓味单支斜放在冰块和结霜的草莓之间" width="1122" height="1402" fetchpriority="low">
+<img loading="lazy" decoding="async" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="../light/cosia-frozen/freezer-800.webp 800w, ../light/cosia-frozen/freezer-1122.webp 1122w" src="freezer.jpg" alt="冷冻抽屉里的未拆封棒棒冰，艾莎草莓味单支斜放在冰块和结霜的草莓之间" width="1122" height="1402">
 <button type="button" aria-haspopup="dialog" data-ice="5" style="--x:50.13%;--y:49.96%;--height:86.09%;--angle:26.00deg"></button>
 </div>
 </div>
@@ -58,7 +277,7 @@
 </div>
 </figcaption>
 </figure><div class="icebite"><div class="ice-text"><span>STRAWBERRY</span><strong>草莓红，<br>冻成一口冰。</strong></div><figure class="berry">
-<img src="berry.jpg" alt="草莓味冰棒咬开后，红色冰晶与碎冰的特写，口感示意" width="1122" height="1402">
+<img loading="lazy" decoding="async" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="../light/cosia-frozen/berry-800.webp 800w, ../light/cosia-frozen/berry-1122.webp 1122w" src="berry.jpg" alt="草莓味冰棒咬开后，红色冰晶与碎冰的特写，口感示意" width="1122" height="1402">
 </figure></div></div>
 
 <figure class="collection" aria-label="八款棒棒冰包装正面">
@@ -79,4 +298,4 @@
 </div></div>
 </dialog>
 
-<script defer="" src="./story.js"></script></body></html>
+<script defer="" src="./story.js?v=fast1"></script></body></html>
