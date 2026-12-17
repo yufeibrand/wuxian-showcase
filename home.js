@@ -26,7 +26,7 @@
   works.classList.toggle('stack',grid)
   view.setAttribute('aria-pressed',String(grid))
   view.setAttribute('aria-label',grid?'切换到大图':'切换到作品网格')
-  color.content=grid?'#101010':'#efefef'
+  color.content=grid?'#101010':'#ffffff'
   if(scroll){window.scrollTo({top:0,behavior:'instant'});anchor=0;nav.classList.remove('away')}
   position(scrollY)
  }
@@ -34,7 +34,7 @@
  reduce.addEventListener('change',enableMotion)
  // Returning through a case's own back link creates a new history entry.
  // Leave browser back/forward and reload to native restoration.
- const key='wx-home-e-'+location.pathname
+ const key='wx-home-e11-'+location.pathname
  let previous=null
  try{
   const stored=JSON.parse(sessionStorage.getItem(key))

@@ -5,7 +5,7 @@ button{border:0;appearance:none;background:none;cursor:pointer;font:inherit}
 a:focus-visible,button:focus-visible{outline:3px solid #27bbe4;outline-offset:-4px}
 img,svg{display:block;width:100%}
 img{height:auto;user-select:none;-webkit-user-drag:none}
-header{z-index:9;position:sticky;top:0;color:#111;background:#efefef;transition:translate .32s var(--ease)}
+header{z-index:9;position:sticky;top:0;color:#111;background:white;transition:translate .32s var(--ease)}
 .nav{height:calc(var(--nav) + env(safe-area-inset-top));display:flex;align-items:center;padding:env(safe-area-inset-top) var(--margin) 0;gap:clamp(12px,3.8vw,66px)}
 .nav>*{pointer-events:auto}
 .brand{display:flex;align-items:center;white-space:nowrap;letter-spacing:-.05em;font-size:clamp(16px,2vw,33px);font-weight:780;gap:.46em;min-height:44px}
@@ -26,8 +26,6 @@ footer i{border:6px solid transparent;border-left:9px solid currentColor;border-
 footer .out{width:.95em}
 footer>span{font-size:12px;color:#aaa}
 .nav{position:relative}
-.nav :is(.film,.brand){text-shadow:0 1px 14px #27000045}
-.nav svg,.view{filter:drop-shadow(0 1px 6px #27000045)}
 @media(max-width:800px){
  .nav{gap:4.5vw}
  .brand{font-size:clamp(16px,4.27vw,25px)}
@@ -73,9 +71,6 @@ main.stack{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 
  main:not(.stack) .meta h2{font-size:5.5vw}
  main:not(.stack) .meta span{font-size:3.18vw}
  main:not(.stack) .meta .out{width:5.2vw}
- main:not(.stack) .tsai .art{margin:0;padding:0 6.5vw 4.5vw;aspect-ratio:auto}
- main:not(.stack) .tsai .art img{height:auto;aspect-ratio:4/5}
- main:not(.stack) .tsai .meta{padding-bottom:5.5vw;margin-bottom:5.25vw}
 }
 @media(max-width:369px){time{display:none}}
 @media(min-width:801px){
