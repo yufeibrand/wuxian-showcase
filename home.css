@@ -100,3 +100,37 @@ html.motion .stack .work{animation:show .46s var(--ease) backwards;animation-del
 @media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important}}
 
 .only-reader{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden;white-space:nowrap}
+
+/* One row for both the cover gallery and the compact index. */
+.catalog{max-width:1696px;margin:0 auto;padding:0 var(--margin) clamp(12px,1.4vw,24px);display:flex;align-items:center;gap:clamp(23px,3.4vw,70px)}
+.catalog a{position:relative;display:flex;align-items:center;justify-content:center;gap:.28em;min-height:44px;white-space:nowrap;color:#636363;line-height:1.2;font-size:clamp(15px,1.15vw,20px);font-weight:500}
+.catalog sup{font:500 .66em/1 Arial;align-self:center;transform:translateY(-.43em);font-variant-numeric:tabular-nums}
+.catalog a:after{position:absolute;content:"";height:2px;inset:auto 0 9% 0;background:currentColor;transform:scaleX(0);transform-origin:left}
+.catalog a[aria-current]{font-weight:750;color:inherit}
+.catalog a[aria-current]:after{transform:scaleX(1)}
+.index .catalog a:not([aria-current]){color:#bfbfbf}
+.motion .catalog a:after{transition:transform .24s var(--ease)}
+@media(hover:hover){.catalog a:hover{color:inherit}.catalog a:hover:after{transform:scaleX(1)}}
+header.away{translate:0 calc(-1 * (var(--nav) + env(safe-area-inset-top)))}
+main .work[hidden]{display:none}
+@media(max-width:800px){
+ .catalog{justify-content:space-between;gap:0;padding-bottom:12px}
+ .catalog a{font-size:clamp(14px,4.1vw,18px);letter-spacing:-.025em}
+ .catalog sup{display:none}
+ .catalog a:after{bottom:4px}
+ .catalog a:before{content:"";position:absolute;inset:0 -4px}
+}
+@media(min-width:801px){
+ .catalog{margin-top:-8px}
+ main[data-single]:not(.stack){grid-template-columns:1fr}
+ main[data-single]:not(.stack) .brooca:not([hidden]){display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(28px,3.65vw,65px);align-items:center}
+ main[data-single]:not(.stack) .brooca:not([hidden]) .meta{grid-column:2;grid-row:1;align-self:end;flex-wrap:wrap;position:relative;margin:0 0 6%;padding:0 0 9%;border-bottom:1px solid #cacaca}
+ main[data-single]:not(.stack) .brooca:not([hidden]):after{content:"";grid-column:2;grid-row:1;align-self:start;aspect-ratio:1.25;background:url(./brooca/home.webp) 51% center/cover no-repeat}
+ main[data-single]:not(.stack) .brooca:not([hidden]) .meta h2{font-size:clamp(21px,2.6vw,42px);width:100%}
+}
+
+
+.catalog[hidden]{display:none}
+
+.catfood .art.two-views img{position:absolute;left:-33.93%;top:-15.76%;width:260.23%;max-width:none;height:auto}
+@media(max-width:400px){main:not(.stack) .catfood .meta h2{font-size:5.1vw}main.stack .catfood .meta h2{font-size:3.56vw}}

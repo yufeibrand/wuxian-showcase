@@ -4,6 +4,7 @@
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#ffffff">
 <title>无限品牌策划视觉案例</title><link rel="icon" href="./mark.svg" type="image/svg+xml">
 
+<link rel="preload" as="image" href="./brooca-cat/duo.webp" fetchpriority="high">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--margin:clamp(19px,5vw,64px);--nav:clamp(62px,7.15vw,104px);--ease:cubic-bezier(.19,.74,.18,.99);font:16px/1.4 'Helvetica Neue',Arial,'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif;color:#111;background:white;-webkit-text-size-adjust:100%}
@@ -108,41 +109,81 @@ html.motion .stack .work{animation:show .46s var(--ease) backwards;animation-del
 
 .only-reader{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden;white-space:nowrap}
 
+/* One row for both the cover gallery and the compact index. */
+.catalog{max-width:1696px;margin:0 auto;padding:0 var(--margin) clamp(12px,1.4vw,24px);display:flex;align-items:center;gap:clamp(23px,3.4vw,70px)}
+.catalog a{position:relative;display:flex;align-items:center;justify-content:center;gap:.28em;min-height:44px;white-space:nowrap;color:#636363;line-height:1.2;font-size:clamp(15px,1.15vw,20px);font-weight:500}
+.catalog sup{font:500 .66em/1 Arial;align-self:center;transform:translateY(-.43em);font-variant-numeric:tabular-nums}
+.catalog a:after{position:absolute;content:"";height:2px;inset:auto 0 9% 0;background:currentColor;transform:scaleX(0);transform-origin:left}
+.catalog a[aria-current]{font-weight:750;color:inherit}
+.catalog a[aria-current]:after{transform:scaleX(1)}
+.index .catalog a:not([aria-current]){color:#bfbfbf}
+.motion .catalog a:after{transition:transform .24s var(--ease)}
+@media(hover:hover){.catalog a:hover{color:inherit}.catalog a:hover:after{transform:scaleX(1)}}
+header.away{translate:0 calc(-1 * (var(--nav) + env(safe-area-inset-top)))}
+main .work[hidden]{display:none}
+@media(max-width:800px){
+ .catalog{justify-content:space-between;gap:0;padding-bottom:12px}
+ .catalog a{font-size:clamp(14px,4.1vw,18px);letter-spacing:-.025em}
+ .catalog sup{display:none}
+ .catalog a:after{bottom:4px}
+ .catalog a:before{content:"";position:absolute;inset:0 -4px}
+}
+@media(min-width:801px){
+ .catalog{margin-top:-8px}
+ main[data-single]:not(.stack){grid-template-columns:1fr}
+ main[data-single]:not(.stack) .brooca:not([hidden]){display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(28px,3.65vw,65px);align-items:center}
+ main[data-single]:not(.stack) .brooca:not([hidden]) .meta{grid-column:2;grid-row:1;align-self:end;flex-wrap:wrap;position:relative;margin:0 0 6%;padding:0 0 9%;border-bottom:1px solid #cacaca}
+ main[data-single]:not(.stack) .brooca:not([hidden]):after{content:"";grid-column:2;grid-row:1;align-self:start;aspect-ratio:1.25;background:url(./brooca/home.webp) 51% center/cover no-repeat}
+ main[data-single]:not(.stack) .brooca:not([hidden]) .meta h2{font-size:clamp(21px,2.6vw,42px);width:100%}
+}
+
+
+.catalog[hidden]{display:none}
+
+.catfood .art.two-views img{position:absolute;left:-33.93%;top:-15.76%;width:260.23%;max-width:none;height:auto}
+@media(max-width:400px){main:not(.stack) .catfood .meta h2{font-size:5.1vw}main.stack .catfood .meta h2{font-size:3.56vw}}
+
 </style><noscript><style>img[data-set]{display:none}</style></noscript></head>
-<body><header><h1 class="only-reader">无限品牌策划视觉案例</h1><div class="nav"><a href="./" class="brand" aria-label="无限品牌策划视觉案例，返回首页"><svg aria-hidden="true" viewBox="0 0 74 36"><path d="M37 18C30 10 25.3 4.5 17.8 4.5a13.5 13.5 0 1 0 0 27c7.5 0 12.2-5.5 19.2-13.5S48.7 4.5 56.2 4.5a13.5 13.5 0 1 1 0 27C48.7 31.5 44 26 37 18Z" stroke="currentColor" stroke-width="8.5" fill="none"/><path d="M24.2 27.1 40.1 14.5 30.2 26Z" fill="currentColor"/></svg><span>无限品牌策划</span></a><a class="film" href="./review/" aria-label="观看七组动效短片，49 秒"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 0L12 7 1 14z" fill="currentColor"/></svg>作品短片<time>00:49</time></a><button class="view" aria-controls="works" aria-label="切换到作品网格" aria-pressed="false" type="button"><span></span><span></span><span></span><span></span></button></div></header><main id="works" aria-label="无限品牌策划视觉案例"><a class="work suxin" href="./madajie-suxin/" aria-label="马大姐酥心糖，70 克系列包装设计">
-  <div class="art"><img src="./madajie-suxin/cover.jpg?v=2" alt="马大姐酥心糖，粉色腰果味包装与玫粉色折纸" width="780" height="976" loading="eager" fetchpriority="high" draggable="false"></div>
+<body><header><h1 class="only-reader">无限品牌策划视觉案例</h1><div class="nav"><a href="./" class="brand" aria-label="无限品牌策划视觉案例，返回首页"><svg aria-hidden="true" viewBox="0 0 74 36"><path d="M37 18C30 10 25.3 4.5 17.8 4.5a13.5 13.5 0 1 0 0 27c7.5 0 12.2-5.5 19.2-13.5S48.7 4.5 56.2 4.5a13.5 13.5 0 1 1 0 27C48.7 31.5 44 26 37 18Z" stroke="currentColor" stroke-width="8.5" fill="none"/><path d="M24.2 27.1 40.1 14.5 30.2 26Z" fill="currentColor"/></svg><span>无限品牌策划</span></a><a class="film" href="./review/" aria-label="观看七组动效短片，49 秒"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 0L12 7 1 14z" fill="currentColor"/></svg>作品短片<time>00:49</time></a><button class="view" aria-controls="works" aria-label="切换到作品网格" aria-pressed="false" type="button"><span></span><span></span><span></span><span></span></button></div><nav class="catalog" aria-label="案例分类" hidden><a href="./" data-kind="all" aria-current="page">全部<sup>13</sup></a><a href="?category=snacks" data-kind="snacks">休闲食品<sup>9</sup></a><a href="?category=pet" data-kind="pet">宠物食品<sup>2</sup></a><a href="?category=brand" data-kind="brand">品牌与空间<sup>2</sup></a></nav><span class="only-reader" id="case-count" role="status"></span></header><main id="works" aria-label="无限品牌策划视觉案例"><a class="work catfood" href="./brooca-cat/" data-kind="pet" aria-label="布噜卡全价全期猫粮，宠物食品包装设计">
+  <div class="art two-views"><img src="./brooca-cat/duo.webp" alt="布噜卡果蔬鱼松鲜肉全价全期猫粮蓝白袋装立体图" fetchpriority="high" draggable="false"></div>
+  <div class="meta"><h2>布噜卡全价全期猫粮</h2><span>宠物食品包装设计</span><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 20.5 3.5M3.5 3.5h17v17" fill="none" stroke="currentColor" stroke-width="2.35"/></svg></div></a>
+<a class="work brooca" href="./brooca/" data-kind="pet" aria-label="布噜卡主食猫餐包，宠物食品系列包装设计">
+  <div class="art"><img src="./brooca/cover.webp" alt="布噜卡 BROOCA 微晶爆珠全价主食猫餐包银色外盒" width="832" height="1040" loading="lazy" draggable="false"></div>
+  <div class="meta"><h2>布噜卡主食猫餐包</h2><span>宠物食品系列包装设计</span><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 20.5 3.5M3.5 3.5h17v17" fill="none" stroke="currentColor" stroke-width="2.35"/></svg></div></a>
+<a class="work suxin" href="./madajie-suxin/" data-kind="snacks" aria-label="马大姐酥心糖，70 克系列包装设计">
+  <div class="art"><img src="./madajie-suxin/cover.jpg?v=2" alt="马大姐酥心糖，粉色腰果味包装与玫粉色折纸" width="780" height="976" loading="lazy" decoding="async" draggable="false"></div>
   <div class="meta"><h2>马大姐酥心糖</h2><span>70 克系列包装设计</span><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 20.5 3.5M3.5 3.5h17v17" fill="none" stroke="currentColor" stroke-width="2.35"/></svg></div></a>
-<a class="work whole" href="./meng-whole-fruit/" aria-label="萌小亲果冻，整颗与原切系列包装">
+<a class="work whole" href="./meng-whole-fruit/" data-kind="snacks" aria-label="萌小亲果冻，整颗与原切系列包装">
   <div class="art"><img src="./meng-whole-fruit/cover.jpg?v=5" alt="萌小亲果冻，青梅封面" width="780" height="976" loading="lazy" decoding="async" draggable="false"></div>
   <div class="meta"><h2>萌小亲果冻</h2><span>整颗与原切系列包装</span><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 20.5 3.5M3.5 3.5h17v17" fill="none" stroke="currentColor" stroke-width="2.35"/></svg></div></a>
-<a class="work gummies" href="./madajie-gummies/" aria-label="马大姐软糖系列，系列包装设计">
+<a class="work gummies" href="./madajie-gummies/" data-kind="snacks" aria-label="马大姐软糖系列，系列包装设计">
   <div class="art"><img src="./madajie-gummies/cover.jpg" alt="马大姐软糖系列，蓝莓款系列包装设计" width="780" height="975" loading="lazy" draggable="false"></div>
   <div class="meta"><h2>马大姐软糖系列</h2><span>系列包装设计</span><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 20.5 3.5M3.5 3.5h17v17" fill="none" stroke="currentColor" stroke-width="2.35"/></svg></div></a>
-<a class="work tsai" href="./caigongguan/" aria-label="菜公馆，品牌定位与视觉识别">
+<a class="work tsai" href="./caigongguan/" data-kind="brand" aria-label="菜公馆，品牌定位与视觉识别">
   <div class="art"><img loading="lazy" decoding="async" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" style="background:center/cover url(data:image/webp;base64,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)" srcset="light/caigongguan/cover-800.webp 800w, light/caigongguan/cover-1122.webp 1122w" src="./caigongguan/cover.jpg" alt="菜公馆黑白山林鹿插画与铜色印章" width="1122" height="1402" draggable="false"></div>
   <div class="meta"><h2>菜公馆</h2><span>品牌定位与视觉识别</span><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 20.5 3.5M3.5 3.5h17v17" fill="none" stroke="currentColor" stroke-width="2.35"/></svg></div></a>
-<a class="work pop" href="./truelove-pop/" aria-label="冰雪奇缘吸吸果冻，迪士尼授权包装设计">
+<a class="work pop" href="./truelove-pop/" data-kind="snacks" aria-label="冰雪奇缘吸吸果冻，迪士尼授权包装设计">
   <div class="art"><img loading="lazy" decoding="async" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" style="background:center/cover url(data:image/webp;base64,UklGRmABAABXRUJQVlA4IFQBAACwCACdASogACgAPtVUoUyoJKMiMBqqqQAaiWoAs7LVOMUh8UYdBC50yVHWE0LYnmTBUeYBQwMCk1RKY6ZzFWL9Vhrp0ZtPwyrAKog2oSAA/vi1c5Tm193YVt7o9dysqLJnHt+AZF2OH11GqxKvHupGiY5WeyWtiYXzuVLC1t/1JsUScYFwkBwvNuvD4/iMLNJEhlUBdaErALAMTEmtlHJbBr99kr9QQ0OOUYIcd6b4ihuxQjGUcphqZvt3awVvEO7Q8nEAO3WA2tm1MJk7s0/KKzqWvsBy3VN8DR2nceUzNW6R3tthecV631/m30gHTpFJ+U9wsPU+quOftZ9c3KJGTdWd+m6qahv0QsH6RpMFmEioZUHnAmSzdj3F2Dpc5d3sdT4tj2Dv3Udv6B6POIzO88wzm/A26AoQ2v8SE9DveZsccuBzErdmBGw+n5zgQxrUAAAA)" srcset="light/truelove-pop/cover-800.webp 800w, light/truelove-pop/cover-1122.webp 1122w" src="./truelove-pop/cover.jpg" alt="安娜白桃味吸吸果冻的粉色水晶球包装" width="1122" height="1402" draggable="false"></div>
   <div class="meta"><h2>冰雪奇缘吸吸果冻</h2><span>迪士尼授权包装设计</span><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 20.5 3.5M3.5 3.5h17v17" fill="none" stroke="currentColor" stroke-width="2.35"/></svg></div></a>
-<a class="work crisp" href="./maidehao-balls/" aria-label="麦德好黄油脆脆球，系列包装设计">
+<a class="work crisp" href="./maidehao-balls/" data-kind="snacks" aria-label="麦德好黄油脆脆球，系列包装设计">
   <div class="art"><img loading="lazy" decoding="async" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="data:image/webp;base64,UklGRoACAABXRUJQVlA4IHQCAADQCwCdASogACgAPsVMnkwnpCKiNUgA8BiJbACdMoRwNIErzTECd9YU5bbAeYDoO+cB1J/oAdKzLeakEcCEf1iyccUvKe4Szdc4z4h2v7Evu38Po33Yaz9OwtabBshc78TRbn8VDVDgAP7ZQy/FlHWXlKErgMTn69zlDhoBFdBxLQQAS14jUEcTSlliIqnWO7Sk62JFyMcS+QxDn6nxN81a2bzn46peXLhNWde/BxzK1qCl5l4ZLUJ6oPL9VXiLL7Hzw7BfBBF8k39dPajHH8+oU3tqUwUAGs2Fd0AZUxPxHOtPw0XSaG4fUrOgHBAvrtEsi3K8clVm+GU9ynZvAnw9I5BhJYIgvGsPWPBO5xe+2MnpJ4QLZFkdBSFfV0mIO9liziVXEiR9PWTLL1PgLZzeNyktFvr11w+NB7IRX2r0spwoy7mVNULoThedJr+8CMphpdvL2v564uAPZE3iJJsltsA9FYx4di1/hYfPRtOOxnc2rNybP6DnUL7eiIqRT2rsnyVmaVs2fZD/1jDgVDs/d1X45C2KaPdIzdSvab1rBsVA5BAi5iwnsE7soGBimc4Eb4XSEZtKjynkDUhB+Rvq6OGL3X8adhoFudf2xh6IKZEt3tVI33kzR2PnLLFMN+bxpg2gXGz/Zfs9uPHXnSDfRxmyw5c4W+YZbT62hmNepeljzZsCWruOFBHt3T5mRW0rmv5FNA6fiv0DhlzQRXQtczt/Cf8nMeHeNXsUdweQUYSL9EhIXjdU9PXJncySP6ibaf7MQS3Uvd10BL62+9anggT4qH+ozCXSWI2aYaHXm2YQp+l237Kzx9PE+IN8UMZuAAAA" data-set="light/maidehao-balls/cover-800.webp 800w, light/maidehao-balls/cover-1122.webp 1122w" src="./maidehao-balls/cover.jpg" alt="蓝色桌面上的芝士和可可两款脆脆球" width="1122" height="1402" draggable="false"><noscript><img loading="lazy" decoding="async" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="light/maidehao-balls/cover-800.webp 800w, light/maidehao-balls/cover-1122.webp 1122w" src="./maidehao-balls/cover.jpg" alt="蓝色桌面上的芝士和可可两款脆脆球" width="1122" height="1402" draggable="false"></noscript></div>
   <div class="meta"><h2>麦德好黄油脆脆球</h2><span>系列包装设计</span><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 20.5 3.5M3.5 3.5h17v17" fill="none" stroke="currentColor" stroke-width="2.35"/></svg></div></a>
-<a class="work hills" href="./maidehao/" aria-label="麦德好黄油脆，系列包装设计">
+<a class="work hills" href="./maidehao/" data-kind="snacks" aria-label="麦德好黄油脆，系列包装设计">
   <div class="art"><img loading="lazy" decoding="async" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="data:image/webp;base64,UklGRigBAABXRUJQVlA4IBwBAAAwBwCdASogACgAPtVgpE8oJSMiKrgKAQAaiWIAt+eqAyS5FfmzwPE1vhZmtkfedOR1yltJT7zMNK17/ENiIPXqoMAA/vYWt2s6yQMG99NRFB6Tca268I1gKkNaNV9ePXi1fUpS9PgF5FRZ1DxMHC6VCdb8WXGA/JtX1nGfkiIXgcvaMdaQfnKlp7d42IjeeKWFSPzp9d56vMEyzhROKFTtDWKU5TXXnx2rHFt6oawcYlFoW0D/akh0wjulAKtCUIWkA5NXcaoKhbIQ6qCqALfPEYn5MgyDf6o97LC1QILthrCpf0sOF8H3joWEqN575dItr7wSXevrgcz6bsD7w0sPOdBTh1ZvskTSKHbn2zKHptrDVwlN23XAdAAAAA==" data-set="light/maidehao/cover-800.webp 800w, light/maidehao/cover-1122.webp 1122w" src="./maidehao/cover.jpg" alt="蜜桃粉山丘里的黄油蜜桃脆自立袋" width="1122" height="1402" draggable="false"><noscript><img loading="lazy" decoding="async" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="light/maidehao/cover-800.webp 800w, light/maidehao/cover-1122.webp 1122w" src="./maidehao/cover.jpg" alt="蜜桃粉山丘里的黄油蜜桃脆自立袋" width="1122" height="1402" draggable="false"></noscript></div>
   <div class="meta"><h2>麦德好黄油脆</h2><span>系列包装设计</span><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 20.5 3.5M3.5 3.5h17v17" fill="none" stroke="currentColor" stroke-width="2.35"/></svg></div></a>
-<a class="work ice" href="./cosia-frozen/" aria-label="冰雪奇缘棒棒冰，迪士尼授权包装设计">
+<a class="work ice" href="./cosia-frozen/" data-kind="snacks" aria-label="冰雪奇缘棒棒冰，迪士尼授权包装设计">
   <div class="art"><img loading="lazy" decoding="async" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="data:image/webp;base64,UklGRs4BAABXRUJQVlA4IMIBAAAwCQCdASogACgAPtFSn0woJKKiMAqpABoJbACdMoR2x8Rxjz7UTxpoG8rvjgyKtZrseF8Lby7izgK7hYc1TB5tpRX57MwaGUxq8dKaLyEwiC9AAP6WQ+u01WQCtPhsjd/XecUW2tE1z3/6uqy1sj0tOl3ZM1r6uc//4iZlYcltrp4uEH/6pYNb9jpsodO6Xc57XdGsZu7QHFvGYZTBgB5oILz6tS0Oq57iX3L+VYYoWJx68jac5ME0wVtpgq9s1edyEyI4hsDrzDc7zINws3PVf59/L9WjOy/z7YI9gK2hws3TJZo9jxV+lvldAA70bi4NkRuNtLzrkwVnfKo8JaJlbrUPcRDOaZmohx3lCdnr3PAb4Ig1LwMbxCKiYWspJHTKzpYUzdPsSwPoBlGrQGLKHNJreKh4pKnLJi6ObYAd1iuN9Mh997lBFCAHsXwPY0H5PfqVK/edK1UhSPTdqxN9E9LCXHIKExbrSQFzl95qt68VLy1BTvqFDe9TZl0BciaRyKNw8etK3VeTVBf0ZEd1EGDpKUnJAdBc+8eNlLHXfcIgkwZERD/bhKscK8Ckbwr3ibXxH2rN+f7dcQvkIx4oAAA=" data-set="light/cosia-frozen/cover-800.webp 800w, light/cosia-frozen/cover-1122.webp 1122w" src="./cosia-frozen/cover.jpg" alt="雪宝与蜜桃、草莓和酸奶棒棒冰" width="1122" height="1402" draggable="false"><noscript><img loading="lazy" decoding="async" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="light/cosia-frozen/cover-800.webp 800w, light/cosia-frozen/cover-1122.webp 1122w" src="./cosia-frozen/cover.jpg" alt="雪宝与蜜桃、草莓和酸奶棒棒冰" width="1122" height="1402" draggable="false"></noscript></div>
   <div class="meta"><h2>冰雪奇缘棒棒冰</h2><span>迪士尼授权包装设计</span><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 20.5 3.5M3.5 3.5h17v17" fill="none" stroke="currentColor" stroke-width="2.35"/></svg></div></a>
-<a class="work room" href="./mengxiaoqin-showroom/" aria-label="萌小亲品牌展厅，展厅空间设计">
+<a class="work room" href="./mengxiaoqin-showroom/" data-kind="brand" aria-label="萌小亲品牌展厅，展厅空间设计">
   <div class="art"><img loading="lazy" decoding="async" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAAAQBgCdASogABMAPtVYp02oJKOiMBgIAQAaiWgAygHcC4J6zq5Db0c4MRqABS5xr6wOGtV+V6ptzOAA/vnCOY2fqfKv/H5Lw0x9fFVGVgDoC8oUpl69G8FwB72GvfX/6NVAHGKME3ECkoOyOcbKRP7+SUyV8JCGXSa9g7Qki2NQkczm2V2RNsgpPepH4nPEvundkMF3Bx9IH0kqY1dtMhEJ2EpXjhDS1qb2CdS6SO+TAN1cASBeir93eDSQZamQAsybeJcnIAA=" data-set="light/mengxiaoqin-showroom/front-972.webp 972w, light/mengxiaoqin-showroom/front-1122.webp 1122w" src="./mengxiaoqin-showroom/front.jpg" alt="萌小亲薄荷绿色展厅与环形吊楣" width="1122" height="673" draggable="false"><noscript><img loading="lazy" decoding="async" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="light/mengxiaoqin-showroom/front-972.webp 972w, light/mengxiaoqin-showroom/front-1122.webp 1122w" src="./mengxiaoqin-showroom/front.jpg" alt="萌小亲薄荷绿色展厅与环形吊楣" width="1122" height="673" draggable="false"></noscript></div>
   <div class="meta"><h2>萌小亲品牌展厅</h2><span>展厅空间设计</span><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 20.5 3.5M3.5 3.5h17v17" fill="none" stroke="currentColor" stroke-width="2.35"/></svg></div></a>
-<a class="work cups" href="./mengxiaoqin/" aria-label="萌小亲杯装吸吸果冻，系列包装设计">
+<a class="work cups" href="./mengxiaoqin/" data-kind="snacks" aria-label="萌小亲杯装吸吸果冻，系列包装设计">
   <div class="art"><img loading="lazy" decoding="async" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="data:image/webp;base64,UklGRhoBAABXRUJQVlA4IA4BAADwBgCdASogACgAPslSoUwnpKMiMA1Q8BkJbAC9AOJ6gKoD31WsPl8/+mf1ZnzJGUaMS1e3762pz7zs++PB8DoQAP78EEfZiBzc8hCi8QaDSVYAflxOkVeps+VwXsYO4kgaHVHV+Log/n80kz8RqlcRfw1KmH/wx0RmpLpsIS46GImBPezXGHMijDAT3FVgQd0gruGXfuUWkt1RreTLzf9waez/MAsZOeIv2/spyhG7q8f2BOjEJ1/S0EJ7ZtNoZ1Zx7V+p5iJN/x1DD67Po23lAyUsGzjS3ud0R3ISVwwNmerDTFob5JHcRX+FHXQ8VbR3tR/GUpE2WdUjvej2auhyw5AuGgPNrrw+tvgAAAA=" data-set="light/mengxiaoqin/cover-800.webp 800w, light/mengxiaoqin/cover-1122.webp 1122w" src="./mengxiaoqin/cover.jpg" alt="青瓜、桔子和葡萄三款吸吸果冻" width="780" height="975" draggable="false"><noscript><img loading="lazy" decoding="async" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="light/mengxiaoqin/cover-800.webp 800w, light/mengxiaoqin/cover-1122.webp 1122w" src="./mengxiaoqin/cover.jpg" alt="青瓜、桔子和葡萄三款吸吸果冻" width="780" height="975" draggable="false"></noscript></div>
   <div class="meta"><h2>萌小亲杯装吸吸果冻</h2><span>系列包装设计</span><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 20.5 3.5M3.5 3.5h17v17" fill="none" stroke="currentColor" stroke-width="2.35"/></svg></div></a>
-<a class="work juice" href="./fresh-q/" aria-label="鲜Q果冻爽，系列包装设计">
+<a class="work juice" href="./fresh-q/" data-kind="snacks" aria-label="鲜Q果冻爽，系列包装设计">
   <div class="art"><img loading="lazy" decoding="async" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="data:image/webp;base64,UklGRqgBAABXRUJQVlA4IJwBAAAQCgCdASogACgAPtVep08oJKMiKrgKAQAaiWwAnTKEcDeifYB7glJ/lGLVwOrchvRu8o/5cJp5NS/+FO4ICEtWvj+XkzYZYOsEJdITKRbo14ezpZPpUp/naAD+Wb5xT6b4PH1Y375Qad2G0AacpauR2b4PeNdHC06EHiZH/xmG1HS+dF6KKMvX5f/z5TmSxPQ6irFSoU40CIZ0S6hRnbQyfS986PSuMJRUeK9dCbQUe6mg5RBKMLRTpSViB4nqU2RHSW+6ZwH41XLTpckBL0D238IV0n8mUHwfTbFWk8fhP3nNfioZnKMp3on1noDIqvetq29tk1VGwzMWGqhJ2X5za6ljU3xtUjjQ5nBHOsc7Q2jMv6uM4rz9lqLyaWdjxnzw7q3FcNr5/nk0Ti1pj9rrAJQSLindIHJxZQ7K61RNHrvEprowq/0GPVb0UsghNW4ujA9mJXJ6CKLr2W32nYOS2f67VogHyAghMdU/Hp43/YLCdwJqCHa20FRLHAUg77lkQejG2zRAGtDk0yNv50KdNjrfeyCFQS/EwLAA" data-set="light/fresh-q/cover-800.webp 800w, light/fresh-q/cover-1122.webp 1122w" src="./fresh-q/cover.jpg" alt="蓝色水面上的香桔味鲜Q果冻爽" width="1122" height="1402" draggable="false"><noscript><img loading="lazy" decoding="async" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="light/fresh-q/cover-800.webp 800w, light/fresh-q/cover-1122.webp 1122w" src="./fresh-q/cover.jpg" alt="蓝色水面上的香桔味鲜Q果冻爽" width="1122" height="1402" draggable="false"></noscript></div>
   <div class="meta"><h2>鲜Q果冻爽</h2><span>系列包装设计</span><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 20.5 3.5M3.5 3.5h17v17" fill="none" stroke="currentColor" stroke-width="2.35"/></svg></div></a></main><div class="pointer" aria-hidden="true"><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 20.5 3.5M3.5 3.5h17v17" fill="none" stroke="currentColor" stroke-width="2.35"/></svg></div>
-<footer><div><a href="./review/"><i></i>七组动效选看　00:49</a><a href="./overview.html">十一组对照 <svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 20.5 3.5M3.5 3.5h17v17" fill="none" stroke="currentColor" stroke-width="2.35"/></svg></a></div><div><a href="./" class="brand" aria-label="无限品牌策划视觉案例，返回首页"><svg aria-hidden="true" viewBox="0 0 74 36"><path d="M37 18C30 10 25.3 4.5 17.8 4.5a13.5 13.5 0 1 0 0 27c7.5 0 12.2-5.5 19.2-13.5S48.7 4.5 56.2 4.5a13.5 13.5 0 1 1 0 27C48.7 31.5 44 26 37 18Z" stroke="currentColor" stroke-width="8.5" fill="none"/><path d="M24.2 27.1 40.1 14.5 30.2 26Z" fill="currentColor"/></svg><span>无限品牌策划</span></a><a href="#works" class="up">回到顶部 ↑</a></div><span><a href="./wx/">手机轻量版</a>　/　11 组作品</span></footer><script>
+<footer><div><a href="./review/"><i></i>七组动效选看　00:49</a><a href="./overview.html">十三组对照 <svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 20.5 3.5M3.5 3.5h17v17" fill="none" stroke="currentColor" stroke-width="2.35"/></svg></a></div><div><a href="./" class="brand" aria-label="无限品牌策划视觉案例，返回首页"><svg aria-hidden="true" viewBox="0 0 74 36"><path d="M37 18C30 10 25.3 4.5 17.8 4.5a13.5 13.5 0 1 0 0 27c7.5 0 12.2-5.5 19.2-13.5S48.7 4.5 56.2 4.5a13.5 13.5 0 1 1 0 27C48.7 31.5 44 26 37 18Z" stroke="currentColor" stroke-width="8.5" fill="none"/><path d="M24.2 27.1 40.1 14.5 30.2 26Z" fill="currentColor"/></svg><span>无限品牌策划</span></a><a href="#works" class="up">回到顶部 ↑</a></div><span><a href="./wx/">手机轻量版</a>　/　13 组作品</span></footer><script>
 (()=>{
  'use strict'
  const page=document.documentElement,works=document.querySelector('main'),projects=[...works.children],nav=document.querySelector('header')
@@ -150,7 +191,7 @@ html.motion .stack .work{animation:show .46s var(--ease) backwards;animation-del
  const reduce=matchMedia('(prefers-reduced-motion:reduce)'),mouse=matchMedia('(hover:hover) and (pointer:fine)')
  const color=document.querySelector('meta[name=theme-color]')
  let grid=false,moving=false,anchor=0
- function hideCursor(){if(page.classList.contains('focus-project'))page.classList.remove('focus-project')}
+ function hideCursor(){page.classList.remove('focus-project')}
  function position(y){
   const top=y<nav.offsetHeight*.27
   if(top||grid||nav.contains(document.activeElement)&&nav.matches(':focus-within')&&nav.querySelector(':focus-visible'))nav.classList.remove('away')
@@ -179,11 +220,55 @@ html.motion .stack .work{animation:show .46s var(--ease) backwards;animation-del
  reduce.addEventListener('change',enableMotion)
  // Returning through a case's own back link creates a new history entry.
  // Leave browser back/forward and reload to native restoration.
- const key='wx-home-e11-'+location.pathname
+ document.querySelector('.catalog').hidden=false
+ const key='wx-home-e15-'+location.pathname
+ // Keep a shareable URL and a working back link for every collection.
+ const tabs=[...document.querySelectorAll('.catalog a')]
+ const query=new URLSearchParams(location.search)
+ if(['candy','jelly'].includes(query.get('category'))){
+  query.set('category','snacks')
+  history.replaceState(history.state,'','?'+query+location.hash)
+ }
+ const valid=k=>tabs.some(a=>a.dataset.kind===k)
+ let selection=valid(query.get('category'))?query.get('category'):'all'
+ const announcement=document.querySelector('#case-count')
+ function filterBy(kind,reset=false){
+  selection=kind
+  let total=0
+  tabs.forEach(a=>{
+   if(a.dataset.kind===kind)a.setAttribute('aria-current','page')
+   else a.removeAttribute('aria-current')
+  })
+  for(const project of projects){
+   const url=new URL(project.href)
+   if(kind==='all')url.searchParams.delete('category')
+   else url.searchParams.set('category',kind)
+   project.href=url.href
+   project.hidden=kind!=='all'&&project.dataset.kind!==kind
+   if(!project.hidden)project.style.setProperty('--n',total++)
+  }
+  works.toggleAttribute('data-single',total===1)
+  announcement.textContent=total+' 组案例'
+  if(reset){
+   const url=new URL(location.href)
+   url.hash=''
+   if(kind==='all')url.searchParams.delete('category')
+   else url.searchParams.set('category',kind)
+   history.replaceState({...history.state,grid},'',url)
+   display(grid,true)
+  }
+ }
+ filterBy(selection)
+ tabs.forEach(a=>a.addEventListener('click',e=>{
+  if(e.button||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return
+  e.preventDefault()
+  filterBy(a.dataset.kind,true)
+ }))
+
  let previous=null
  try{
   const stored=JSON.parse(sessionStorage.getItem(key))
-  if(performance.getEntriesByType('navigation')[0]?.type==='navigate'&&stored&&document.referrer===stored.href&&Date.now()-stored.at<3600000)previous=stored
+  if(performance.getEntriesByType('navigation')[0]?.type==='navigate'&&stored&&stored.category===selection&&document.referrer===stored.href&&Date.now()-stored.at<3600000)previous=stored
   sessionStorage.removeItem(key)
  }catch{}
  display(previous?previous.grid:Boolean(history.state?.grid),false)
@@ -196,12 +281,12 @@ html.motion .stack .work{animation:show .46s var(--ease) backwards;animation-del
    nav.classList.toggle('away',!grid&&previous.away&&scrollY>nav.offsetHeight)
   }
  }
- projects.forEach((project,i)=>project.style.setProperty('--n',i))
+
  works.addEventListener('click',e=>{
   const link=e.target.closest('.work')
   if(!link||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
   try{
-   sessionStorage.setItem(key,JSON.stringify({grid,w:innerWidth,y:scrollY,n:projects.indexOf(link),href:link.href,at:Date.now(),ratio:(link.offsetTop-scrollY)/innerHeight,away:nav.classList.contains('away')}))
+   sessionStorage.setItem(key,JSON.stringify({grid,category:selection,w:innerWidth,y:scrollY,n:projects.indexOf(link),href:link.href,at:Date.now(),ratio:(link.offsetTop-scrollY)/innerHeight,away:nav.classList.contains('away')}))
   }catch{}
  })
  document.querySelector('.up').addEventListener('click',e=>{
@@ -213,17 +298,11 @@ html.motion .stack .work{animation:show .46s var(--ease) backwards;animation-del
   display(!grid,true)
   history.replaceState({...history.state,grid},'')
  })
- let queued=false
- window.addEventListener('scroll',()=>{
-  if(queued)return
-  queued=true
-  requestAnimationFrame(()=>{queued=false;position(scrollY);hideCursor()})
- },{passive:true})
+ window.addEventListener('scroll',()=>{position(scrollY);hideCursor()},{passive:true})
  nav.addEventListener('focusin',()=>nav.classList.remove('away'))
  window.addEventListener('pageshow',()=>{hideCursor();position(scrollY)})
  window.addEventListener('blur',hideCursor)
  document.addEventListener('pointermove',e=>{
-  if(e.pointerType==='touch')return
   if(!moving||!mouse.matches||grid||e.pointerType!=='mouse'||!e.target.closest('.work .art')){hideCursor();return}
   cursor.style.translate='calc('+e.clientX+'px - 50%) calc('+e.clientY+'px - 50%)'
   page.classList.add('focus-project')
