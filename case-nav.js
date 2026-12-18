@@ -45,6 +45,10 @@
     "name": "宠物食品",
     "items": [
       [
+        "brooca-portrait",
+        "布噜卡鲜肉猫粮"
+      ],
+      [
         "brooca-cat",
         "布噜卡全价全期猫粮"
       ],

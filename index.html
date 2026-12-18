@@ -4,7 +4,6 @@
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#ffffff">
 <title>无限品牌策划视觉案例</title><link rel="icon" href="./mark.svg" type="image/svg+xml">
 
-<link rel="preload" as="image" href="./brooca-cat/duo.webp" fetchpriority="high">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--margin:clamp(19px,5vw,64px);--nav:clamp(62px,7.15vw,104px);--ease:cubic-bezier(.19,.74,.18,.99);font:16px/1.4 'Helvetica Neue',Arial,'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif;color:#111;background:white;-webkit-text-size-adjust:100%}
@@ -143,9 +142,242 @@ main .work[hidden]{display:none}
 .catfood .art.two-views img{position:absolute;left:-33.93%;top:-15.76%;width:260.23%;max-width:none;height:auto}
 @media(max-width:400px){main:not(.stack) .catfood .meta h2{font-size:5.1vw}main.stack .catfood .meta h2{font-size:3.56vw}}
 
+.sketched .art{background:#03227d}
+.sketched .art img{max-width:none;width:275%;height:auto;position:absolute;left:-131.5%;top:-18.65%}
+@media(max-width:400px){main.stack .sketched .meta h2{font-size:3.56vw}}
+
+/* The masthead and the case index stick independently, on either side of the feature. */
+:root{--bar:calc(var(--nav) + env(safe-area-inset-top));--edge:clamp(22px,2.05vw,58px)}
+header{position:sticky;top:0}
+.nav{max-width:none;gap:clamp(24px,2.45vw,60px);padding-inline:var(--edge)}
+.nav .brand{letter-spacing:-.044em;font-size:clamp(19px,1.55vw,34px);gap:.44em}
+.nav .brand svg{width:2.06em}
+.nav .film,.browse{font-size:clamp(16px,1.16vw,22px);letter-spacing:-.022em;line-height:1.25;min-height:44px;font-weight:550;display:flex;align-items:center;white-space:nowrap}
+.nav .film{margin:0;gap:.42em}
+.nav .film svg{width:.68em}
+.browse{margin-left:auto}
+.browse:hover{text-decoration:underline;text-underline-offset:.28em}
+.nav .view{flex:none}
+.catalog{max-width:none;position:sticky;top:var(--bar);z-index:8;background:white;margin:0 auto;padding-block:clamp(14px,1.45vw,30px);transition:translate .32s var(--ease)}
+header.away~.catalog{translate:0 calc(-1 * var(--bar))}
+html.index .catalog{background:#101010}
+html.index .feature,html.filtered .feature{display:none}
+html.index .catalog,.filtered .catalog{padding-top:3px}
+#catalog{scroll-margin-top:var(--bar)}
+@media(min-width:801px){
+ :root{--nav:clamp(65px,4.36vw,88px);--margin:var(--edge)}
+ main:not(.stack){max-width:none;column-gap:var(--edge)}
+ .catalog a{font-size:clamp(16px,1.2vw,23px)}
+ .catalog{gap:clamp(28px,2.7vw,68px)}
+}
+@media(max-width:800px){
+ :root{--edge:clamp(15px,4.5vw,30px);--nav:clamp(57px,12vw,70px)}
+ .nav{gap:clamp(14px,4vw,28px)}
+ .nav .brand{font-size:clamp(15px,4.25vw,23px)}
+ .nav .film,.browse{font-size:clamp(14px,3.6vw,19px)}
+ .nav .view{width:42px;height:44px;padding:13px 12px;margin-right:-12px}
+ .catalog{padding:13px var(--edge)}
+ main:not(.stack) .art{margin-inline:var(--edge)}
+ main:not(.stack) .meta{padding-inline:var(--edge)}
+}
+@media(max-width:374px){.nav{gap:12px}.nav .film svg{display:none}.nav .brand{gap:.3em;font-size:14px}.nav .view{margin-left:-8px}.catalog a{font-size:14px}}
+/* Seven original art boards. Size the art to the frame rather than the screen. */
+.feature{--f-edge:clamp(22px,2.05vw,58px);--f-floor:clamp(23px,2.02vw,52px);position:relative;isolation:isolate;width:100%;height:49.46vw;overflow:hidden;container-type:size;background:#90c6f0;color:#fff;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.feature *{box-sizing:border-box}
+.feature a,.feature button{color:inherit;touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent}
+.feature .frame-link,.feature .stage,.feature .stage:after{position:absolute;inset:0;display:block;overflow:hidden}
+.feature .frame-link{text-decoration:none;visibility:hidden;opacity:0;transition:opacity 0s .58s,visibility 0s .58s;z-index:0;pointer-events:none}
+.feature .frame-link.is-current{z-index:1;opacity:1;pointer-events:auto;visibility:visible;transition:opacity .58s cubic-bezier(.25,.5,.35,1)}
+.feature .stage{display:flex;align-items:stretch;justify-content:center}
+.feature .stage:after{content:"";pointer-events:none;background:linear-gradient(0deg,#0009,rgba(0,0,0,.27) 39%,transparent 100%);top:auto;height:clamp(144px,26%,265px)}
+.feature .stage img{display:block;width:100%;height:100%;min-width:0;object-fit:cover;object-position:50% 50%;pointer-events:none;-webkit-user-drag:none}
+.feature .stage picture{display:block;position:relative;width:100%;height:100%}
+.feature .frame-link:focus-visible{outline:3px solid #fff;outline-offset:-5px}
+.feature .credit{position:absolute;left:var(--f-edge);bottom:var(--f-floor);right:28%;line-height:1.35;text-align:left;text-shadow:0 1px 8px #0005;letter-spacing:.006em}
+.feature .credit strong{display:block;font-size:clamp(21px,1.52vw,36px);letter-spacing:-.045em;font-weight:700;line-height:1.23}
+.feature .credit span{display:block;margin-top:.36em;font-size:clamp(15px,1.02vw,25px);font-weight:450;line-height:1.48}
+.feature .pager{position:absolute;z-index:2;right:calc(var(--f-edge) - 10px);bottom:calc(var(--f-floor) - 10px);display:flex;align-items:center}
+.feature .pager[hidden]{display:none}
+.feature .pager button{border:0;background:none;position:relative;display:grid;place-items:center;width:clamp(29px,1.96vw,44px);height:44px;padding:0;cursor:pointer;box-shadow:none}
+.feature .pager button:focus-visible{outline:2px solid currentColor;outline-offset:-2px;border-radius:4px}
+.feature .jump:before{content:"";width:clamp(12px,.91vw,20px);aspect-ratio:1;border-radius:50%;background:currentColor;opacity:.48;transition:opacity .24s,transform .28s;box-shadow:0 1px 4px #0002}
+.feature .jump[aria-current]:before{opacity:1;transform:scale(1.18)}
+.feature .pager .pause{margin-left:9px;width:36px}
+.feature .pause svg{display:block;width:15px;height:15px;fill:currentColor}
+.feature .pause .resume,.feature .pause.stopped .hold{display:none}
+.feature .pause.stopped .resume{display:block}
+.feature .spoken{clip-path:inset(50%);width:1px;height:1px;overflow:hidden;position:absolute;white-space:nowrap}
+@media(hover:hover){.feature .jump:hover:before{opacity:1}.feature .frame-link:hover .credit strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em}}
+/* Full-bleed tomato artwork with the original wordmark. */
+.feature .vine{background:#9c1705}
+.feature .vine img{height:117%;width:100%;flex:none;position:absolute;top:-1%;object-position:47.3% 37%;transform-origin:48% 45%}
+.feature .bluecat{background:linear-gradient(#03217d,#021a68 50%,#03217d)}
+.feature .bluecat img{position:absolute;width:min(100%,212cqh);height:118%;top:-16%;object-position:50% 56%;mask-image:linear-gradient(90deg,transparent,#000 8% 92%,transparent)}
+.feature .valley{background:#de9970}
+.feature .valley img{flex:1;width:33.333%;object-position:50% 47%}
+.feature .pavilion{background:linear-gradient(#000 0 71%,#09090c 73.5%,#46464c 76%,#bfbfc3 86%,#ceced0 100%)}
+.feature .pavilion img{width:166.72%;width:166.72cqh;flex:none;object-fit:contain;mask-image:linear-gradient(90deg,transparent,#000 13% 87%,transparent)}
+.feature .juice-board{background:linear-gradient(#d6ebfe,#eef8ff)}
+.feature .juice-board picture{width:147cqh;max-width:100%;mask-image:linear-gradient(90deg,transparent,#000 3% 97%,transparent)}
+.feature .juice-board picture img{object-fit:contain}
+.feature .juice-board:after{background:linear-gradient(0deg,#17354fc4,transparent 83%)}
+.feature[data-motion] .is-current .vine img{animation:near 8.5s ease-out both}
+@keyframes near{from{transform:scale(1.035)}to{transform:scale(1)}}
+.feature:not([data-motion]) .frame-link,.feature:not([data-motion]) .jump:before{transition:none}
+@supports (aspect-ratio:1/1){.feature{height:auto;aspect-ratio:2048/1013}}
+@media(max-aspect-ratio:1/1),(max-width:800px) and (orientation:portrait){
+ .feature{height:min(119vw,78vh);height:min(119vw,78svh)}
+}
+@media(max-width:800px){
+ .feature{--f-edge:clamp(16px,4.5vw,30px);--f-floor:20px}
+ .feature .credit strong{font-size:clamp(18px,4.95vw,26px)}
+ .feature .credit span{font-size:clamp(14px,3.58vw,17px)}
+ .feature .pager button{width:28px}
+ .feature .jump:before{width:11px}
+ .feature .pager .pause{margin-left:2px}
+}
+@media(max-width:660px){
+ .feature .credit{right:var(--f-edge);bottom:60px}
+ .feature .pager{right:auto;bottom:7px;left:calc(var(--f-edge) - 8px)}
+ .feature .pager button{width:30px}
+ .feature .stage:after{height:165px;background:linear-gradient(0deg,#000a,rgba(0,0,0,.36) 53%,transparent)}
+}
+@container (max-aspect-ratio: 17/10){
+ .feature .valley img:last-child{display:none}
+ .feature .valley img{width:50%}
+}
+@container (max-aspect-ratio: 13/10){
+ .feature .vine{background:#4f0a02}
+ .feature .vine img{height:111%;top:0;object-position:47.7% 32%;max-height:100cqw;mask-image:linear-gradient(#000 0 71%,transparent 88%)}
+ .feature .bluecat img{width:100%;top:-10%;height:112%;object-position:68% 50%;mask-image:none}
+ .feature .pavilion{background:linear-gradient(#000 50%,#bbbcc0 74%,#d5d4d8)}
+ .feature .pavilion img{width:151%;height:auto;align-self:center;transform:translateY(-4%);mask-image:linear-gradient(#000 0 90%,transparent)}
+}
+@container (max-aspect-ratio: 6/5){
+ .feature .valley img:first-child,.feature .valley img:last-child{display:none}
+ .feature .valley img:nth-child(2){width:100%;object-position:50% 49%}
+ .feature .bluecat img{width:180cqh;height:101.25cqh;top:-16%;max-width:none;object-fit:contain;left:50%;transform:translateX(-66.1%);clip-path:inset(0 0 0 50.4%);mask-image:linear-gradient(90deg,transparent 50.4%,#000 53.5% 96%,transparent)}
+ .feature .pavilion img{width:152%;height:91.2cqw;max-height:96%;object-fit:contain;transform:translateY(-8%)}
+ .feature .juice-board picture{width:100%;mask-image:none}
+ .feature .juice-board picture img{object-fit:cover}
+}
+@media(max-width:660px) and (orientation:landscape){
+ .feature{height:65vw}
+ .feature .credit{bottom:52px}
+ .feature .pager{bottom:3px}
+}
+@media(prefers-reduced-motion:reduce){.feature *{animation:none!important;transition:none!important}}
+
+@media (max-width:660px) and (orientation:portrait){
+ .feature{height:calc(100vw + 116px);height:clamp(129vw,calc(100vw + 116px),136vw)}
+ .feature .pavilion img{transform:translateY(-12%)}
+ .feature .credit span{font-size:clamp(.875rem,3.72vw,1.0625rem)}
+ .feature .valley img:nth-child(2){height:calc(100% - 64px);object-position:center 95%}
+ .feature .valley{background:#df988a}
+ .feature .valley img{mask-image:linear-gradient(#000 0 89%,transparent)}
+}
+@media (min-width:661px) and (max-width:900px){.feature .credit{right:267px}}
+@media(min-width:661px) and (orientation:portrait){
+ .feature .bluecat img{width:min(180cqh,240cqw)}
+ .feature .pavilion img{transform:translateY(-10%);max-height:90%}
+}
+@media (max-height:500px) and (orientation:landscape){
+ .feature{height:max(275px,calc(100svh - var(--bar,58px)))}
+ .feature .credit span{font-size:14px}
+ .feature .credit strong{font-size:18px}
+}
+@supports not (container-type:size){
+ @media(orientation:portrait){
+  .feature{height:100vw}
+  .feature .vine img{height:100%}
+  .feature .valley img:not(:nth-child(2)){display:none}
+  .feature .valley img:nth-child(2){width:100%}
+  .feature .bluecat img{width:188%;left:-74%;height:auto;top:-10%;clip-path:inset(0 0 0 50.4%)}
+  .feature .pavilion img{width:150%}
+ }
+}
+/* Twin silhouettes on one horizon. The master images include the original closures. */
+.feature .winter{background:linear-gradient(170deg,#6baff1,#d5e6ff 48%,#d3f2ff 66%,#368dcc)}
+.feature .winter .lake{position:absolute;inset:0}
+.feature .winter .twins{display:flex;justify-content:center;position:absolute;bottom:13.2%;height:81.5%;width:100%}
+.feature .winter .bottle{position:relative;display:block;flex:none;height:100%;aspect-ratio:1140/1820}
+.feature .winter .bottle img{position:absolute;inset:0;object-fit:contain}
+.feature .winter .bottle:before,.feature .winter .bottle:after{position:absolute;content:"";height:8%;width:129%;bottom:-2.7%;left:-10%;background:radial-gradient(closest-side,#1b4b838c,transparent)}
+.feature .winter .bottle:after{left:6%;width:88%;bottom:.3%;height:2%;background:radial-gradient(closest-side,#153964b5,transparent);mix-blend-mode:multiply}
+.feature .winter .bottle img.reflection{top:97.5%;transform:scaleY(-1);opacity:.36;filter:blur(1.5px);mask-image:linear-gradient(transparent 82%,#000);-webkit-mask-image:linear-gradient(transparent 82%,#000)}
+.feature .winter:after{height:31%;background:linear-gradient(0deg,#042044a6,transparent 66%),radial-gradient(ellipse 36% 110% at 0 100%,#0015348f,transparent),radial-gradient(ellipse 32% 90% at 100% 100%,#00153466,transparent)}
+.feature .winter+.credit{text-shadow:0 1px 6px #0324568c}
+@media(orientation:portrait){
+ .feature .winter .twins{height:auto;bottom:26%;width:100%}
+ .feature .winter .bottle{height:auto;width:46%;width:min(46%,42cqh)}
+ .feature .winter:after{height:28%;background:linear-gradient(0deg,#03275fa8,#06306666 63%,transparent)}
+}
+@media(orientation:landscape) and (max-width:950px){
+ .feature .winter .twins{bottom:19%;height:76%}
+ .feature .winter:after{height:29%;background:linear-gradient(0deg,#001d46cf,#09284b77 46%,transparent)}
+}
+@media(max-width:660px) and (orientation:landscape){
+ .feature .winter .twins{height:63%;bottom:33%}
+ .feature .winter:after{height:37%;background:linear-gradient(0deg,#011638bb,#031d5199 54%,transparent)}
+}
+/* One continuous rose paper backdrop, four original packs. */
+.feature .pleats{background:linear-gradient(146deg,#ffbcc8,#ffdce0 33%,#fa96ac 76%,#eb6987);isolation:isolate}
+.feature .pleats:before{content:"";position:absolute;inset:0;background:linear-gradient(116deg,#a4103c45,transparent 31% 65%,#bb315442),repeating-linear-gradient(103deg,#ffd7df50 0%,transparent .6%,#b41a4040 2.9%,#ffdaea82 3.2%);mask-image:linear-gradient(110deg,#000 7%,#0001 40% 62%,#000 99%);-webkit-mask-image:linear-gradient(110deg,#000 7%,#0001 40% 62%,#000 99%)}
+.feature .assortment{position:absolute;display:grid;top:45%;left:50%;transform:translate(-50%,-50%) rotate(-7deg);width:88%;grid-template-columns:repeat(4,1fr);gap:2.6%}
+.feature .assortment .wrap{display:block;position:relative;filter:drop-shadow(.28vw .6vw .3vw #64132770) drop-shadow(1.5vw 2.8vw 1.05vw #93153369)}
+.feature .assortment .wrap:nth-child(odd){translate:0 -9%}
+.feature .assortment .wrap:nth-child(even){translate:0 9%}
+.feature .assortment .wrapper{display:block;width:100%;position:relative;aspect-ratio:1772/1890;-webkit-clip-path:url(#candy-cut);clip-path:url(#candy-cut)}
+.feature .assortment .wrapper img{object-fit:contain}
+.feature .pleats:after{height:31%;background:linear-gradient(0deg,#57021ebe,transparent)}
+@media(orientation:portrait){
+ .feature .assortment{top:39%;width:79%;width:min(79%,68cqh);grid-template-columns:repeat(2,1fr);gap:4%;transform:translate(-50%,-50%) rotate(-6deg)}
+ .feature .assortment .wrap{filter:drop-shadow(.55vw 1vw .6vw #64132770) drop-shadow(2.6vw 3.8vw 2vw #81112f80)}
+ .feature .assortment .wrap:nth-child(odd){translate:0 -4%}
+ .feature .assortment .wrap:nth-child(even){translate:0 4%}
+ .feature .pleats:after{height:30%;background:linear-gradient(0deg,#4a0125cd,#61012878 61%,transparent)}
+}
+@media (max-width:950px) and (orientation:landscape){
+ .feature .assortment{top:41%}
+ .feature .pleats:after{height:34%;background:linear-gradient(0deg,#4a0125cb,#61012869 59%,transparent)}
+}
+@media (max-width:660px) and (orientation:landscape){
+ .feature .assortment{top:34%;width:83%;width:min(88%,185cqh)}
+ .feature .pleats:after{height:39%;background:linear-gradient(0deg,#4a0125cd,#61012878 75%,transparent)}
+}
+.feature .assortment .wrapper:after{position:absolute;content:"";inset:0;background:
+ linear-gradient(179.6deg,#fffded50,transparent 1%,transparent 6.65%,#71422214 7.6%,#fffcea55 8.42%,#5c2c190c 8.7%,transparent 9.1%,#4d241127 9.82%,#fffdf563 10.64%,#752e0c13 11.2%,#fffdf441 11.83%,transparent 13%,transparent 95.1%,#6321140b 97%,#fffceb22 98.5%,#59371d1c),
+ linear-gradient(92deg,#5e1e0d20,#fffeed23 2.7%,#2f000010 4.6%,transparent 7%,transparent 90%,#63200517 94%,#fffeef33 96.3%,#62250915),
+ linear-gradient(104deg,transparent 4%,#fffcea26 13%,transparent 23%,transparent 78%,#2c00000d 86%,transparent 89%)}
+@supports not (container-type:size){
+ @media(orientation:portrait){.feature{height:132vw}}
+}
+@supports not (aspect-ratio:1){
+ .feature .winter .twins{height:auto}
+ .feature .winter .bottle{width:25%;height:auto}
+ .feature .winter .bottle img:not(.reflection),.feature .assortment .wrapper img{position:relative;height:auto}
+ @media(orientation:portrait){.feature .winter .bottle{width:46%}}
+}
+
 </style><noscript><style>img[data-set]{display:none}</style></noscript></head>
-<body><header><h1 class="only-reader">无限品牌策划视觉案例</h1><div class="nav"><a href="./" class="brand" aria-label="无限品牌策划视觉案例，返回首页"><svg aria-hidden="true" viewBox="0 0 74 36"><path d="M37 18C30 10 25.3 4.5 17.8 4.5a13.5 13.5 0 1 0 0 27c7.5 0 12.2-5.5 19.2-13.5S48.7 4.5 56.2 4.5a13.5 13.5 0 1 1 0 27C48.7 31.5 44 26 37 18Z" stroke="currentColor" stroke-width="8.5" fill="none"/><path d="M24.2 27.1 40.1 14.5 30.2 26Z" fill="currentColor"/></svg><span>无限品牌策划</span></a><a class="film" href="./review/" aria-label="观看七组动效短片，49 秒"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 0L12 7 1 14z" fill="currentColor"/></svg>作品短片<time>00:49</time></a><button class="view" aria-controls="works" aria-label="切换到作品网格" aria-pressed="false" type="button"><span></span><span></span><span></span><span></span></button></div><nav class="catalog" aria-label="案例分类" hidden><a href="./" data-kind="all" aria-current="page">全部<sup>13</sup></a><a href="?category=snacks" data-kind="snacks">休闲食品<sup>9</sup></a><a href="?category=pet" data-kind="pet">宠物食品<sup>2</sup></a><a href="?category=brand" data-kind="brand">品牌与空间<sup>2</sup></a></nav><span class="only-reader" id="case-count" role="status"></span></header><main id="works" aria-label="无限品牌策划视觉案例"><a class="work catfood" href="./brooca-cat/" data-kind="pet" aria-label="布噜卡全价全期猫粮，宠物食品包装设计">
-  <div class="art two-views"><img src="./brooca-cat/duo.webp" alt="布噜卡果蔬鱼松鲜肉全价全期猫粮蓝白袋装立体图" fetchpriority="high" draggable="false"></div>
+<body><header><h1 class="only-reader">无限品牌策划视觉案例</h1><div class="nav"><a href="./" class="brand" aria-label="无限品牌策划视觉案例，返回首页"><svg aria-hidden="true" viewBox="0 0 74 36"><path d="M37 18C30 10 25.3 4.5 17.8 4.5a13.5 13.5 0 1 0 0 27c7.5 0 12.2-5.5 19.2-13.5S48.7 4.5 56.2 4.5a13.5 13.5 0 1 1 0 27C48.7 31.5 44 26 37 18Z" stroke="currentColor" stroke-width="8.5" fill="none"/><path d="M24.2 27.1 40.1 14.5 30.2 26Z" fill="currentColor"/></svg><span>无限品牌策划</span></a><a class="browse" href="#catalog">全部案例</a><a class="film" href="./review/" aria-label="观看七组动效短片，49 秒"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 0L12 7 1 14z" fill="currentColor"/></svg>作品短片</a><button class="view" aria-controls="works" aria-label="切换到作品网格" aria-pressed="false" type="button"><span></span><span></span><span></span><span></span></button></div></header>
+<section class="feature" aria-label="重点项目" aria-roledescription="轮播图">
+<svg aria-hidden="true" style="position:absolute;width:0;height:0" focusable="false"><defs><clipPath id="candy-cut" clipPathUnits="objectBoundingBox"><path transform="scale(0.0019120458891013384,0.0017574692442882249)" d="M32 .5 H492 Q522 .5 522 31 V37 L509 42 L522 46 Q522 66 521 105 L509 546 Q509 561 499 562 Q271 574 26 562 Q14 561 14 547 L.5 106 L.5 46 L14 42 L.5 37 V31 Q.5 .5 32 .5 Z"/></clipPath></defs></svg>
+<a href="./truelove-pop/" class="frame-link is-current" aria-label="查看冰雪奇缘吸吸果冻案例"><span class="stage winter"><picture class="lake"><source media="(orientation:portrait)" srcset="./light/featured/lake.webp"><img src="./light/featured/fjord.webp" alt="" fetchpriority="high" draggable="false"></picture><span class="twins"><span class="bottle"><img srcset="./light/featured/peach-440.webp 440w, ./light/featured/peach-920.webp 920w" sizes="(orientation:portrait) 46vw, 25vw" src="./light/featured/peach-440.webp" alt="" aria-hidden="true" class="reflection"  draggable="false"><img srcset="./light/featured/peach-440.webp 440w, ./light/featured/peach-920.webp 920w" sizes="(orientation:portrait) 46vw, 25vw" src="./light/featured/peach-440.webp" alt="安娜白桃味吸吸果冻" fetchpriority="high" draggable="false"></span><span class="bottle"><img srcset="./light/featured/mix-440.webp 440w, ./light/featured/mix-920.webp 920w" sizes="(orientation:portrait) 46vw, 25vw" src="./light/featured/mix-440.webp" alt="" aria-hidden="true" class="reflection"  draggable="false"><img srcset="./light/featured/mix-440.webp 440w, ./light/featured/mix-920.webp 920w" sizes="(orientation:portrait) 46vw, 25vw" src="./light/featured/mix-440.webp" alt="艾莎综合果味吸吸果冻" fetchpriority="high" draggable="false"></span></span></span><span class="credit"><strong>冰雪奇缘吸吸果冻</strong><span>安娜的白桃粉，艾莎的冰雪蓝。</span></span></a>
+<a href="./caigongguan/" class="frame-link" tabindex="-1" aria-hidden="true" aria-label="查看菜公馆案例"><span class="stage vine"><template><img srcset="./light/caigongguan/media/11-1468.webp 1468w, ./light/caigongguan/media/11-2210.webp 2210w" sizes="(max-width: 770px) 690px, 100vw" src="./light/caigongguan/media/11-1468.webp" alt="枝头番茄上的 TSAI MANSION 白色字标" decoding="async" draggable="false"></template></span><span class="credit"><strong>菜公馆</strong><span>用鹿角和蔬菜，为有机农场画一枚印记。</span></span></a>
+<a href="./brooca-portrait/" class="frame-link" tabindex="-1" aria-hidden="true" aria-label="查看布噜卡鲜肉猫粮案例"><span class="stage bluecat"><template><img src="./brooca-portrait/cover.webp" alt="布噜卡鲜肉猫粮的素描猫包装" decoding="async" draggable="false"></template></span><span class="credit"><strong>布噜卡鲜肉猫粮</strong><span>一只舔鼻尖的猫，用铅笔画出开饭前的期待。</span></span></a>
+<a href="./maidehao/" class="frame-link" tabindex="-1" aria-hidden="true" aria-label="查看麦德好黄油脆案例"><span class="stage valley"><template><img src="./light/maidehao/cocoa-800.webp" alt="可可味黄油脆" decoding="async" draggable="false"><img src="./light/maidehao/cover-800.webp" alt="蜜桃味黄油脆" decoding="async" draggable="false"><img src="./light/maidehao/cheese-800.webp" alt="芝士味黄油脆" decoding="async" draggable="false"></template></span><span class="credit"><strong>麦德好黄油脆</strong><span>蜜桃、可可、芝士，三种口味铺成三片山坡。</span></span></a>
+<a href="./mengxiaoqin-showroom/" class="frame-link" tabindex="-1" aria-hidden="true" aria-label="查看萌小亲品牌展厅案例"><span class="stage pavilion"><template><img src="./mengxiaoqin-showroom/corner.jpg" alt="萌小亲薄荷绿色展厅的环形吊楣与展示柜" decoding="async" draggable="false"></template></span><span class="credit"><strong>萌小亲品牌展厅</strong><span>薄荷绿从包装走进展厅，抬头就能看见环形招牌。</span></span></a>
+<a href="./madajie-suxin/" class="frame-link" tabindex="-1" aria-hidden="true" aria-label="查看马大姐酥心糖案例"><span class="stage pleats"><template><span class="assortment"><span class="wrap"><span class="wrapper"><img src="./light/featured/coconut.webp" alt="椰子味酥心糖" decoding="async" draggable="false"></span></span><span class="wrap"><span class="wrapper"><img src="./light/featured/cashew.webp" alt="腰果味酥心糖" decoding="async" draggable="false"></span></span><span class="wrap"><span class="wrapper"><img src="./light/featured/almond.webp" alt="杏仁味酥心糖" decoding="async" draggable="false"></span></span><span class="wrap"><span class="wrapper"><img src="./light/featured/sesame.webp" alt="芝麻味酥心糖" decoding="async" draggable="false"></span></span></span></template></span><span class="credit"><strong>马大姐酥心糖</strong><span>包装上的竖纹，来自酥糖断面的一层层薄片。</span></span></a>
+<a href="./fresh-q/" class="frame-link" tabindex="-1" aria-hidden="true" aria-label="查看鲜Q果冻爽案例"><span class="stage juice-board"><template><picture><source media="(max-aspect-ratio: 1/1)" srcset="./light/fresh-q/taste-pineapple-800.webp"><img src="./fresh-q/fresh.webp" alt="菠萝、香橙、葡萄、黄桃四款果冻爽" decoding="async" draggable="false"></picture></template></span><span class="credit"><strong>鲜Q果冻爽</strong><span>从鲜果切面取色，四种口味一眼分明。</span></span></a>
+<div class="pager" hidden><button type="button" class="jump" aria-label="第 1 项，冰雪奇缘吸吸果冻" aria-current="true"></button><button type="button" class="jump" aria-label="第 2 项，菜公馆"></button><button type="button" class="jump" aria-label="第 3 项，布噜卡鲜肉猫粮"></button><button type="button" class="jump" aria-label="第 4 项，麦德好黄油脆"></button><button type="button" class="jump" aria-label="第 5 项，萌小亲品牌展厅"></button><button type="button" class="jump" aria-label="第 6 项，马大姐酥心糖"></button><button type="button" class="jump" aria-label="第 7 项，鲜Q果冻爽"></button><button type="button" class="pause" aria-label="暂停重点项目"><svg class="hold" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1h4v14H2zm8 0h4v14h-4z"/></svg><svg class="resume" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 0l12 8-12 8z"/></svg></button></div>
+<span role="status" class="spoken"></span>
+</section>
+<nav id="catalog" class="catalog" aria-label="案例分类" hidden><a href="./" data-kind="all" aria-current="page">全部<sup>14</sup></a><a href="?category=snacks" data-kind="snacks">休闲食品<sup>9</sup></a><a href="?category=pet" data-kind="pet">宠物食品<sup>3</sup></a><a href="?category=brand" data-kind="brand">品牌与空间<sup>2</sup></a></nav><span class="only-reader" id="case-count" role="status"></span><main id="works" aria-label="无限品牌策划视觉案例"><a class="work sketched" href="./brooca-portrait/" data-kind="pet" aria-label="布噜卡鲜肉猫粮，宠物食品包装设计">
+  <div class="art"><img src="./brooca-portrait/cover.webp" alt="布噜卡鲜肉猫粮素描猫正面，1.5 kg" width="1920" height="1080" loading="lazy" draggable="false"></div>
+  <div class="meta"><h2>布噜卡鲜肉猫粮</h2><span>宠物食品包装设计</span><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 20.5 3.5M3.5 3.5h17v17" fill="none" stroke="currentColor" stroke-width="2.35"/></svg></div></a>
+<a class="work catfood" href="./brooca-cat/" data-kind="pet" aria-label="布噜卡全价全期猫粮，宠物食品包装设计">
+  <div class="art two-views"><img src="./brooca-cat/duo.webp" alt="布噜卡果蔬鱼松鲜肉全价全期猫粮蓝白袋装立体图" loading="lazy" draggable="false"></div>
   <div class="meta"><h2>布噜卡全价全期猫粮</h2><span>宠物食品包装设计</span><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 20.5 3.5M3.5 3.5h17v17" fill="none" stroke="currentColor" stroke-width="2.35"/></svg></div></a>
 <a class="work brooca" href="./brooca/" data-kind="pet" aria-label="布噜卡主食猫餐包，宠物食品系列包装设计">
   <div class="art"><img src="./brooca/cover.webp" alt="布噜卡 BROOCA 微晶爆珠全价主食猫餐包银色外盒" width="832" height="1040" loading="lazy" draggable="false"></div>
@@ -183,7 +415,7 @@ main .work[hidden]{display:none}
 <a class="work juice" href="./fresh-q/" data-kind="snacks" aria-label="鲜Q果冻爽，系列包装设计">
   <div class="art"><img loading="lazy" decoding="async" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="data:image/webp;base64,UklGRqgBAABXRUJQVlA4IJwBAAAQCgCdASogACgAPtVep08oJKMiKrgKAQAaiWwAnTKEcDeifYB7glJ/lGLVwOrchvRu8o/5cJp5NS/+FO4ICEtWvj+XkzYZYOsEJdITKRbo14ezpZPpUp/naAD+Wb5xT6b4PH1Y375Qad2G0AacpauR2b4PeNdHC06EHiZH/xmG1HS+dF6KKMvX5f/z5TmSxPQ6irFSoU40CIZ0S6hRnbQyfS986PSuMJRUeK9dCbQUe6mg5RBKMLRTpSViB4nqU2RHSW+6ZwH41XLTpckBL0D238IV0n8mUHwfTbFWk8fhP3nNfioZnKMp3on1noDIqvetq29tk1VGwzMWGqhJ2X5za6ljU3xtUjjQ5nBHOsc7Q2jMv6uM4rz9lqLyaWdjxnzw7q3FcNr5/nk0Ti1pj9rrAJQSLindIHJxZQ7K61RNHrvEprowq/0GPVb0UsghNW4ujA9mJXJ6CKLr2W32nYOS2f67VogHyAghMdU/Hp43/YLCdwJqCHa20FRLHAUg77lkQejG2zRAGtDk0yNv50KdNjrfeyCFQS/EwLAA" data-set="light/fresh-q/cover-800.webp 800w, light/fresh-q/cover-1122.webp 1122w" src="./fresh-q/cover.jpg" alt="蓝色水面上的香桔味鲜Q果冻爽" width="1122" height="1402" draggable="false"><noscript><img loading="lazy" decoding="async" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) min(65vw, 266px), (max-width: 640px) min(100vw, 400px), 760px" srcset="light/fresh-q/cover-800.webp 800w, light/fresh-q/cover-1122.webp 1122w" src="./fresh-q/cover.jpg" alt="蓝色水面上的香桔味鲜Q果冻爽" width="1122" height="1402" draggable="false"></noscript></div>
   <div class="meta"><h2>鲜Q果冻爽</h2><span>系列包装设计</span><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 20.5 3.5M3.5 3.5h17v17" fill="none" stroke="currentColor" stroke-width="2.35"/></svg></div></a></main><div class="pointer" aria-hidden="true"><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 20.5 3.5M3.5 3.5h17v17" fill="none" stroke="currentColor" stroke-width="2.35"/></svg></div>
-<footer><div><a href="./review/"><i></i>七组动效选看　00:49</a><a href="./overview.html">十三组对照 <svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 20.5 3.5M3.5 3.5h17v17" fill="none" stroke="currentColor" stroke-width="2.35"/></svg></a></div><div><a href="./" class="brand" aria-label="无限品牌策划视觉案例，返回首页"><svg aria-hidden="true" viewBox="0 0 74 36"><path d="M37 18C30 10 25.3 4.5 17.8 4.5a13.5 13.5 0 1 0 0 27c7.5 0 12.2-5.5 19.2-13.5S48.7 4.5 56.2 4.5a13.5 13.5 0 1 1 0 27C48.7 31.5 44 26 37 18Z" stroke="currentColor" stroke-width="8.5" fill="none"/><path d="M24.2 27.1 40.1 14.5 30.2 26Z" fill="currentColor"/></svg><span>无限品牌策划</span></a><a href="#works" class="up">回到顶部 ↑</a></div><span><a href="./wx/">手机轻量版</a>　/　13 组作品</span></footer><script>
+<footer><div><a href="./review/"><i></i>七组动效选看　00:49</a><a href="./overview.html">十四组对照 <svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 20.5 3.5M3.5 3.5h17v17" fill="none" stroke="currentColor" stroke-width="2.35"/></svg></a></div><div><a href="./" class="brand" aria-label="无限品牌策划视觉案例，返回首页"><svg aria-hidden="true" viewBox="0 0 74 36"><path d="M37 18C30 10 25.3 4.5 17.8 4.5a13.5 13.5 0 1 0 0 27c7.5 0 12.2-5.5 19.2-13.5S48.7 4.5 56.2 4.5a13.5 13.5 0 1 1 0 27C48.7 31.5 44 26 37 18Z" stroke="currentColor" stroke-width="8.5" fill="none"/><path d="M24.2 27.1 40.1 14.5 30.2 26Z" fill="currentColor"/></svg><span>无限品牌策划</span></a><a href="#works" class="up">回到顶部 ↑</a></div><span><a href="./wx/">手机轻量版</a>　/　14 组作品</span></footer><script>
 (()=>{
  'use strict'
  const page=document.documentElement,works=document.querySelector('main'),projects=[...works.children],nav=document.querySelector('header')
@@ -193,7 +425,7 @@ main .work[hidden]{display:none}
  let grid=false,moving=false,anchor=0
  function hideCursor(){page.classList.remove('focus-project')}
  function position(y){
-  const top=y<nav.offsetHeight*.27
+  const top=y<nav.offsetHeight*.27 || y < document.querySelector(".feature").offsetHeight
   if(top||grid||nav.contains(document.activeElement)&&nav.matches(':focus-within')&&nav.querySelector(':focus-visible'))nav.classList.remove('away')
   else if(y>anchor+14&&y>nav.offsetHeight)nav.classList.add('away')
   else if(y<anchor-8)nav.classList.remove('away')
@@ -221,7 +453,7 @@ main .work[hidden]{display:none}
  // Returning through a case's own back link creates a new history entry.
  // Leave browser back/forward and reload to native restoration.
  document.querySelector('.catalog').hidden=false
- const key='wx-home-e15-'+location.pathname
+ const key='wx-home-e16-'+location.pathname
  // Keep a shareable URL and a working back link for every collection.
  const tabs=[...document.querySelectorAll('.catalog a')]
  const query=new URLSearchParams(location.search)
@@ -234,6 +466,7 @@ main .work[hidden]{display:none}
  const announcement=document.querySelector('#case-count')
  function filterBy(kind,reset=false){
   selection=kind
+  page.classList.toggle("filtered",kind!=="all")
   let total=0
   tabs.forEach(a=>{
    if(a.dataset.kind===kind)a.setAttribute('aria-current','page')
@@ -256,6 +489,10 @@ main .work[hidden]{display:none}
    else url.searchParams.set('category',kind)
    history.replaceState({...history.state,grid},'',url)
    display(grid,true)
+   if(!grid&&kind==='all'){
+    window.scrollTo({top:document.querySelector('.feature').offsetHeight,behavior:'instant'})
+    anchor=scrollY
+   }
   }
  }
  filterBy(selection)
@@ -289,6 +526,15 @@ main .work[hidden]{display:none}
    sessionStorage.setItem(key,JSON.stringify({grid,category:selection,w:innerWidth,y:scrollY,n:projects.indexOf(link),href:link.href,at:Date.now(),ratio:(link.offsetTop-scrollY)/innerHeight,away:nav.classList.contains('away')}))
   }catch{}
  })
+ document.querySelector('.browse').addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return
+  e.preventDefault()
+  if(selection!=='all')filterBy('all',true)
+  const menu=document.querySelector('.catalog')
+  const start=document.querySelector('.feature').offsetHeight
+  window.scrollTo({top:start,behavior:moving?'smooth':'instant'})
+  if(!e.detail)menu.querySelector('[aria-current]').focus({preventScroll:true})
+ })
  document.querySelector('.up').addEventListener('click',e=>{
   e.preventDefault()
   nav.querySelector('.brand').focus({preventScroll:true})
@@ -308,6 +554,161 @@ main .work[hidden]{display:none}
   page.classList.add('focus-project')
  },{passive:true})
  document.addEventListener('pointerleave',hideCursor)
+})()
+
+;(()=>{
+ 'use strict'
+ const root=document.querySelector('.feature')
+ if(!root)return
+ const slides=Array.from(root.querySelectorAll('.frame-link'))
+ const dots=Array.from(root.querySelectorAll('.jump'))
+ const play=root.querySelector('.pause'),status=root.querySelector('.spoken')
+ const motion=matchMedia('(prefers-reduced-motion:reduce)')
+ const storageKey='wx-feature-ice-'+location.pathname
+ const light=navigator.connection?.saveData || ['slow-2g','2g'].includes(navigator.connection?.effectiveType)
+ let stopped=motion.matches||!!light,visible=true,timer,preload,gesture,blockedUntil=0
+ let current=0,desired=0,request=0,byKey=false
+ const loaded=new Map()
+ const wrap=n=>(n+slides.length)%slides.length
+ function preferences(){
+  try{if(sessionStorage.getItem('wx-motion')==='off')stopped=true}catch{}
+  root.toggleAttribute('data-motion',!motion.matches && !stopped)
+  play.classList.toggle('stopped',stopped)
+  play.setAttribute('aria-label',stopped?'播放重点项目':'暂停重点项目')
+ }
+ const shown=()=>!document.hidden&&visible&&root.offsetHeight>0
+ function clear(){clearTimeout(timer);clearTimeout(preload)}
+ function tick(){
+  clear()
+  if(!shown()||stopped||gesture||byKey)return
+  if(!light)preload=setTimeout(()=>prepare(wrap(current+1)),3500)
+  timer=setTimeout(()=>show(current+1,false),7600)
+ }
+ function prepare(n){
+  if(loaded.has(n))return loaded.get(n)
+  const slide=slides[n],slot=slide.querySelector('template')
+  if(slot)slot.replaceWith(slot.content.cloneNode(true))
+  const ready=Promise.all(Array.from(slide.querySelectorAll('img'),image=>{
+   if(image.complete&&image.naturalWidth)return true
+   return new Promise(resolve=>{
+    const end=()=>{image.removeEventListener('load',end);image.removeEventListener('error',end);resolve(!!image.naturalWidth)}
+    image.addEventListener('load',end)
+    image.addEventListener('error',end)
+    if(image.complete&&image.currentSrc)queueMicrotask(()=>{if(image.complete)end()})
+   })
+  })).then(parts=>parts.every(Boolean))
+  loaded.set(n,ready)
+  return ready
+ }
+ async function show(n,manual){
+  clear()
+  const i=wrap(n),id=++request
+  desired=i
+  if(i===current){tick();return}
+  const ready=await prepare(i)
+  if(id!==request)return
+  if(!ready||(!manual&&(!shown()||stopped))){
+   desired=current
+   if(!ready){
+    loaded.delete(i)
+    slides[i].querySelectorAll('img').forEach(im=>{if(!im.naturalWidth)im.src=im.src})
+    status.textContent='这张图暂时无法加载，请稍后再试。'
+   }
+   tick()
+   return
+  }
+  const focusLink=document.activeElement===slides[current]
+  slides[current].classList.remove('is-current')
+  slides[current].setAttribute('aria-hidden','true')
+  slides[current].tabIndex=-1
+  dots[current].removeAttribute('aria-current')
+  current=i
+  const active=slides[i]
+  active.classList.add('is-current')
+  active.removeAttribute('aria-hidden')
+  active.removeAttribute('tabindex')
+  dots[i].setAttribute('aria-current','true')
+  if(focusLink)active.focus({preventScroll:true})
+  if(manual)status.textContent=active.querySelector('strong').textContent+'，第 '+(i+1)+' 项，共 '+slides.length+' 项'
+  history.replaceState({...history.state,featured:i},'')
+  tick()
+ }
+ preferences()
+ root.querySelector('.pager').hidden=false
+ dots.forEach((dot,i)=>{
+  dot.addEventListener('click',()=>show(i,true))
+  dot.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!light)prepare(i)})
+ })
+ play.addEventListener('click',()=>{
+  stopped=!stopped
+  if(stopped){request++;desired=current}
+  byKey=false
+  preferences()
+  tick()
+ })
+ root.addEventListener('keydown',e=>{
+  if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)||e.altKey||e.ctrlKey||e.metaKey)return
+  e.preventDefault()
+  const i=e.key==='Home'?0:e.key==='End'?slides.length-1:wrap(desired+(e.key==='ArrowLeft'?-1:1))
+  if(e.target.matches('.jump'))dots[i].focus({preventScroll:true})
+  show(i,true)
+ })
+ root.addEventListener('focusin',e=>{
+  if(e.target.matches(':focus-visible')){byKey=true;clear()}
+ })
+ root.addEventListener('focusout',e=>{
+  if(!root.contains(e.relatedTarget)){byKey=false;tick()}
+ })
+ root.addEventListener('dragstart',e=>e.preventDefault())
+ root.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0||!e.target.closest('.frame-link'))return
+  clear()
+  gesture={x:e.clientX,y:e.clientY,id:e.pointerId}
+ })
+ window.addEventListener('pointermove',e=>{
+  if(!gesture||e.pointerId!==gesture.id)return
+  const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y
+  if(Math.abs(dx)>14&&Math.abs(dx)>1.3*Math.abs(dy))prepare(wrap(current+(dx<0?1:-1)))
+ },{passive:true})
+ function finish(e){
+  if(!gesture||e.pointerId!==gesture.id)return
+  const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y
+  gesture=null
+  if(e.type==='pointerup'&&Math.abs(dx)>Math.min(56,root.clientWidth*.09)&&Math.abs(dx)>Math.abs(dy)*1.25){
+   blockedUntil=performance.now()+400
+   show(current+(dx<0?1:-1),true)
+  }else tick()
+ }
+ window.addEventListener('pointerup',finish)
+ window.addEventListener('pointercancel',finish)
+ root.addEventListener('click',e=>{
+  const link=e.target.closest('.frame-link')
+  if(!link)return
+  if(e.detail&&performance.now()<blockedUntil){e.preventDefault();return}
+  if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
+   try{sessionStorage.setItem(storageKey,JSON.stringify({url:link.href,n:current,at:Date.now(),paused:stopped}))}catch{}
+  }
+ })
+ if('IntersectionObserver' in window)new IntersectionObserver(entries=>{
+  visible=entries[0].intersectionRatio>.12
+  tick()
+ },{threshold:[0,.12]}).observe(root)
+ document.addEventListener('visibilitychange',tick)
+ window.addEventListener('pagehide',clear)
+ window.addEventListener('pageshow',tick)
+ motion.addEventListener('change',()=>{if(motion.matches)stopped=true;preferences();tick()})
+ // A new visit or reload opens the lead image. Back navigation restores the project.
+ const navType=performance.getEntriesByType?.('navigation')?.[0]?.type
+ let restore=navType==='back_forward'?history.state?.featured:null
+ try{
+  const from=JSON.parse(sessionStorage.getItem(storageKey))
+  sessionStorage.removeItem(storageKey)
+  if(from&&document.referrer===from.url&&Date.now()-from.at<3600000){
+   restore=from.n;stopped=stopped||from.paused;preferences()
+  }
+ }catch{}
+ if(restore>0&&restore<slides.length&&root.offsetHeight)show(restore,true)
+ else tick()
 })()
 
 </script><script>

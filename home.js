@@ -7,7 +7,7 @@
  let grid=false,moving=false,anchor=0
  function hideCursor(){page.classList.remove('focus-project')}
  function position(y){
-  const top=y<nav.offsetHeight*.27
+  const top=y<nav.offsetHeight*.27 || y < document.querySelector(".feature").offsetHeight
   if(top||grid||nav.contains(document.activeElement)&&nav.matches(':focus-within')&&nav.querySelector(':focus-visible'))nav.classList.remove('away')
   else if(y>anchor+14&&y>nav.offsetHeight)nav.classList.add('away')
   else if(y<anchor-8)nav.classList.remove('away')
@@ -35,7 +35,7 @@
  // Returning through a case's own back link creates a new history entry.
  // Leave browser back/forward and reload to native restoration.
  document.querySelector('.catalog').hidden=false
- const key='wx-home-e15-'+location.pathname
+ const key='wx-home-e16-'+location.pathname
  // Keep a shareable URL and a working back link for every collection.
  const tabs=[...document.querySelectorAll('.catalog a')]
  const query=new URLSearchParams(location.search)
@@ -48,6 +48,7 @@
  const announcement=document.querySelector('#case-count')
  function filterBy(kind,reset=false){
   selection=kind
+  page.classList.toggle("filtered",kind!=="all")
   let total=0
   tabs.forEach(a=>{
    if(a.dataset.kind===kind)a.setAttribute('aria-current','page')
@@ -70,6 +71,10 @@
    else url.searchParams.set('category',kind)
    history.replaceState({...history.state,grid},'',url)
    display(grid,true)
+   if(!grid&&kind==='all'){
+    window.scrollTo({top:document.querySelector('.feature').offsetHeight,behavior:'instant'})
+    anchor=scrollY
+   }
   }
  }
  filterBy(selection)
@@ -103,6 +108,15 @@
    sessionStorage.setItem(key,JSON.stringify({grid,category:selection,w:innerWidth,y:scrollY,n:projects.indexOf(link),href:link.href,at:Date.now(),ratio:(link.offsetTop-scrollY)/innerHeight,away:nav.classList.contains('away')}))
   }catch{}
  })
+ document.querySelector('.browse').addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return
+  e.preventDefault()
+  if(selection!=='all')filterBy('all',true)
+  const menu=document.querySelector('.catalog')
+  const start=document.querySelector('.feature').offsetHeight
+  window.scrollTo({top:start,behavior:moving?'smooth':'instant'})
+  if(!e.detail)menu.querySelector('[aria-current]').focus({preventScroll:true})
+ })
  document.querySelector('.up').addEventListener('click',e=>{
   e.preventDefault()
   nav.querySelector('.brand').focus({preventScroll:true})
@@ -122,4 +136,159 @@
   page.classList.add('focus-project')
  },{passive:true})
  document.addEventListener('pointerleave',hideCursor)
+})()
+
+;(()=>{
+ 'use strict'
+ const root=document.querySelector('.feature')
+ if(!root)return
+ const slides=Array.from(root.querySelectorAll('.frame-link'))
+ const dots=Array.from(root.querySelectorAll('.jump'))
+ const play=root.querySelector('.pause'),status=root.querySelector('.spoken')
+ const motion=matchMedia('(prefers-reduced-motion:reduce)')
+ const storageKey='wx-feature-ice-'+location.pathname
+ const light=navigator.connection?.saveData || ['slow-2g','2g'].includes(navigator.connection?.effectiveType)
+ let stopped=motion.matches||!!light,visible=true,timer,preload,gesture,blockedUntil=0
+ let current=0,desired=0,request=0,byKey=false
+ const loaded=new Map()
+ const wrap=n=>(n+slides.length)%slides.length
+ function preferences(){
+  try{if(sessionStorage.getItem('wx-motion')==='off')stopped=true}catch{}
+  root.toggleAttribute('data-motion',!motion.matches && !stopped)
+  play.classList.toggle('stopped',stopped)
+  play.setAttribute('aria-label',stopped?'播放重点项目':'暂停重点项目')
+ }
+ const shown=()=>!document.hidden&&visible&&root.offsetHeight>0
+ function clear(){clearTimeout(timer);clearTimeout(preload)}
+ function tick(){
+  clear()
+  if(!shown()||stopped||gesture||byKey)return
+  if(!light)preload=setTimeout(()=>prepare(wrap(current+1)),3500)
+  timer=setTimeout(()=>show(current+1,false),7600)
+ }
+ function prepare(n){
+  if(loaded.has(n))return loaded.get(n)
+  const slide=slides[n],slot=slide.querySelector('template')
+  if(slot)slot.replaceWith(slot.content.cloneNode(true))
+  const ready=Promise.all(Array.from(slide.querySelectorAll('img'),image=>{
+   if(image.complete&&image.naturalWidth)return true
+   return new Promise(resolve=>{
+    const end=()=>{image.removeEventListener('load',end);image.removeEventListener('error',end);resolve(!!image.naturalWidth)}
+    image.addEventListener('load',end)
+    image.addEventListener('error',end)
+    if(image.complete&&image.currentSrc)queueMicrotask(()=>{if(image.complete)end()})
+   })
+  })).then(parts=>parts.every(Boolean))
+  loaded.set(n,ready)
+  return ready
+ }
+ async function show(n,manual){
+  clear()
+  const i=wrap(n),id=++request
+  desired=i
+  if(i===current){tick();return}
+  const ready=await prepare(i)
+  if(id!==request)return
+  if(!ready||(!manual&&(!shown()||stopped))){
+   desired=current
+   if(!ready){
+    loaded.delete(i)
+    slides[i].querySelectorAll('img').forEach(im=>{if(!im.naturalWidth)im.src=im.src})
+    status.textContent='这张图暂时无法加载，请稍后再试。'
+   }
+   tick()
+   return
+  }
+  const focusLink=document.activeElement===slides[current]
+  slides[current].classList.remove('is-current')
+  slides[current].setAttribute('aria-hidden','true')
+  slides[current].tabIndex=-1
+  dots[current].removeAttribute('aria-current')
+  current=i
+  const active=slides[i]
+  active.classList.add('is-current')
+  active.removeAttribute('aria-hidden')
+  active.removeAttribute('tabindex')
+  dots[i].setAttribute('aria-current','true')
+  if(focusLink)active.focus({preventScroll:true})
+  if(manual)status.textContent=active.querySelector('strong').textContent+'，第 '+(i+1)+' 项，共 '+slides.length+' 项'
+  history.replaceState({...history.state,featured:i},'')
+  tick()
+ }
+ preferences()
+ root.querySelector('.pager').hidden=false
+ dots.forEach((dot,i)=>{
+  dot.addEventListener('click',()=>show(i,true))
+  dot.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!light)prepare(i)})
+ })
+ play.addEventListener('click',()=>{
+  stopped=!stopped
+  if(stopped){request++;desired=current}
+  byKey=false
+  preferences()
+  tick()
+ })
+ root.addEventListener('keydown',e=>{
+  if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)||e.altKey||e.ctrlKey||e.metaKey)return
+  e.preventDefault()
+  const i=e.key==='Home'?0:e.key==='End'?slides.length-1:wrap(desired+(e.key==='ArrowLeft'?-1:1))
+  if(e.target.matches('.jump'))dots[i].focus({preventScroll:true})
+  show(i,true)
+ })
+ root.addEventListener('focusin',e=>{
+  if(e.target.matches(':focus-visible')){byKey=true;clear()}
+ })
+ root.addEventListener('focusout',e=>{
+  if(!root.contains(e.relatedTarget)){byKey=false;tick()}
+ })
+ root.addEventListener('dragstart',e=>e.preventDefault())
+ root.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0||!e.target.closest('.frame-link'))return
+  clear()
+  gesture={x:e.clientX,y:e.clientY,id:e.pointerId}
+ })
+ window.addEventListener('pointermove',e=>{
+  if(!gesture||e.pointerId!==gesture.id)return
+  const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y
+  if(Math.abs(dx)>14&&Math.abs(dx)>1.3*Math.abs(dy))prepare(wrap(current+(dx<0?1:-1)))
+ },{passive:true})
+ function finish(e){
+  if(!gesture||e.pointerId!==gesture.id)return
+  const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y
+  gesture=null
+  if(e.type==='pointerup'&&Math.abs(dx)>Math.min(56,root.clientWidth*.09)&&Math.abs(dx)>Math.abs(dy)*1.25){
+   blockedUntil=performance.now()+400
+   show(current+(dx<0?1:-1),true)
+  }else tick()
+ }
+ window.addEventListener('pointerup',finish)
+ window.addEventListener('pointercancel',finish)
+ root.addEventListener('click',e=>{
+  const link=e.target.closest('.frame-link')
+  if(!link)return
+  if(e.detail&&performance.now()<blockedUntil){e.preventDefault();return}
+  if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
+   try{sessionStorage.setItem(storageKey,JSON.stringify({url:link.href,n:current,at:Date.now(),paused:stopped}))}catch{}
+  }
+ })
+ if('IntersectionObserver' in window)new IntersectionObserver(entries=>{
+  visible=entries[0].intersectionRatio>.12
+  tick()
+ },{threshold:[0,.12]}).observe(root)
+ document.addEventListener('visibilitychange',tick)
+ window.addEventListener('pagehide',clear)
+ window.addEventListener('pageshow',tick)
+ motion.addEventListener('change',()=>{if(motion.matches)stopped=true;preferences();tick()})
+ // A new visit or reload opens the lead image. Back navigation restores the project.
+ const navType=performance.getEntriesByType?.('navigation')?.[0]?.type
+ let restore=navType==='back_forward'?history.state?.featured:null
+ try{
+  const from=JSON.parse(sessionStorage.getItem(storageKey))
+  sessionStorage.removeItem(storageKey)
+  if(from&&document.referrer===from.url&&Date.now()-from.at<3600000){
+   restore=from.n;stopped=stopped||from.paused;preferences()
+  }
+ }catch{}
+ if(restore>0&&restore<slides.length&&root.offsetHeight)show(restore,true)
+ else tick()
 })()
