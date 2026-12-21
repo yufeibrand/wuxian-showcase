@@ -44,7 +44,7 @@ function show(i,m){
  shots.forEach((img,k)=>img.hidden=k!==j);
  if(!shots[j].hasAttribute('src')){
   shots[j].src=m?flavor+'.jpg':'front-'+flavor+'.jpg';
-  shots[j].alt=names[i]+(m?'口感特写示意':'包装正面');
+  shots[j].alt=names[i]+(m?'口感特写':'包装正面');
  }
  if(!box.open)box.showModal();
 }

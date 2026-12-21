@@ -79,7 +79,6 @@ h2{font-size:clamp(28px,7.7vw,52px);font-weight:740;letter-spacing:-.06em;line-h
 .dinner{display:grid;gap:12px;padding-bottom:clamp(32px,4.7vw,72px);max-width:none}
 figure{overflow:hidden;aspect-ratio:4/5}
 figure img{object-fit:cover;height:100%}
-.dinner p{font-size:14px;color:#6d675c;text-align:right}
 .range{padding-top:clamp(42px,7vw,115px)}
 .label{align-items:flex-end}
 .label h2 span{display:block}
@@ -109,7 +108,6 @@ nav span{display:block;font-size:14px;font-weight:480;margin-bottom:3px}
  .proof{grid-area:1/1;margin:0}
  h2{font-size:clamp(34px,3.5vw,60px)}
  .dinner{grid-template-columns:1fr 1fr;gap:18px;padding-inline:max(var(--pad),calc((100vw - 1600px) / 2 + var(--pad)))}
- .dinner p{grid-column:1/-1}
  .range{display:grid;grid-template-columns:29% 68%;column-gap:3%;align-items:center;padding-top:3vw}
  .by{grid-column:1/-1}
  .label{display:block}
@@ -118,7 +116,7 @@ nav span{display:block;font-size:14px;font-weight:480;margin-bottom:3px}
 @media(max-width:599px){
  .studio{margin-inline:calc(0px - var(--pad))}.tools{padding-inline:var(--pad)}
  .proof{margin-inline:calc(0px - var(--pad))}.selector{padding-inline:var(--pad)}
- .dinner{padding-inline:0}.dinner p{padding-inline:var(--pad)}
+ .dinner{padding-inline:0}
  .duo{margin-inline:calc(0px - var(--pad));width:calc(100% + var(--pad) * 2)}
 }
 @media(max-width:359px){.by{font-size:12px}nav{font-size:13px}}
@@ -190,7 +188,7 @@ dialog::backdrop{background:#021658}
  <div class="dinner wrap" aria-label="开饭时刻">
   <figure><img data-mobile="" data-wide="moment.webp 1x" srcset="data:image/webp;base64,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 1x" data-small="../light/mobile/moment-f8c61d6d86.webp" data-pending="" decoding="async" src="moment.webp" width="1122" height="1402" alt="主人放下蓝色食碗，长毛猫抬头舔了舔鼻子"></figure>
   <figure><img data-mobile="" data-wide="bowl.webp 1x" srcset="data:image/webp;base64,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 1x" data-small="../light/mobile/bowl-090a105b28.webp" data-pending="" decoding="async" src="bowl.webp" width="1122" height="1402" alt="蓝釉碗里的猫粮颗粒，光照在一粒掰开的断面上"></figure>
-  <p>喂食场景与猫粮颗粒为 AI 示意图。</p>
+
  </div>
  <section class="wrap range" aria-label="完整包装展示">
   <div class="label"><h2>布噜卡<span>全价全期猫粮</span></h2><span>1.5 kg</span></div>
@@ -562,6 +560,14 @@ dialog::backdrop{background:#021658}
     "name": "宠物食品",
     "items": [
       [
+        "brooca-steam",
+        "布噜卡蒸益鲜猫饭"
+      ],
+      [
+        "brooca-dog",
+        "布噜卡全价全阶犬粮"
+      ],
+      [
         "brooca-portrait",
         "布噜卡鲜肉猫粮"
       ],
@@ -578,6 +584,10 @@ dialog::backdrop{background:#021658}
   "brand": {
     "name": "品牌与空间",
     "items": [
+      [
+        "bloomax",
+        "颜与妍"
+      ],
       [
         "caigongguan",
         "菜公馆"

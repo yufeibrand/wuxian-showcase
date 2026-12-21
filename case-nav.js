@@ -45,6 +45,14 @@
     "name": "宠物食品",
     "items": [
       [
+        "brooca-steam",
+        "布噜卡蒸益鲜猫饭"
+      ],
+      [
+        "brooca-dog",
+        "布噜卡全价全阶犬粮"
+      ],
+      [
         "brooca-portrait",
         "布噜卡鲜肉猫粮"
       ],
@@ -61,6 +69,10 @@
   "brand": {
     "name": "品牌与空间",
     "items": [
+      [
+        "bloomax",
+        "颜与妍"
+      ],
       [
         "caigongguan",
         "菜公馆"

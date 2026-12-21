@@ -223,7 +223,7 @@ html:not(.play) #start *{scroll-behavior:auto!important;transition:none!importan
 </figure>
 <footer>
 <p>包装设计　无限品牌策划</p>
-<p>袋面沿用麦德好包装原稿，袋型为展示模拟。场景与食物特写由 AI 生成，以产品实物为准。</p>
+
 </footer>
 <nav class="bottom" aria-label="作品导航">
 <a href="../"><span>返回</span>全部案例</a><a data-next-case href="../maidehao/"><span>下一组</span>麦德好黄油脆 ↗</a>
@@ -459,7 +459,7 @@ function show(i,m){
  shots.forEach((img,k)=>img.hidden=k!==j);
  if(!shots[j].hasAttribute('src')){
   shots[j].src=m?flavor+'.jpg':'front-'+flavor+'.jpg';
-  shots[j].alt=names[i]+(m?'口感特写示意':'包装正面');
+  shots[j].alt=names[i]+(m?'口感特写':'包装正面');
  }
  if(!box.open)box.showModal();
 }
@@ -610,6 +610,14 @@ all('[data-choice]').forEach((b,i)=>b.addEventListener('click',()=>{lens(false);
     "name": "宠物食品",
     "items": [
       [
+        "brooca-steam",
+        "布噜卡蒸益鲜猫饭"
+      ],
+      [
+        "brooca-dog",
+        "布噜卡全价全阶犬粮"
+      ],
+      [
         "brooca-portrait",
         "布噜卡鲜肉猫粮"
       ],
@@ -626,6 +634,10 @@ all('[data-choice]').forEach((b,i)=>b.addEventListener('click',()=>{lens(false);
   "brand": {
     "name": "品牌与空间",
     "items": [
+      [
+        "bloomax",
+        "颜与妍"
+      ],
       [
         "caigongguan",
         "菜公馆"

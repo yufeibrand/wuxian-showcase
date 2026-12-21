@@ -59,8 +59,7 @@ h2{font-size:clamp(26px,7.55vw,47px)}
 .print .show-pack span:last-child{display:block;padding:1em 0 1.6em}
 .print .show-pack .print-crop{display:block;box-shadow:0 4px 20px #052f6312}
 .print .row{border-top:1px solid #0a285824;border-bottom:none;color:var(--ink)}
-.print small{color:#667080;font-size:clamp(12px,3.18vw,14px)}
-.print{padding-bottom:22px}
+.print{padding-bottom:0}
 nav{padding:9px var(--pad) max(env(safe-area-inset-bottom),14px);gap:8px;font-size:clamp(13px,3.6vw,18px);font-weight:650;border-top:1px solid #1112}
 nav a{min-height:48px;gap:8px}
 nav span{font-size:.87em;color:#656b7a;font-weight:400}
@@ -84,10 +83,10 @@ html:has(dialog[open]){overflow:hidden}
  .feeding{background:#05318b;align-items:stretch}
  .together{margin:0;align-self:stretch;position:relative}.together img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:48% 52%}
  .fish{grid-area:1/2/3/3}.taste{padding:6.7% 10%;align-self:center}
- .print{grid-template-rows:auto auto auto;padding:54px 5%;column-gap:8%}
- .print .show-pack{grid-area:1/2/4/3}.print .show-pack .print-crop{display:block;width:82%;margin:auto}
+ .print{grid-template-rows:auto auto;padding:54px 5%;column-gap:8%}
+ .print .show-pack{grid-area:1/2/3/3}.print .show-pack .print-crop{display:block;width:82%;margin:auto}
  .print .finish{align-self:end}.print .row{align-self:start}
- .print small{align-self:start}.print .show-pack span:last-child{padding-bottom:0}
+ .print .show-pack span:last-child{padding-bottom:0}
 
  nav{padding-inline:0}
 }
@@ -153,13 +152,13 @@ html:has(dialog[open]){overflow:hidden}
   <h2>从鱼肉到鱼松</h2>
   <p>三文鱼的纹路、鳕鱼松的细丝，都落在袋面左下角那一小片海蓝里。</p>
  </div>
- <figure class="fish"><img data-mobile="" data-wide="fish.webp 1x" srcset="data:image/webp;base64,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 1x" data-small="../light/mobile/fish-05b75e2f9a.webp" data-pending="" decoding="async" src="fish.webp" alt="蓝色水光下的三文鱼切面和细蓬的鱼松，食材示意" width="980" height="1225"></figure>
+ <figure class="fish"><img data-mobile="" data-wide="fish.webp 1x" srcset="data:image/webp;base64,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 1x" data-small="../light/mobile/fish-05b75e2f9a.webp" data-pending="" decoding="async" src="fish.webp" alt="蓝色水光下的三文鱼切面和细蓬的鱼松" width="980" height="1225"></figure>
 </section>
 <section class="print">
  <div class="finish"><h2>果蔬鱼松鲜肉<br>全价全期猫粮</h2><span>1.5 kg</span></div>
  <button class="show-pack" type="button" data-front aria-label="查看完整的包装原图"><span class="print-crop"><img data-mobile="" data-wide="duo.webp 1x" data-reuse="first-pic-1" srcset="data:image/webp;base64,UklGRjgDAABXRUJQVlA4ICwDAABwEQCdASpmADkAPtFep0+oJKMiKTgKAQAaCUAaSqLvgdpb0Nba3netNJ3cxgrLkUI3vnxs1Y+oHHki6F4rVflNQdV0ejVyRRfGa+fgEvawNThDKgRDUsobzT99jRtvOV9sprsjrBuX274EqMl1ZThMUzFQt8pbjGHSaV6dmGq95ObLQMWfozgLKZjK/0LnQKO6PdjAAP72P3gxOGSHlSABlCmxjTRcDXK8uoJhFZK3JyND496UVgcC/y0HSmFsP2/xPZb73NVeXPhfOhnUi5pKborN9rOuS99W1XV6OrF1WefKrZfDEVdOP1EhYuOkrkcVJdE83zV4vKE3WqACXBbGg9H7VQYVTNkYmXzPFKjV68d2homGxlTbTOcOonksSogoI0cko++yeT/+7P0UE77c/khiw7lVuelc9l5bz5m0N95W2PW1Qy8wbxvGqAwAsUQ3rhftd3QM+bb5wJHLTkXCl+Fx+RvcAyMoMj89wRGZzNg4tyDpBtxKbZAMIdiz8uUUCD5XXtfQ7SvCRQDc4TZONGghjjwTu5ZxGr0FnpNZzBgRDqVfItdiWWTVo5cbGVySaO2lPYHD3wjMLhhFFGLtQjinkA9KjxeW0Gh/I6ypkTCGVJV7R2q7uUrFBwuV+MObFyiIq3zsgD6rlEDi60RH8l9iTGlAHd3c6r79Md6wNo2/Ww6WKQuhUdBjzs4M9ttmsAola5SDYPpHb054S9yaZN7D1Uxanb8UwuW644h6tkgqiVDjDu2NCrFce8OJuBBuK/Qu19VeIA3x8buGlMZU1Exy6FuftMM6vmGT2NDF9uS2xDG6c0rvY8Vb4WK18gMCobC48LH7rfKx3hSYkcUu4pTeN337kU/HU2ScNwCovG9BijERJtd1ztE4nOKvlOauFoj7BRL0dpdRNC4O37/52VHN/ULNLTbq071DJl8lrIr51KB+z9Ok8UbDFVQVed+vSSy7Lzj0P16H1JTcbeQt2meLSTObauF1xqUZemd9pjpksDJ9IztdTJSSQRoyP6mwb11Bu35dDmOraI8Ip7nQKV0pZT1Llra5IuCZO6mAwPVhYa+W1N4EEAAAAA== 1x" src="duo.webp" alt="布噜卡果蔬鱼松鲜肉全价全期猫粮完整正面"></span><span>双袋原图　↗</span></button>
  <div class="row"><strong>布噜卡 BROOCA</strong><span>包装设计　无限品牌策划</span></div>
- <small class="credit">包装与猫咪照片由客户提供，喂食及食材为 AI 场景示意。</small>
+
 </section>
 </main>
 <nav aria-label="案例导航"><a href="../">← 全部案例</a><a data-next-case href="../brooca/"><span>下一组</span>布噜卡主食猫餐包 →</a></nav>
@@ -454,6 +453,14 @@ html:has(dialog[open]){overflow:hidden}
     "name": "宠物食品",
     "items": [
       [
+        "brooca-steam",
+        "布噜卡蒸益鲜猫饭"
+      ],
+      [
+        "brooca-dog",
+        "布噜卡全价全阶犬粮"
+      ],
+      [
         "brooca-portrait",
         "布噜卡鲜肉猫粮"
       ],
@@ -470,6 +477,10 @@ html:has(dialog[open]){overflow:hidden}
   "brand": {
     "name": "品牌与空间",
     "items": [
+      [
+        "bloomax",
+        "颜与妍"
+      ],
       [
         "caigongguan",
         "菜公馆"

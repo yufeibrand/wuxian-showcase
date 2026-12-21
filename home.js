@@ -35,7 +35,7 @@
  // Returning through a case's own back link creates a new history entry.
  // Leave browser back/forward and reload to native restoration.
  document.querySelector('.catalog').hidden=false
- const key='wx-home-e16-'+location.pathname
+ const key='wx-home-e19-'+location.pathname
  // Keep a shareable URL and a working back link for every collection.
  const tabs=[...document.querySelectorAll('.catalog a')]
  const query=new URLSearchParams(location.search)

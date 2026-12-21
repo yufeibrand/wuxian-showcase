@@ -351,3 +351,9 @@ html.index .catalog,.filtered .catalog{padding-top:3px}
  .feature .winter .bottle img:not(.reflection),.feature .assortment .wrapper img{position:relative;height:auto}
  @media(orientation:portrait){.feature .winter .bottle{width:46%}}
 }
+
+html.index .catalog{color:white}.dog .art{background:#ab160e}@media(max-width:420px){main:not(.stack) .dog .meta h2{font-size:5.1vw}main.stack .dog .meta h2{font-size:3.54vw}}
+
+.bloom .art{background:#96fcec}
+
+.steamy .art{background:#b7a0ed}
