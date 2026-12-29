@@ -3,6 +3,7 @@
   "snacks": {
     "name": "休闲食品",
     "items": [
+      ["madajie-bafang", "马大姐八方聚福"],
       [
         "madajie-suxin",
         "马大姐酥心糖"

@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff">
+<title>马大姐 · 八方聚福｜无限品牌策划</title>
+<link rel="icon" href="../mark.svg">
+<link rel="preload" href="title.woff" as="font" type="font/woff" crossorigin>
+<style>
+@font-face{font-family:GiftSong;font-weight:700;src:url(title.woff) format("woff");font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--paper:#fff7e9;--ink:#7e130d;--cream:#ffe6b4;--gold:#dec08c;--red:#700311;--pad:clamp(19px,5.2vw,106px);--serif:GiftSong,"Songti SC","Noto Serif CJK SC",serif;font:16px/1.5 "Helvetica Neue",Arial,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper);-webkit-text-size-adjust:100%}
+button,a{appearance:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:none;background:none;font:inherit;color:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+.defs,.visually-hidden{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}
+img,svg{display:block;max-width:100%}
+img{width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+h1,h2,h3{font:700 3rem/1.25 var(--serif);text-wrap:balance}
+header,footer{display:flex;align-items:center;justify-content:space-between;padding-inline:var(--pad)}
+header{height:calc(clamp(58px,5.4vw,88px) + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);background:white;color:#101010}
+.studio{font-size:clamp(16px,1.4vw,26px);letter-spacing:-.04em;font-weight:800;gap:.5em}
+.studio svg{width:2.14em}
+#motion{font-size:14px;font-weight:600;gap:10px}
+#motion i{width:10px;height:12px;border:0 solid currentColor;border-inline-width:3px}
+#motion[aria-pressed=false] i{width:0;height:0;border:6px solid transparent;border-left:11px solid currentColor;border-right:0}
+#motion:disabled{opacity:.68;cursor:default}
+main{text-align:center}
+#gift,.collection{isolation:isolate;position:relative;overflow:hidden;color:var(--cream);background:var(--red)}
+.stage{position:relative;touch-action:pan-y pinch-zoom;user-select:none;cursor:grab;background:#740312}
+.stage:active{cursor:grabbing}
+.stage img{height:100%;object-fit:cover;pointer-events:none}
+.stage .leaving{position:absolute;inset:0;z-index:1}
+.titles{z-index:1}
+.pre,.band{display:flex;align-items:center;justify-content:center;gap:1em;font-size:clamp(13px,1.1vw,23px);letter-spacing:.19em;font-weight:500}
+.pre b,.band b{display:block;height:1px;background:currentColor;width:2em;opacity:.6}
+h1{font-size:7.8vw;letter-spacing:.08em;margin:.12em 0 .35em .08em;line-height:1.24;background:linear-gradient(120deg,#ecc790 2%,#fff0c6 42%,#eeb979 98%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.unbox{background:var(--cream);color:var(--ink);font-weight:650;letter-spacing:.12em;padding:.83em 1.38em;gap:.85em;font-size:clamp(15px,1.15vw,21px);clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px)}
+.unbox svg{width:1.35em;height:1.35em}
+.unbox svg:last-child{width:1.65em}
+.unbox:focus-visible{outline-offset:-5px}
+.controls,.dots,.colors{display:flex;align-items:center;justify-content:center}
+.controls{position:relative}
+.controls button{width:52px;height:46px}
+.controls svg{width:29px;height:20px}
+.prev svg{transform:scaleX(-1)}
+.box-controls{position:absolute;bottom:3.1%;gap:5px;color:#fff0cd}
+.dots{margin-inline:10px}
+.dots button{width:28px}
+.dots button:after{content:"";width:100%;height:2px;background:currentColor;opacity:.39;margin-inline:2px}
+.dots button[aria-pressed=true]:after{opacity:1;height:3px}
+.words,.range{padding:6.2vw var(--pad)}
+.seal{width:clamp(32px,3.4vw,62px);aspect-ratio:1;margin:0 auto;height:auto;color:#ab772e}
+.words h2,.range h2{margin:.45em auto 0;padding-left:.55em}
+h2{font-size:clamp(30px,4.2vw,94px)}
+.words p,.confection p{max-width:25em;font-size:clamp(16px,1.38vw,25px);line-height:1.85;margin:1.18em auto 0;text-wrap:pretty}
+.details{display:grid;grid-template-columns:1fr 1fr}
+.details img{height:100%;aspect-ratio:1.14;object-fit:cover;object-position:50% 56%}
+.details img+img{object-position:50% 66%}
+.collection{background:linear-gradient(119deg,#bc1f17,#8b0d0e 57%,#450310);display:grid;align-items:center}
+.confection p{max-width:20em}
+.selector{position:relative}
+.candy-controls{justify-content:space-between;max-width:460px;margin:0 auto}
+.current small{display:block;font-size:14px;font-variant-numeric:tabular-nums;letter-spacing:.13em}
+h3{font-size:clamp(22px,2vw,39px);margin:.3em 0 .35em}
+.colors{gap:clamp(0px,.45vw,10px);margin:1em auto 0}
+.colors button{isolation:isolate;position:relative;flex:1;max-width:48px;aspect-ratio:1}
+.colors button:before,.colors button:after{content:"";position:absolute;width:64%;aspect-ratio:1;clip-path:polygon(29% 0,71% 0,100% 29%,100% 71%,71% 100%,29% 100%,0 71%,0 29%);background:var(--swatch)}
+.colors button:before{background:#ffefcf;width:88%;opacity:0}
+.colors button[aria-pressed=true]:before{opacity:1}
+#nougat{max-width:1024px;margin:0 auto;background:#6e1000}
+.range .band{color:#ac7a3f;gap:18px}
+.band .seal{margin:0}
+.band b{width:50px}
+.family{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;margin:4vw 0 2vw;background:var(--paper)}
+.family button{overflow:hidden;position:relative;display:block;aspect-ratio:9/16;background:#880e16}
+.family img{height:100%;object-fit:cover}
+.family button:focus-visible{outline-color:#fff}
+.range p{font-size:clamp(14px,1.17vw,24px);display:flex;justify-content:space-between;font-weight:600}
+.range p span{font-weight:400}
+footer{background:#13120f;color:#fff;font-size:clamp(15px,1.35vw,24px);padding-block:clamp(28px,4vw,90px) calc(clamp(28px,4vw,90px) + env(safe-area-inset-bottom))}
+footer a+a{display:block;text-align:right;font-weight:650}
+footer span{display:block;color:#cbc7c1;font-size:.8em;font-weight:400;margin-bottom:.4em}
+@media(min-width:760px){
+ #nougat{width:calc(100% - 2 * var(--pad));margin-top:var(--pad)}
+ #gift{display:grid;grid-template-columns:58% 42%;align-items:center;height:57vw;background:radial-gradient(ellipse 72% 85% at 28% 37%,#d82812,#9b060c 50%,#520412)}
+ .titles{position:relative;isolation:isolate;padding-bottom:2vw}
+ .titles:before,.titles:after{content:"";z-index:-1;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);aspect-ratio:1;width:46vw;background:repeating-conic-gradient(from 0deg,#ffcf830a 0deg,#ffce7818 1deg,transparent 1.1deg,transparent 5.625deg);clip-path:polygon(29.3% 0,70.7% 0,100% 29.3%,100% 70.7%,70.7% 100%,29.3% 100%,0 70.7%,0 29.3%);mask-image:radial-gradient(transparent 40%,#000 66%);-webkit-mask-image:radial-gradient(transparent 40%,#000 66%)}
+ .titles:after{width:43vw;transform:translate(-50%,-50%) rotate(22.5deg);opacity:.62}
+ #box{position:absolute;inset:0 0 0 auto;width:42%;height:100%;border-left:1px solid #fdc88088}
+ .box-controls{left:29%;transform:translateX(-50%);bottom:5%}
+ #box img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+ #box img[data-slide="3"]{object-position:50% 34%}
+ #box img[data-slide="4"]{object-position:50% 70%}
+ .collection{grid-template-columns:42% 58%;grid-template-rows:1fr 1fr}
+ #sugar{grid-column:1;grid-row:1/3;height:65.5vw;width:100%;border-right:1px solid #fdc88088}
+ #sugar img{width:100%;height:100%;object-fit:cover;object-position:50% 95%;position:absolute;inset:0}
+ .confection,.selector{grid-column:2;width:100%;padding-inline:5vw}
+ .confection{align-self:end;padding-bottom:3.35vw}
+ .selector{align-self:start;padding-top:2.5vw}
+ .selector:before{content:"";position:absolute;top:0;left:25%;width:50%;border-top:1px solid #ffda995e}
+}
+@media(max-width:759px){
+ #gift{height:177.7778vw}
+ .titles{position:absolute;inset:0;pointer-events:none}
+ .pre{margin-top:8.2vw;font-size:3.42vw}
+ h1{font-size:12.2vw;margin:.1em 0 0 .08em}
+ #box{width:100%;height:100%}
+ .unbox{position:absolute;pointer-events:auto;left:50%;transform:translateX(-50%);bottom:10.55%;white-space:nowrap;font-size:clamp(14px,3.83vw,21px)}
+ .box-controls{left:0;right:0;bottom:1.05%}
+ #gift[data-view="3"] h1{position:absolute;clip-path:inset(50%)}
+ #gift[data-view="3"] .pre{margin-top:5.5vw}
+ #gift:is([data-view="3"],[data-view="4"]) .unbox{bottom:2.7%}
+ #gift:is([data-view="3"],[data-view="4"]) .box-controls{bottom:2.7%;justify-content:space-between;padding-inline:7%;height:clamp(44px,12.1vw,67px)}
+ #gift:is([data-view="3"],[data-view="4"]) .dots{display:none}
+ .words,.range{padding-block:13vw}
+ h2{font-size:8.05vw}
+ .words p,.confection p{max-width:21em;font-size:clamp(15px,4.05vw,21px);line-height:1.78;text-align:left}
+ .words p{max-width:20em}
+ .details img{aspect-ratio:9/15.4}
+ .collection{display:block;background:#720516}
+ .confection{padding:12vw var(--pad) 4vw;position:relative;z-index:1}
+ .confection p{margin-top:4vw;max-width:20em}
+ #sugar{width:100%;height:155.5vw;background:none;mask-image:linear-gradient(transparent,#000 7% 95%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 7% 95%,transparent)}
+ #sugar img{object-fit:cover;object-position:50% 95%}
+ .selector{padding:5vw 5vw 10vw}
+ .colors{margin-top:3.2vw;gap:.4vw}
+ .family{grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin:8vw -2vw 5vw}
+ .range p{font-size:3.45vw}
+ .range h2{font-size:8.25vw}
+}
+@media(hover:hover){.unbox:hover{background:#fff4d7}.controls button:hover,.colors button:hover,footer a:hover{color:white}.colors button:hover:before{opacity:.8}.family button:hover{outline:2px solid var(--cream);outline-offset:-2px;z-index:1}}
+@media(prefers-reduced-motion:no-preference){.motion-on .family img,.motion-on .unbox svg{transition:transform .45s ease}.motion-on .family button:hover img{transform:scale(1.05)}.motion-on .unbox:hover svg:first-child{transform:rotate(45deg)}}
+
+</style>
+
+
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+<defs>
+ <symbol id="bafang" viewBox="-51 -51 102 102">
+  <g fill="none" stroke="currentColor" stroke-width="2.4">
+   <path d="M-20.5-49H20.5L49-20.5V20.5L20.5 49H-20.5L-49 20.5V-20.5Z"/>
+   <path id="petal" d="M-14.8-42H14.8L3.5-11H-3.5Z"/>
+   <use href="#petal" transform="rotate(45)"/><use href="#petal" transform="rotate(90)"/>
+   <use href="#petal" transform="rotate(135)"/><use href="#petal" transform="rotate(180)"/>
+   <use href="#petal" transform="rotate(225)"/><use href="#petal" transform="rotate(270)"/>
+   <use href="#petal" transform="rotate(315)"/>
+  </g><path d="M0-7L5 0 0 7-5 0Z" fill="currentColor"/>
+ </symbol>
+ <symbol id="arr" viewBox="0 0 40 24"><path d="M1 12H37M26 2L37 12L26 22" stroke="currentColor" stroke-width="1.65" fill="none"/></symbol>
+</defs></svg>
+<header id="top">
+ <a class="studio" href="../" aria-label="返回全部案例"><svg aria-hidden="true" viewBox="0 0 74 36"><path d="M37 18C30 10 25.3 4.5 17.8 4.5a13.5 13.5 0 1 0 0 27c7.5 0 12.2-5.5 19.2-13.5S48.7 4.5 56.2 4.5a13.5 13.5 0 1 1 0 27C48.7 31.5 44 26 37 18Z" stroke="currentColor" stroke-width="8.5" fill="none"/></svg>无限品牌策划</a>
+ <button id="motion" type="button" aria-pressed="true"><i></i><span>关闭动效</span></button>
+</header>
+<main>
+ <section id="gift" aria-label="马大姐八方聚福礼盒展示" aria-roledescription="图集">
+  <div class="titles">
+   <div class="pre"><b></b>马大姐 · 新春糖果礼盒<b></b></div>
+   <h1>八方聚福</h1>
+   <button type="button" class="unbox" aria-controls="box"><svg aria-hidden="true"><use href="#bafang"/></svg><span>打开礼盒</span><svg aria-hidden="true"><use href="#arr"/></svg></button>
+  </div>
+  <div class="stage" id="box">
+   <img id="pack" src="first.webp" srcset="first.webp 780w,box-01.webp 1200w" sizes="(min-width:760px) 50vw,100vw" width="1200" height="2133" fetchpriority="high" draggable="false" alt="马大姐八方聚福八角礼盒正面，红底奔马纹与始于1985金色铭牌">
+  </div>
+  <div class="controls box-controls">
+   <button type="button" class="prev" aria-label="上一个礼盒角度"><svg aria-hidden="true"><use href="#arr"/></svg></button>
+   <div class="dots" aria-label="礼盒视角"></div>
+   <button type="button" class="next" aria-label="下一个礼盒角度"><svg aria-hidden="true"><use href="#arr"/></svg></button>
+  </div>
+  <span class="visually-hidden" id="status" aria-live="polite"></span>
+ </section>
+ <section class="craft">
+  <div class="words">
+   <svg class="seal" aria-hidden="true"><use href="#bafang"/></svg>
+   <h2>八角成盒，八味围坐。</h2>
+   <p>一枚「始于 1985」的金牌，扣在红与金的交界。揭开盒盖，八只三角小盒尖角朝里，围着一枚小葫芦。</p>
+  </div>
+  <div class="details">
+   <img loading="lazy" src="box-10.webp" alt="嵌在红金交界处的始于1985铭牌" width="1200" height="2133">
+   <img loading="lazy" src="box-07.webp" alt="内盒和金托上的葫芦图案，八只小盒的尖角向内" width="1200" height="2133">
+  </div>
+ </section>
+ <section class="collection" aria-label="八款糖纸" aria-roledescription="图集">
+  <div class="confection">
+   <h2>糖纸上的好彩头</h2>
+   <p>锦鲤游过桃红，骏马踏上青绿。八张糖纸各有花色，品名都写在同一条白腰封上。</p>
+  </div>
+  <div class="stage" id="sugar"><img loading="lazy" id="piece" alt="桃红色巴旦木牛轧糖独立装，金线勾勒锦鲤" src="candy-01.webp" width="940" height="1671" draggable="false"></div>
+  <div class="selector">
+   <div class="controls candy-controls">
+    <button type="button" aria-label="上一款糖" class="prev"><svg aria-hidden="true"><use href="#arr"/></svg></button>
+    <div class="current" aria-live="polite"><small>01 / 08</small><h3>巴旦木牛轧糖</h3></div>
+    <button type="button" aria-label="下一款糖" class="next"><svg aria-hidden="true"><use href="#arr"/></svg></button>
+   </div>
+   <div class="colors" aria-label="按糖纸颜色选口味"></div>
+  </div>
+ </section>
+ <figure id="nougat">
+  <img loading="lazy" src="almond.webp?v=nougat2" width="1024" height="768" alt="巴旦木牛轧糖，奶白的糖块里露出整颗巴旦木的切面">
+ </figure>
+ <section class="range">
+  <div class="band"><b></b><svg class="seal" aria-hidden="true"><use href="#bafang"/></svg><b></b></div>
+  <h2>一盒八味，聚齐了。</h2>
+  <div class="family"></div>
+  <p>马大姐 · 八方聚福<span>新春糖果礼盒　688 克</span></p>
+ </section>
+</main>
+<footer><a href="../">← 全部案例</a><a data-next-case href="../brooca-steam/"><span>下一组</span>布噜卡蒸益鲜猫饭 →</a></footer>
+<script>
+(() => {
+  const q = s => document.querySelector(s)
+  const motion = q('#motion'), reduce = matchMedia('(prefers-reduced-motion: reduce)')
+  const network = navigator.connection || {}
+  const saveData = network.saveData || ['slow-2g','2g'].includes(network.effectiveType)
+  let enabled=true, moving=false
+  try { enabled=sessionStorage.getItem('wx-motion')!=='off' } catch {}
+  function setMotion(){
+    moving = enabled && !reduce.matches
+    document.documentElement.classList.toggle('motion-on',moving)
+    motion.disabled = reduce.matches
+    motion.setAttribute('aria-pressed',String(moving))
+    motion.querySelector('span').textContent = reduce.matches ? '动效已关' : moving ? '关闭动效' : '开启动效'
+    if(!moving) document.querySelectorAll('.leaving').forEach(el=>el.remove())
+  }
+  setMotion()
+  if(reduce.addEventListener)reduce.addEventListener('change',setMotion)
+  else reduce.addListener(setMotion)
+  motion.onclick=()=>{
+    enabled=!enabled
+    try {sessionStorage.setItem('wx-motion',enabled?'on':'off')} catch {}
+    setMotion()
+  }
+  const angles=[
+    ['box-01','礼盒正面'],['box-03','立盒侧面'],['box-04','合盖俯拍'],
+    ['box-06','提起盒盖'],['box-02','开盖全景']
+  ]
+  const sweets=['巴旦木牛轧糖','生椰奶脆','巴旦木太妃脆','黑糖话梅糖','大金玉米味软糖','芝麻酥心糖','桔味软糖','北京酥糖']
+  const shades=['#e43886','#afe0c8','#d8a570','#623223','#f4cf5b','#a08ed3','#f36439','#d72421']
+  const pad=i=>String(i).padStart(2,'0')
+  const loader=new Map()
+  function load(src){
+    if(!loader.has(src)){
+      const photo=new Image()
+      photo.src=src
+      const decoded=photo.decode?photo.decode():new Promise((ok,no)=>{photo.onload=ok;photo.onerror=no})
+      loader.set(src,decoded.then(()=>photo).catch(()=>{loader.delete(src);throw new Error(src)}))
+    }
+    return loader.get(src)
+  }
+  function createDeck(selector,menu,controls,frames,onChange){
+    let current=0,wanted=0,sequence=0,drag=null
+    const stage=q(selector), nav=q(menu)
+    const options=frames.map(([src,title],i)=>{
+      const b=document.createElement('button')
+      b.type='button'
+      b.setAttribute('aria-label',title)
+      if(selector==='#sugar')b.style.setProperty('--swatch',shades[i])
+      b.onclick=()=>show(i)
+      nav.appendChild(b)
+      return b
+    })
+    function mark(i){
+      options.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)))
+      onChange(i)
+    }
+    mark(0)
+    async function show(index){
+      const pos=wanted=(index+frames.length)%frames.length
+      const token=++sequence
+      const [file,name]=frames[pos]
+      const compact=file==='box-01' && innerWidth<760 && (innerWidth*devicePixelRatio<=820 || saveData)
+      const url=compact?'first.webp':file+'.webp'
+      stage.setAttribute('aria-busy','true')
+      try {
+        await load(url)
+        if(token!==sequence)return
+        if(pos!==current){
+          const photo=stage.querySelector('img:not(.leaving)')
+          stage.querySelectorAll('.leaving').forEach(el=>el.remove())
+          if(moving && photo.animate){
+            const old=photo.cloneNode()
+            old.removeAttribute('id')
+            old.classList.add('leaving')
+            old.setAttribute('aria-hidden','true')
+            stage.appendChild(old)
+            old.animate([{opacity:1},{opacity:0}],{duration:380,easing:'ease-out',fill:'forwards'}).onfinish=()=>old.remove()
+          }
+          photo.removeAttribute('srcset')
+          photo.dataset.slide=String(pos)
+          photo.src=url
+          photo.alt=name
+          current=pos
+        }
+        mark(pos)
+      }catch{
+        if(token===sequence){
+          wanted=current
+          q('#status').textContent='图片加载失败，请重试'
+        }
+      }finally{
+        if(token===sequence)stage.setAttribute('aria-busy','false')
+      }
+    }
+    const by=delta=>show(wanted+delta)
+    q(controls+' .prev').onclick=()=>by(-1)
+    q(controls+' .next').onclick=()=>by(1)
+    stage.onpointerdown=e=>{
+      if(!e.isPrimary||e.button!==0)return
+      drag={x:e.clientX,y:e.clientY}
+      stage.setPointerCapture(e.pointerId)
+    }
+    stage.onpointercancel=()=>{drag=null}
+    stage.onpointerup=e=>{
+      if(!drag)return
+      const dx=e.clientX-drag.x,dy=e.clientY-drag.y
+      drag=null
+      if(Math.abs(dx)>Math.max(30,1.25*Math.abs(dy)))by(dx<0?1:-1)
+      else if(Math.hypot(dx,dy)<8) by(1)
+    }
+    stage.parentNode.addEventListener('keydown',e=>{
+      if(['ArrowLeft','ArrowRight'].includes(e.key)){
+        e.preventDefault()
+        by(e.key==='ArrowRight'?1:-1)
+      }
+    })
+    return {show,position:()=>wanted}
+  }
+  const gift=createDeck('#box','.dots','.box-controls',angles,i=>{
+    q('#gift').dataset.view=String(i)
+    q('.unbox span').textContent=i===4?'合上礼盒':'打开礼盒'
+    q('#status').textContent=angles[i][1]
+  })
+  q('.unbox').onclick=()=>gift.show(gift.position()===4?0:4)
+  const candy=createDeck('#sugar','.colors','.candy-controls',sweets.map((s,i)=>['candy-'+pad(i+1),s]),i=>{
+    q('.current small').textContent=pad(i+1)+' / 08'
+    q('h3').textContent=sweets[i]
+  })
+  sweets.forEach((name,i)=>{
+    const b=document.createElement('button')
+    b.type='button'
+    b.setAttribute('aria-label','查看'+name)
+    b.innerHTML='<img loading="lazy" src="m'+(i+1)+'.webp" alt="'+name+'" width="336" height="597">'
+    b.onclick=()=>{
+      candy.show(i)
+      q('.colors').children[i].focus({preventScroll:true})
+      const area=q('#sugar').getBoundingClientRect(),end=q('.selector').getBoundingClientRect()
+      const offset=innerWidth>=760?(area.height-window.innerHeight)/2:Math.max((end.bottom-area.top-innerHeight)/2, end.bottom-area.top-innerHeight)
+      window.scrollTo({top:scrollY+area.top+offset,behavior:moving?'smooth':'instant'})
+    }
+    q('.family').appendChild(b)
+  })
+  if(!saveData){
+    const prefetch=src=>load(src).catch(()=>{})
+    prefetch('box-02.webp')
+    prefetch('box-03.webp')
+    if('IntersectionObserver'in window){
+      const observer=new IntersectionObserver(entries=>{
+        if(!entries[0].isIntersecting)return
+        observer.disconnect()
+        for(let n of [2,8,3,4,5,6,7])prefetch('candy-'+pad(n)+'.webp')
+      },{rootMargin:'300px'})
+      observer.observe(q('#sugar'))
+    }
+  }
+})()
+
+</script>
+<script>
+(() => {
+ const categories={
+  "snacks": {
+    "name": "休闲食品",
+    "items": [
+      ["madajie-bafang", "马大姐八方聚福"],
+      [
+        "madajie-suxin",
+        "马大姐酥心糖"
+      ],
+      [
+        "meng-whole-fruit",
+        "萌小亲果冻"
+      ],
+      [
+        "madajie-gummies",
+        "马大姐软糖系列"
+      ],
+      [
+        "truelove-pop",
+        "冰雪奇缘吸吸果冻"
+      ],
+      [
+        "maidehao-balls",
+        "麦德好黄油脆脆球"
+      ],
+      [
+        "maidehao",
+        "麦德好黄油脆"
+      ],
+      [
+        "cosia-frozen",
+        "冰雪奇缘棒棒冰"
+      ],
+      [
+        "mengxiaoqin",
+        "萌小亲杯装吸吸果冻"
+      ],
+      [
+        "fresh-q",
+        "鲜Q果冻爽"
+      ]
+    ]
+  },
+  "pet": {
+    "name": "宠物食品",
+    "items": [
+      [
+        "brooca-steam",
+        "布噜卡蒸益鲜猫饭"
+      ],
+      [
+        "brooca-dog",
+        "布噜卡全价全阶犬粮"
+      ],
+      [
+        "brooca-portrait",
+        "布噜卡鲜肉猫粮"
+      ],
+      [
+        "brooca-cat",
+        "布噜卡全价全期猫粮"
+      ],
+      [
+        "brooca",
+        "布噜卡主食猫餐包"
+      ]
+    ]
+  },
+  "brand": {
+    "name": "品牌与空间",
+    "items": [
+      [
+        "bloomax",
+        "颜与妍"
+      ],
+      [
+        "caigongguan",
+        "菜公馆"
+      ],
+      [
+        "mengxiaoqin-showroom",
+        "萌小亲品牌展厅"
+      ]
+    ]
+  }
+}
+ const requested=new URLSearchParams(location.search).get('category')
+ const key=['candy','jelly'].includes(requested)?'snacks':requested
+ const group=categories[key]
+ if(!group||!Object.prototype.hasOwnProperty.call(categories,key))return
+ const id=location.pathname.split('/').filter(Boolean).filter(i=>i!=='index.html').pop()
+ const current=group.items.findIndex(item=>item[0]===id)
+ if(current<0)return
+ const prev='../?category='+key
+ document.querySelectorAll('a[href="../"]').forEach(a=>{
+  a.href=prev
+  a.setAttribute('aria-label','返回'+group.name)
+  for(const n of a.childNodes){
+   if(n.nodeType===Node.TEXT_NODE)n.textContent=n.textContent.replace('全部案例',group.name)
+  }
+ })
+ const next=document.querySelector('[data-next-case]')
+ if(!next)return
+ if(group.items.length===1){
+  next.href='../'
+  next.textContent='全部案例 →'
+  return
+ }
+ const [path,name]=group.items[(current+1)%group.items.length]
+ next.href='../'+path+'/?category='+key
+ next.setAttribute('aria-label','下一组，'+name)
+ const label=next.querySelector('span')
+ if(label&&label.textContent==='同品牌作品')label.textContent='下一组'
+ const text=[...next.childNodes].find(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim())
+ if(text)text.textContent=name+(text.textContent.includes('↗')?' ↗':text.textContent.includes('→')?' →':' ')
+})()
+</script>
+<style>
+#case-opening,#image-help{position:fixed;isolation:isolate;inset:auto 0 max(12px,env(safe-area-inset-bottom));margin:auto;width:max-content;max-width:96vw;z-index:2147483600;padding:0 6px 0 13px;border-radius:6px;box-shadow:0 3px 18px #0003;color:#fff;background:#161616f5;font:500 14px/1.25 "PingFang SC",sans-serif}
+#case-opening:not([hidden]),#image-help:not([hidden]){display:flex;align-items:center;gap:8px}
+#case-opening a,#image-help a,#image-help button,#case-opening button{color:white;font:inherit;background:none;border:none;padding:13px 6px;min-height:44px;text-decoration:underline}
+#case-opening button{font-size:19px;text-decoration:none;padding:8px 10px}
+#case-opening[hidden],#case-opening a[hidden],#image-help[hidden]{display:none}
+</style>
+<div id="case-opening" role="status" hidden data-path="../wx/"><span>正在打开案例…</span><a hidden>看轻量版</a><button aria-label="关闭提示">×</button></div>
+
+<script>
+;(()=>{
+ const toast=document.getElementById('case-opening')
+ if(!toast)return
+ // Navigation cards and the first slide should also recover from a dropped image request.
+ if(!document.getElementById('image-help')){
+   const attempts=new WeakMap()
+   function restore(img){
+     const previous=img.currentSrc||img.src
+     const n=attempts.get(img)||0
+     if(!previous||previous.startsWith('data:')||n>=2)return
+     attempts.set(img,n+1)
+     setTimeout(()=>{
+       if(!img.isConnected||img.naturalWidth||(img.currentSrc||img.src)!==previous)return
+       const url=new URL(previous)
+       url.searchParams.set('retry',String(n+1))
+       img.closest('picture')?.querySelectorAll('source').forEach(s=>s.removeAttribute('srcset'))
+       img.removeAttribute('srcset');img.src=url.href
+     },(n+1)*480)
+   }
+   document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement)restore(e.target)},true)
+   const recover=()=>{for(const i of document.images)if(i.complete&&!i.naturalWidth&&i.getAttribute('src')){attempts.delete(i);restore(i)}}
+   window.addEventListener('online',recover);recover()
+ }
+ let wait,slow
+ const clear=()=>{clearTimeout(wait);clearTimeout(slow);toast.hidden=true;toast.querySelector('a').hidden=true}
+ window.addEventListener('pagehide',clear)
+ window.addEventListener('pageshow',clear)
+ document.addEventListener('visibilitychange',clear)
+ toast.querySelector('button').onclick=clear
+ document.addEventListener('click',e=>{
+   const a=e.target.closest('a.work,a.frame-link,a[data-next-case]')
+   if(!a||e.defaultPrevented||e.metaKey||e.shiftKey||e.altKey||e.ctrlKey||e.button!==0)return
+   const id=new URL(a.href).pathname.split('/').filter(Boolean).pop()
+   if(!/^[\w-]+$/.test(id))return
+   clear()
+   const lite=toast.querySelector('a')
+   lite.href=toast.dataset.path+id+'.html'
+   wait=setTimeout(()=>{toast.hidden=false},260)
+   slow=setTimeout(()=>{lite.hidden=false},2400)
+ })
+})()
+
+</script>
+</body>
+</html>
