@@ -493,4 +493,23 @@ if('IntersectionObserver' in window){
 
 </script>
 
-</body></html>
+<script>
+;(()=>{
+ const q=new URLSearchParams(location.search)
+ if(q.get('edition')!=='wx')return
+ const home=new URL('../',location.href)
+ const pages=new Set(["madajie-bafang/", "brooca-steam/", "bloomax/", "brooca-dog/", "brooca-portrait/", "brooca-cat/", "brooca/", "madajie-suxin/", "meng-whole-fruit/", "madajie-gummies/", "caigongguan/", "truelove-pop/", "maidehao-balls/", "maidehao/", "cosia-frozen/", "mengxiaoqin-showroom/", "mengxiaoqin/", "fresh-q/", "review/", "overview", "overview.html"])
+ for(const a of document.querySelectorAll('a[href]')){
+  const path=a.getAttribute('href')
+  if(!path||path[0]==='#'||path.startsWith('data:'))continue
+  const dest=new URL(a.href)
+  if(dest.origin!==home.origin||!dest.pathname.startsWith(home.pathname))continue
+  const relative=dest.pathname.slice(home.pathname.length)
+  if(!relative)dest.pathname+='wx/'
+  else if(pages.has(relative))dest.searchParams.set('edition','wx')
+  else continue
+  a.href=dest.href
+ }
+})()
+
+</script></body></html>
